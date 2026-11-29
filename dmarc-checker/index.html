@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMARC Checker — Free DMARC, SPF & DKIM Check for Any Domain</title>
+<meta name="description" content="Free DMARC checker: enter a domain and get its DMARC policy, SPF record, DKIM selectors and a 0–100 protection grade in seconds. No sign-up.">
+<link rel="canonical" href="https://email.newkwlab.com/dmarc-checker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EmailCheck">
+<meta property="og:title" content="DMARC Checker — Free DMARC, SPF & DKIM Check">
+<meta property="og:description" content="Check any domain's DMARC policy, SPF record and DKIM selectors, with a 0–100 protection grade and a plain-language issue list. Free, no sign-up.">
+<meta property="og:url" content="https://email.newkwlab.com/dmarc-checker/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/icon-500.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .dc-grade{display:flex;align-items:center;gap:18px;margin:14px 0 6px}
+  .dc-badge{width:76px;height:76px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:#fff;flex:none}
+  .dc-gA{background:#1e7d46}.dc-gB{background:#5a9e3d}.dc-gC{background:#c9a227}.dc-gD{background:#d07b29}.dc-gF{background:#b3352c}
+  .dc-score{font-size:26px;font-weight:700}
+  .dc-rows{width:100%;border-collapse:collapse;margin:10px 0}
+  .dc-rows th,.dc-rows td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line,#ddd);vertical-align:top;font-size:15px}
+  .dc-rows th{width:110px;font-weight:600}
+  .dc-issues{margin:10px 0;padding-left:20px}
+  .dc-issues li{margin:5px 0}
+  .dc-raw{white-space:pre-wrap;word-break:break-all;font-size:13px}
+  .dc-form{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+  .dc-form input{flex:1;min-width:240px;padding:11px 13px;font-size:16px;border:1px solid var(--line,#bbb);border-radius:8px}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "DMARC Checker by EmailCheck",
+ "url": "https://email.newkwlab.com/dmarc-checker/",
+ "applicationCategory": "SecurityApplication",
+ "operatingSystem": "Any",
+ "description": "Free DMARC checker: DMARC policy, SPF record, DKIM selector probe and a 0-100 protection grade for any domain, checked live against DNS.",
+ "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+ "publisher": { "@type": "Organization", "name": "EmailCheck", "url": "https://email.newkwlab.com/" }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  { "@type": "Question", "name": "What is DMARC?", "acceptedAnswer": { "@type": "Answer", "text": "DMARC is a DNS record that tells receiving mail servers what to do with email that claims to be from your domain but fails authentication: deliver it anyway (p=none), quarantine it (p=quarantine), or reject it (p=reject). Without DMARC, anyone can send email pretending to be your domain." } },
+  { "@type": "Question", "name": "What is a good DMARC policy?", "acceptedAnswer": { "@type": "Answer", "text": "p=reject at pct=100 is the strongest setting: unauthenticated mail claiming to be from your domain is refused. p=quarantine is a solid middle step. p=none only collects reports and does not stop spoofing." } },
+  { "@type": "Question", "name": "Does a domain that never sends email still need DMARC?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — parked and send-only domains are favourite spoofing targets precisely because nobody watches them. A single record, v=DMARC1; p=reject, closes the hole." } },
+  { "@type": "Question", "name": "How often should a DMARC record be re-checked?", "acceptedAnswer": { "@type": "Answer", "text": "DMARC, SPF and DKIM records change silently whenever DNS or a mail provider changes, and a broken record quietly re-opens the spoofing hole. A daily automated re-check with an alert on change is the practical standard; a one-off manual check only proves the record was right on that day." } }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../">
+      <span class="stampmark">✉</span>
+      <span>EmailCheck</span>
+    </a>
+    <nav>
+      <a href="../#pricing"><span class="le">Pricing</span><span class="lz">价格</span></a>
+      <a href="../"><span class="le">Free check</span><span class="lz">免费检查</span></a>
+      <a href="../bulk-email-checker/"><span class="le">Bulk checker</span><span class="lz">批量校验</span></a>
+      <button class="langbtn" data-setlang type="button">中文 / EN</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="crumb"><a href="../">EmailCheck</a> / <span class="le">DMARC Checker</span><span class="lz">DMARC 检查器</span></p>
+  <h1><span class="le">DMARC Checker</span><span class="lz">DMARC 检查器</span></h1>
+  <p class="bk-sub"><span class="le">Enter a domain. You get its DMARC policy, SPF record and DKIM selectors, a 0–100 protection grade, and every problem found — in plain language.</span><span class="lz">输入一个域名，立刻得到它的 DMARC 策略、SPF 记录与 DKIM selector、0–100 防护评分，以及全部问题的人话清单。</span></p>
+
+  <section class="tool bk-console" aria-label="DMARC checker">
+    <h2><span class="le">Check a domain now</span><span class="lz">现在就查一个域名</span></h2>
+    <form class="dc-form" id="dc-form">
+      <input id="dc-input" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="example.com">
+      <button class="btn" id="dc-btn" type="submit"><span class="le">Check DMARC</span><span class="lz">检查 DMARC</span></button>
+    </form>
+    <p class="bk-trust"><span class="le">✓ Free &nbsp;·&nbsp; ✓ No sign-up &nbsp;·&nbsp; ✓ Live DNS lookup, nothing stored</span><span class="lz">✓ 免费 &nbsp;·&nbsp; ✓ 不用注册 &nbsp;·&nbsp; ✓ 实时查 DNS，不存数据</span></p>
+    <p class="err" id="dc-error" role="alert"></p>
+    <div class="result" id="dc-result" aria-live="polite"></div>
+    <p class="small muted le">The check runs in your browser against public DNS (Cloudflare/Google DNS-over-HTTPS). DKIM is probed on the common selectors — a domain can use a custom selector this probe cannot see.</p>
+    <p class="small muted lz">检查在你的浏览器里直查公共 DNS（Cloudflare/Google 的 DNS-over-HTTPS）。DKIM 只探测常见 selector——域名若用自选 selector，本探测看不到。</p>
+  </section>
+
+  <h2><span class="no">01</span><span class="le">How it works</span><span class="lz">怎么工作</span></h2>
+  <div class="le">
+    <p>Three lookups decide whether a domain can be impersonated. The checker reads the DMARC record at <code>_dmarc.yourdomain</code> — the policy (none, quarantine or reject), how much mail it covers (pct), and where aggregate reports go (rua). It reads the SPF record on the domain itself — who is allowed to send, and whether the record ends in a strict <code>-all</code>. And it probes the common DKIM selectors, because a signed domain whose key record vanished fails authentication just as surely as a missing policy.</p>
+    <p>The grade is deliberately blunt. No DMARC record at all is an F: the domain is open to spoofing today. p=none earns monitoring credit but stops nothing. p=reject at full coverage, with reports flowing somewhere they are read, is the A.</p>
+  </div>
+  <div class="lz">
+    <p>一个域名能不能被冒用，看三组记录。本检查器读 <code>_dmarc.你的域名</code> 上的 DMARC 记录——策略（none、quarantine 还是 reject）、覆盖多少邮件（pct）、汇总报告发去哪（rua）；读域名本身的 SPF 记录——谁有权发信、是否以严格的 <code>-all</code> 结尾；再探测常见 DKIM selector——签名域名的密钥记录一旦丢失，验证照样失败。</p>
+    <p>评分故意直白：完全没有 DMARC 记录就是 F——这个域名今天就能被冒用。p=none 只有监控分、拦不住任何东西。p=reject 全覆盖、报告有人收，才是 A。</p>
+  </div>
+
+  <h2><span class="no">02</span><span class="le">Records break silently — that is what monitoring is for</span><span class="lz">记录是悄悄坏的——这正是监控的用途</span></h2>
+  <div class="le">
+    <p>A DMARC check is a photograph, not a guard. DNS edits, a new mail provider, a marketing tool added on a Friday afternoon — each can weaken or delete the record, and nobody gets an error message when it happens. The spoofing hole simply re-opens. EmailCheck's monitoring tier re-checks subscribed domains daily, parses the aggregate reports, and emails you when protection changes or degrades. Until it opens, the same re-check is available programmatically through the <a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api" rel="noopener">EmailCheck API</a> — and this page stays free either way.</p>
+  </div>
+  <div class="lz">
+    <p>一次 DMARC 检查是照片、不是守卫。改 DNS、换邮件服务商、周五下午接了个营销工具——每一次都可能把记录改弱或删掉，而且坏掉时没有任何报错，冒用漏洞就这么悄悄重开。EmailCheck 的监控档每天重查订阅域名、解析汇总报告，防护一有变化或降级就发邮件提醒。监控开放前，同样的重查可通过 <a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api" rel="noopener">EmailCheck API</a> 程序化完成——本页始终免费。</p>
+  </div>
+
+  <h2><span class="no">03</span><span class="le">Questions</span><span class="lz">常见问题</span></h2>
+  <details>
+    <summary><span class="le">What is DMARC?</span><span class="lz">DMARC 是什么？</span></summary>
+    <p class="le">DMARC is a DNS record that tells receiving mail servers what to do with email that claims to be from your domain but fails authentication: deliver it anyway (p=none), quarantine it (p=quarantine), or reject it (p=reject). Without DMARC, anyone can send email pretending to be your domain.</p>
+    <p class="lz">DMARC 是一条 DNS 记录，告诉收信服务器：冒用你域名又通不过验证的邮件怎么处理——照常投递（p=none）、隔离（p=quarantine）还是拒收（p=reject）。没有 DMARC，任何人都能假冒你的域名发信。</p>
+  </details>
+  <details>
+    <summary><span class="le">What is a good DMARC policy?</span><span class="lz">什么样的 DMARC 策略算好？</span></summary>
+    <p class="le">p=reject at pct=100 is the strongest setting: unauthenticated mail claiming to be from your domain is refused. p=quarantine is a solid middle step. p=none only collects reports and does not stop spoofing.</p>
+    <p class="lz">p=reject 且 pct=100 是最强档：冒用你域名又通不过验证的邮件直接被拒。p=quarantine 是扎实的中间步。p=none 只收报告，拦不住冒用。</p>
+  </details>
+  <details>
+    <summary><span class="le">Does a domain that never sends email still need DMARC?</span><span class="lz">从不发信的域名也需要 DMARC 吗？</span></summary>
+    <p class="le">Yes — parked and send-only domains are favourite spoofing targets precisely because nobody watches them. A single record, <code>v=DMARC1; p=reject</code>, closes the hole.</p>
+    <p class="lz">需要——闲置和只收不发的域名恰恰是冒用者的最爱，因为没人盯着。一条 <code>v=DMARC1; p=reject</code> 就能堵上。</p>
+  </details>
+  <details>
+    <summary><span class="le">How often should a DMARC record be re-checked?</span><span class="lz">DMARC 记录多久该重查一次？</span></summary>
+    <p class="le">DMARC, SPF and DKIM records change silently whenever DNS or a mail provider changes, and a broken record quietly re-opens the spoofing hole. A daily automated re-check with an alert on change is the practical standard; a one-off manual check only proves the record was right on that day.</p>
+    <p class="lz">只要 DNS 或邮件服务商有变动，DMARC、SPF、DKIM 记录都可能悄悄改变，坏掉的记录会把冒用漏洞重新打开。实务标准是每天自动重查、变化就告警；手动查一次只能证明那天是对的。</p>
+  </details>
+
+  <h2><span class="no">04</span><span class="le">Related</span><span class="lz">相关</span></h2>
+  <ul class="qlist">
+    <li><a href="../bulk-email-checker/">Bulk Email Checker — verify up to 100 addresses free</a></li>
+    <li><a href="../">EmailCheck — check a single email free</a></li>
+    <li><a href="../questions/what-is-bulk-email-verification/">What is bulk email verification?</a></li>
+    <li><a href="../questions/best-email-verification-api/">What is the best email verification API?</a></li>
+  </ul>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <span>EmailCheck — email verification with a 0–100 risk score. <span class="le">What the response says is what was actually checked.</span><span class="lz">响应里写的，就是实际查过的。</span></span>
+    <span><a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api" rel="noopener">RapidAPI</a> · <a href="../llms.txt">llms.txt</a> · binbin7418@gmail.com</span>
+  </div>
+</footer>
+<script src="../assets/app.js"></script>
+<script>
+(function () {
+  var form = document.getElementById('dc-form');
+  if (!form) return;
+  var input = document.getElementById('dc-input');
+  var btn = document.getElementById('dc-btn');
+  var box = document.getElementById('dc-result');
+  var err = document.getElementById('dc-error');
+
+  function lang() { return document.documentElement.getAttribute('data-lang') === 'zh' ? 'zh' : 'en'; }
+  var T = {
+    en: { checking: 'Checking…', check: 'Check DMARC', invalid: 'That does not look like a domain. Paste a domain like example.com — a full URL or an email address works too.',
+      failed: 'The DNS lookup did not complete from this browser. Try again in a moment — nothing was stored.',
+      nxdomain: 'This domain does not exist (DNS returned NXDOMAIN), so there is nothing protecting it.',
+      grade: 'Grade', policy: 'Policy', coverage: 'Coverage', reportsTo: 'Reports to', notSet: 'not set',
+      rowDmarc: 'DMARC', rowSpf: 'SPF', rowDkim: 'DKIM', rowMx: 'MX',
+      present: 'found', missing: 'missing', dkimNone: 'none found on common selectors', mxYes: 'receives mail', mxNo: 'no mail servers',
+      rawRecords: 'Raw DNS records', verdictF: 'Anyone can send email pretending to be this domain.',
+      verdictNone: 'Reports are collected, but spoofed mail is still delivered.',
+      verdictMid: 'Partially protected — spoofed mail is filtered, with gaps.',
+      verdictA: 'Strongly protected against direct spoofing.',
+      issues: {
+        no_dmarc: 'No DMARC record found. Anyone can send email pretending to be this domain.',
+        policy_none: 'DMARC policy is p=none: monitoring only, spoofed mail is still delivered.',
+        policy_missing: 'DMARC record has no valid p= policy.',
+        pct_partial: 'Policy applies to only part of the mail (pct below 100).',
+        no_rua: 'No rua= address: aggregate reports go nowhere, so abuse stays invisible.',
+        no_spf: 'No SPF record found.',
+        spf_softfail: 'SPF ends in ~all (softfail). -all is the stricter setting.',
+        spf_weak_all: 'SPF ends in a weak all mechanism, which barely restricts senders.',
+        spf_too_many_lookups: 'SPF uses more than 10 DNS lookups; SPF checks will break.',
+        no_mx: 'No MX records: the domain does not receive mail (fine for a send-only domain).' } },
+    zh: { checking: '检查中…', check: '检查 DMARC', invalid: '这不像一个域名。粘贴 example.com 这样的域名——完整网址或邮箱地址也可以。',
+      failed: '这次 DNS 查询没在浏览器里跑完。稍后再试——没有存下任何东西。',
+      nxdomain: '这个域名不存在（DNS 返回 NXDOMAIN），自然也没有任何防护。',
+      grade: '评级', policy: '策略', coverage: '覆盖', reportsTo: '报告发往', notSet: '未设置',
+      rowDmarc: 'DMARC', rowSpf: 'SPF', rowDkim: 'DKIM', rowMx: 'MX',
+      present: '已找到', missing: '缺失', dkimNone: '常见 selector 上没找到', mxYes: '可收信', mxNo: '无邮件服务器',
+      rawRecords: '原始 DNS 记录', verdictF: '任何人都能冒用这个域名发信。',
+      verdictNone: '报告有人收了，但冒用邮件照样投递。',
+      verdictMid: '部分防护——冒用邮件会被过滤，但有缺口。',
+      verdictA: '对直接冒用有强防护。',
+      issues: {
+        no_dmarc: '没有 DMARC 记录。任何人都能冒用这个域名发信。',
+        policy_none: 'DMARC 策略是 p=none：只有监控，冒用邮件照样投递。',
+        policy_missing: 'DMARC 记录没有有效的 p= 策略。',
+        pct_partial: '策略只覆盖一部分邮件（pct 低于 100）。',
+        no_rua: '没有 rua= 地址：汇总报告无处可去，冒用行为无人看见。',
+        no_spf: '没有 SPF 记录。',
+        spf_softfail: 'SPF 以 ~all 结尾（软失败）。-all 更严格。',
+        spf_weak_all: 'SPF 以宽松的 all 机制结尾，几乎不限制发信方。',
+        spf_too_many_lookups: 'SPF 的 DNS 查询超过 10 次上限，SPF 验证会失效。',
+        no_mx: '没有 MX 记录：该域名不收信（只发不收的域名没问题）。' } }
+  };
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* --- core (same logic as tests/dmarc-core) --- */
+  function cleanDomain(v) {
+    if (typeof v !== 'string') return null;
+    var s = v.trim().toLowerCase();
+    if (!s) return null;
+    s = s.replace(/^[a-z][a-z0-9+.-]*:\/\//, '');
+    s = s.split('/')[0].split('?')[0].split('#')[0].split(':')[0];
+    if (s.indexOf('@') >= 0) s = s.split('@').pop();
+    s = s.replace(/^\[|\]$/g, '').replace(/\.+$/, '').trim();
+    if (s.indexOf('www.') === 0) s = s.slice(4);
+    if (!s || s.length > 253 || /\s/.test(s)) return null;
+    if (!/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/.test(s)) return null;
+    return s;
+  }
+  function joinTxt(data) {
+    if (typeof data !== 'string') return '';
+    var parts = data.match(/"([^"]*)"/g);
+    return parts ? parts.map(function (p) { return p.slice(1, -1); }).join('') : data;
+  }
+  function parseTags(record) {
+    var tags = {};
+    record.split(';').forEach(function (part) {
+      var i = part.indexOf('=');
+      if (i < 0) return;
+      var k = part.slice(0, i).trim().toLowerCase(), v = part.slice(i + 1).trim();
+      if (k) tags[k] = v;
+    });
+    return tags;
+  }
+  function parseDMARC(records) {
+    var rec = null;
+    (records || []).forEach(function (r) { if (!rec && /^\s*v\s*=\s*DMARC1/i.test(r)) rec = r; });
+    if (!rec) return null;
+    var t = parseTags(rec);
+    return { raw: rec, policy: (t.p || '').toLowerCase() || null,
+      pct: t.pct !== undefined ? parseInt(t.pct, 10) : 100,
+      rua: t.rua || null, adkim: (t.adkim || 'r').toLowerCase(), aspf: (t.aspf || 'r').toLowerCase() };
+  }
+  function parseSPF(records) {
+    var rec = null;
+    (records || []).forEach(function (r) { if (!rec && /^\s*v\s*=\s*spf1(\s|$)/i.test(r)) rec = r; });
+    if (!rec) return null;
+    var all = rec.match(/([~?+-])all\b/i);
+    return { raw: rec, allQualifier: all ? all[1] : null,
+      lookupCount: (rec.match(/\b(include:|a:|mx:|ptr:|exists:|redirect=)/gi) || []).length };
+  }
+  function gradeIt(dmarc, spf, hasMX) {
+    var issues = [], score = 0;
+    if (!dmarc) { issues.push({ level: 'fail', code: 'no_dmarc' }); }
+    else {
+      score += 30;
+      if (dmarc.policy === 'reject') score += 40;
+      else if (dmarc.policy === 'quarantine') score += 25;
+      else if (dmarc.policy === 'none') { score += 5; issues.push({ level: 'warn', code: 'policy_none' }); }
+      else issues.push({ level: 'fail', code: 'policy_missing' });
+      if (dmarc.policy && dmarc.policy !== 'none') {
+        if (dmarc.pct >= 100) score += 10; else issues.push({ level: 'warn', code: 'pct_partial' });
+      }
+      if (!dmarc.rua) issues.push({ level: 'warn', code: 'no_rua' }); else score += 5;
+      if (dmarc.adkim === 's' || dmarc.aspf === 's') score += 5;
+    }
+    if (!spf) issues.push({ level: 'fail', code: 'no_spf' });
+    else {
+      score += 5;
+      if (spf.allQualifier === '-') score += 5;
+      else if (spf.allQualifier === '~') issues.push({ level: 'warn', code: 'spf_softfail' });
+      else if (spf.allQualifier === '?' || spf.allQualifier === '+') issues.push({ level: 'warn', code: 'spf_weak_all' });
+      if (spf.lookupCount > 10) issues.push({ level: 'fail', code: 'spf_too_many_lookups' });
+    }
+    if (!hasMX) issues.push({ level: 'warn', code: 'no_mx' });
+    score = Math.max(0, Math.min(100, score));
+    var letter = !dmarc ? 'F' : score >= 85 ? 'A' : score >= 70 ? 'B' : score >= 50 ? 'C' : score >= 35 ? 'D' : 'F';
+    return { score: score, letter: letter, issues: issues };
+  }
+
+  /* --- DNS-over-HTTPS with fallback --- */
+  function fetchJson(url, ms) {
+    var ctl = new AbortController();
+    var to = setTimeout(function () { ctl.abort(); }, ms);
+    return fetch(url, { headers: { 'accept': 'application/dns-json' }, signal: ctl.signal })
+      .then(function (r) { clearTimeout(to); if (!r.ok) throw new Error('http'); return r.json(); });
+  }
+  function doh(name, type) {
+    var q = '?name=' + encodeURIComponent(name) + '&type=' + type;
+    return fetchJson('https://cloudflare-dns.com/dns-query' + q, 12000)
+      .catch(function () { return fetchJson('https://dns.google/resolve' + q, 12000); });
+  }
+  function txtOf(resp) {
+    if (!resp || !resp.Answer) return [];
+    return resp.Answer.filter(function (a) { return a.type === 16; }).map(function (a) { return joinTxt(a.data); });
+  }
+  var SELECTORS = ['google', 'selector1', 'selector2', 'default', 'mail', 'k1', 's1', 'dkim'];
+
+  function render(domain, rep, raw) {
+    var t = T[lang()];
+    var verdict = !rep.dmarc ? t.verdictF : rep.dmarc.policy === 'none' ? t.verdictNone : rep.score >= 85 ? t.verdictA : t.verdictMid;
+    var rows = '';
+    rows += '<tr><th>' + t.rowDmarc + '</th><td>' + (rep.dmarc
+      ? esc(t.present) + ' — ' + t.policy + ' <b>' + esc(rep.dmarc.policy || '?') + '</b>, ' + t.coverage + ' ' + rep.dmarc.pct + '%, ' + t.reportsTo + ' ' + (rep.dmarc.rua ? esc(rep.dmarc.rua) : esc(t.notSet))
+      : esc(t.missing)) + '</td></tr>';
+    rows += '<tr><th>' + t.rowSpf + '</th><td>' + (rep.spf
+      ? esc(t.present) + ' — ' + esc(rep.spf.allQualifier ? rep.spf.allQualifier + 'all' : 'no all') + ', ~' + rep.spf.lookupCount + ' DNS lookups'
+      : esc(t.missing)) + '</td></tr>';
+    rows += '<tr><th>' + t.rowDkim + '</th><td>' + (rep.dkim.length
+      ? rep.dkim.map(function (d) { return esc(d.selector); }).join(', ')
+      : esc(t.dkimNone)) + '</td></tr>';
+    rows += '<tr><th>' + t.rowMx + '</th><td>' + (rep.hasMX ? esc(t.mxYes) : esc(t.mxNo)) + '</td></tr>';
+    var issues = rep.issues.map(function (i) {
+      return '<li>' + (i.level === 'fail' ? '✖ ' : '⚠ ') + esc(t.issues[i.code] || i.code) + '</li>';
+    }).join('');
+    box.innerHTML =
+      '<div class="dc-grade"><div class="dc-badge dc-g' + rep.grade + '">' + rep.grade + '</div>' +
+      '<div><div class="dc-score">' + rep.score + ' / 100</div><div><b>' + esc(domain) + '</b> — ' + esc(verdict) + '</div></div></div>' +
+      '<table class="dc-rows">' + rows + '</table>' +
+      (issues ? '<ul class="dc-issues">' + issues + '</ul>' : '') +
+      '<details><summary>' + esc(t.rawRecords) + '</summary><p class="dc-raw">' + esc(raw.join('\n')) + '</p></details>';
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var t = T[lang()];
+    err.textContent = '';
+    box.innerHTML = '';
+    var domain = cleanDomain(input.value);
+    if (!domain) { err.textContent = t.invalid; return; }
+    btn.disabled = true;
+    btn.textContent = t.checking;
+    var raw = [];
+    Promise.all([
+      doh('_dmarc.' + domain, 'TXT'),
+      doh(domain, 'TXT'),
+      doh(domain, 'MX')
+    ]).then(function (res) {
+      var dmarcTxt = txtOf(res[0]);
+      var allTxt = txtOf(res[1]);
+      dmarcTxt.forEach(function (r) { raw.push('_dmarc.' + domain + ' TXT ' + r); });
+      allTxt.forEach(function (r) { raw.push(domain + ' TXT ' + r); });
+      var hasMX = !!(res[2] && res[2].Answer && res[2].Answer.some(function (a) { return a.type === 15; }));
+      var nx = res[2] && res[2].Status === 3;
+      var probes = SELECTORS.map(function (sel) {
+        return doh(sel + '._domainkey.' + domain, 'TXT').then(function (r) {
+          var hit = txtOf(r).filter(function (x) { return /v\s*=\s*DKIM1/i.test(x) || /\bp\s*=/.test(x); });
+          return hit.length ? { selector: sel } : null;
+        }).catch(function () { return null; });
+      });
+      return Promise.all(probes).then(function (found) {
+        var dmarc = parseDMARC(dmarcTxt);
+        var spf = parseSPF(allTxt);
+        var g = gradeIt(dmarc, spf, hasMX);
+        render(domain, { dmarc: dmarc, spf: spf, hasMX: hasMX, dkim: found.filter(Boolean),
+          grade: g.letter, score: g.score, issues: g.issues }, raw);
+        if (nx) err.textContent = t.nxdomain;
+      });
+    }).catch(function () {
+      err.textContent = t.failed;
+    }).then(function () {
+      btn.disabled = false;
+      btn.innerHTML = '<span class="le">Check DMARC</span><span class="lz">检查 DMARC</span>';
+    });
+  });
+})();
+</script>
+</body>
+</html>
