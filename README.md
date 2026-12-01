@@ -1,7 +1,6 @@
 # EmailCheck 站（email.newkwlab.com）— 待部署包
 
-静态站，GitHub Pages 托管，一仓一站。首页＝免费单查工具页（调生产 API
-https://emailcheck-api.pages.dev），另有 10 个问题页（/questions/<slug>/）。
+静态站，GitHub Pages 托管，一仓一站。首页＝免费单查工具页（调生产 API），另有 10 个问题页（/questions/<slug>/）。
 全站中英双语切换（默认英文）。本地构建完成于 2026-11-09，尚未部署。
 
 页面由两部分组成：`index.html` 手写；问题页由
