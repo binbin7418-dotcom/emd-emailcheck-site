@@ -84,8 +84,8 @@
     <p class="bk-trust"><span class="le">✓ Free &nbsp;·&nbsp; ✓ No sign-up &nbsp;·&nbsp; ✓ Live DNS lookup, nothing stored</span><span class="lz">✓ 免费 &nbsp;·&nbsp; ✓ 不用注册 &nbsp;·&nbsp; ✓ 实时查 DNS，不存数据</span></p>
     <p class="err" id="dc-error" role="alert"></p>
     <div class="result" id="dc-result" aria-live="polite"></div>
-    <p class="small muted le">The check runs in your browser against public DNS (Cloudflare/Google DNS-over-HTTPS). DKIM is probed on the common selectors — a domain can use a custom selector this probe cannot see.</p>
-    <p class="small muted lz">检查在你的浏览器里直查公共 DNS（Cloudflare/Google 的 DNS-over-HTTPS）。DKIM 只探测常见 selector——域名若用自选 selector，本探测看不到。</p>
+    <p class="small muted le">The check runs in your browser against public DNS (Cloudflare/Google DNS-over-HTTPS). DKIM is probed on the common selectors (google, selector1, selector2, default, mail, k1, s1, dkim) — a domain can use a custom selector this probe cannot see.</p>
+    <p class="small muted lz">检查在你的浏览器里直查公共 DNS（Cloudflare/Google 的 DNS-over-HTTPS）。DKIM 只探测常见 selector（google、selector1、selector2、default、mail、k1、s1、dkim）——域名若用自选 selector，本探测看不到。</p>
   </section>
 
   <h2><span class="no">01</span><span class="le">How it works</span><span class="lz">怎么工作</span></h2>
@@ -106,7 +106,7 @@
     <p>一次 DMARC 检查是照片、不是守卫。改 DNS、换邮件服务商、周五下午接了个营销工具——每一次都可能把记录改弱或删掉，而且坏掉时没有任何报错，冒用漏洞就这么悄悄重开。EmailCheck 的监控档每天重查订阅域名、解析汇总报告，防护一有变化或降级就发邮件提醒。监控开放前，同样的重查可通过 <a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api" rel="noopener">EmailCheck API</a> 程序化完成——本页始终免费。</p>
   </div>
 
-  <h2><span class="no">03</span><span class="le">Questions</span><span class="lz">常见问题</span></h2>
+  <p class="le"><strong>Monitoring is planned, not yet open.</strong> Want an email when it launches? Write to wbin7419@gmail.com with the subject "DMARC monitoring" and we will notify you first. This checker is a free tool: it does not use your EmailCheck API credits.</p> <p class="lz"><strong>监控功能还在计划中、尚未上线。</strong>想在上线时第一时间收到通知？发邮件到 wbin7419@gmail.com、标题写「DMARC monitoring」，上线时优先通知你。本检查器是免费工具，不消耗你的 EmailCheck API 额度。</p> <h2><span class="no">03</span><span class="le">Questions</span><span class="lz">常见问题</span></h2>
   <details>
     <summary><span class="le">What is DMARC?</span><span class="lz">DMARC 是什么？</span></summary>
     <p class="le">DMARC is a DNS record that tells receiving mail servers what to do with email that claims to be from your domain but fails authentication: deliver it anyway (p=none), quarantine it (p=quarantine), or reject it (p=reject). Without DMARC, anyone can send email pretending to be your domain.</p>
