@@ -79,7 +79,7 @@
 <li><strong>NeverBounce (probing).</strong> Pay-as-you-go is $8 per 1,000 credits — $80 for 10,000 — and credits expire after 12 months. The Growth subscription starts at $49/month. Its pricing page invites you to start free but does not state a free credit amount.</li>
 <li><strong>Bouncer (probing).</strong> Pay-as-you-go lists 1,000 credits for $8 and 10,000 for $60, scaling down to $0.002 per check at 1,000,000 credits. Credits never expire; 100 free credits to start.</li>
 <li><strong>MillionVerifier (probing).</strong> The cheapest per-check rate at bulk scale: 100,000 credits listed at $149, with 100 free credits on signup and credits that never expire. One honest footnote: on the day we checked, two of its own official pages disagreed on the 1,000,000-credit price ($449 vs $389) — check the live figure before budgeting at that scale.</li>
-<li><strong>EmailCheck.</strong> Free BASIC tier: 1,000 checks a month. PRO: $9/month including 10,000 checks. ULTRA: $29/month including 50,000 checks. No credit packs, no expiry — a flat subscription sold through RapidAPI, with a batch endpoint (up to 100 addresses per call) included on every tier.</li>
+<li><strong>EmailCheck.</strong> Free BASIC tier: 100 checks a month. PRO: $9/month including 10,000 checks. ULTRA: $29/month including 50,000 checks. No credit packs, no expiry — a flat subscription sold through RapidAPI, with a batch endpoint (up to 100 addresses per call) included on every tier.</li>
 </ul></div>
   <div class="lz"><p>以下数字来自各家官方定价页，2026-11-10 当日读取。credits 是否过期按下文标注；订阅行含注明的月度额度。</p>
 <ul>
@@ -87,7 +87,7 @@
 <li><strong>NeverBounce（探测型）。</strong>按量 $8/1,000 credits——10,000 次即 $80——credits 12 个月过期。Growth 订阅 $49/月起。定价页称可免费开始，但未注明免费 credits 数量。</li>
 <li><strong>Bouncer（探测型）。</strong>按量标价 1,000 credits $8、10,000 credits $60，量大时降至 $0.002/次（1,000,000 credits 档）。credits 永不过期；起步送 100 免费 credits。</li>
 <li><strong>MillionVerifier（探测型）。</strong>大批量单价最低：100,000 credits 标价 $149，注册送 100 免费 credits，credits 永不过期。一个诚实的脚注：核对当天，它自家两个官方页面对 1,000,000 credits 的价格标示不一致（$449 与 $389）——按这个量级做预算前请看实时价格。</li>
-<li><strong>EmailCheck。</strong>免费 BASIC 档每月 1,000 次。PRO $9/月含 10,000 次。ULTRA $29/月含 50,000 次。没有 credits 包、没有过期——通过 RapidAPI 销售的固定订阅，每档都含批量端点（一次最多 100 条）。</li>
+<li><strong>EmailCheck。</strong>免费 BASIC 档每月 100 次。PRO $9/月含 10,000 次。ULTRA $29/月含 50,000 次。没有 credits 包、没有过期——通过 RapidAPI 销售的固定订阅，每档都含批量端点（一次最多 100 条）。</li>
 </ul></div>
   <h2><span class="le">When ZeroBounce — or a rival — is the better choice</span><span class="lz">什么时候 ZeroBounce（或它的对手）才是对的选择</span></h2>
   <div class="le"><p>Buy a probing verifier when the conclusion you need is about a mailbox, not a domain:</p>
@@ -109,14 +109,14 @@
 <ul>
 <li><strong>Signup and checkout forms.</strong> The expensive mistakes there are typos (a suggestion rescues the signup), disposable addresses and dead domains — all answerable in one fast call, at $9 per 10,000 signups.</li>
 <li><strong>Domain risk screening.</strong> Domain age in days, authentication posture (SPF/DMARC/DKIM) and disposable/role signals are in every response — the fields a fraud or lead-quality filter actually consumes.</li>
-<li><strong>Predictable billing.</strong> A flat $9 or $29 a month with a stated quota, instead of credit packs with minimum buys and expiry clocks. The free tier (1,000/month) is enough to wire and test the integration before paying anything.</li>
+<li><strong>Predictable billing.</strong> A flat $9 or $29 a month with a stated quota, instead of credit packs with minimum buys and expiry clocks. The free tier (100/month) is enough to wire and test the integration before paying anything.</li>
 </ul>
 <p>Every EmailCheck response carries the 0–100 score and the signals behind the verdict. The two tools compose: screen with EmailCheck at input time, and run a probing verifier over the list before a big send. This page's prices are dated so you can re-check them before you decide.</p></div>
   <div class="lz"><p>当检查跑在产品内部、发生在输入当下时，买 EmailCheck：</p>
 <ul>
 <li><strong>注册与结账表单。</strong>那里最贵的错误是拼写（一条建议就救回一个注册）、一次性地址和死域名——一次快速调用全答，$9 查 10,000 个注册。</li>
 <li><strong>域名风险筛查。</strong>域名年龄（天）、认证配置（SPF/DMARC/DKIM）、一次性/角色信号都在每个响应里——正是风控和线索质量过滤器真正要吃的字段。</li>
-<li><strong>账算得清。</strong>$9 或 $29 一月的固定订阅、额度写明，不用面对起购门槛和过期时钟的 credits 包。免费档（1,000 次/月）够先把集成接好、测完再付钱。</li>
+<li><strong>账算得清。</strong>$9 或 $29 一月的固定订阅、额度写明，不用面对起购门槛和过期时钟的 credits 包。免费档（100 次/月）够先把集成接好、测完再付钱。</li>
 </ul>
 <p>EmailCheck 的每个响应都带 0–100 分和裁决背后的信号。两个工具是接力：输入当下用 EmailCheck 筛，大发送前再拿探测型工具跑一遍名单。本页价格都标了核对日期，决定前你可以自己再核一遍。</p></div>
 
@@ -142,7 +142,7 @@
     <li><a href="../best-email-verification-api/">What is the best email verification API?</a></li>
     <li><a href="../how-much-does-it-cost-to-verify-10000-emails/">How much should it cost to verify 10,000 emails?</a></li>
     <li><a href="../does-email-verification-check-if-a-mailbox-exists/">What does an email verification API actually check?</a></li>
-   <li><a href="../../compare/emailcheck-vs-disify/">EmailCheck vs Disify — email verification APIs compared</a></li>
+    <li><a href="../../compare/emailcheck-vs-disify/">EmailCheck vs Disify — email verification APIs compared</a></li>
   </ul>
 </main>
 
