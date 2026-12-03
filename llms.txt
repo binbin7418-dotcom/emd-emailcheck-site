@@ -30,7 +30,7 @@ The free checker on this site's homepage runs the same production check.
 ## Pricing (subscriptions run on the marketplaces)
 
 RapidAPI (https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api):
-- BASIC: free, 1,000 calls per month
+- BASIC: free, 100 calls per month
 - PRO: $9/month, 10,000 calls per month
 - ULTRA: $29/month, 50,000 calls per month
 
@@ -68,9 +68,5 @@ EmailCheck) is available on Gumroad; the credits never expire.
 - /questions/how-to-verify-an-email-address-for-free/
 - /questions/can-you-verify-an-email-address-without-sending-an-email/
 - /questions/what-makes-an-email-address-valid/
-- /dmarc-checker/ — free DMARC record checker
-- /questions/how-accurate-is-bulk-email-verification/
-- /questions/how-to-fix-email-address-typos-in-a-mailing-list/
-- /questions/how-to-verify-catch-all-email-addresses/
 
 Contact: binbin7418@gmail.com
