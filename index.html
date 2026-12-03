@@ -81,6 +81,31 @@
      "@type": "Question",
      "name": "How many addresses can I validate in one batch call?",
      "acceptedAnswer": { "@type": "Answer", "text": "Up to 100. A bad entry marks only itself invalid; the batch itself still succeeds, and the summary reports counts and percentages per verdict." }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does it cost to verify 10,000 emails?",
+     "acceptedAnswer": { "@type": "Answer", "text": "On RapidAPI, PRO is $9 a month and includes 10,000 checks — $9 per 10,000, against a market consensus of roughly $25–75 per 10,000. ULTRA is $29 a month for 50,000." }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I check an email address for free?",
+     "acceptedAnswer": { "@type": "Answer", "text": "Yes. The checkers on this site are free — 1,000 checks a month, no account and no card. On RapidAPI the BASIC plan is free at 100 checks a month; on api.market there is a 7-day free trial with 100 calls." }
+    },
+    {
+     "@type": "Question",
+     "name": "What does EmailCheck return for a catch-all domain?",
+     "acceptedAnswer": { "@type": "Answer", "text": "A catch-all domain accepts mail for any address, so MX alone cannot prove a mailbox exists. EmailCheck returns a catch-all risk signal with the score, and the verdict reflects that risk instead of claiming a hard valid." }
+    },
+    {
+     "@type": "Question",
+     "name": "Do you store the addresses I check?",
+     "acceptedAnswer": { "@type": "Answer", "text": "No. Addresses are checked in real time and never stored — closing the tab clears your list." }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens if one address in a batch is malformed?",
+     "acceptedAnswer": { "@type": "Answer", "text": "Only that entry is marked invalid. The batch still succeeds and returns a structured result for every row, with summary counts per verdict — never an empty response in place of an answer." }
     }
    ]
   }
@@ -99,7 +124,6 @@
       <a href="#pricing"><span class="le">Pricing</span><span class="lz">价格</span></a>
       <a href="questions/best-email-verification-api/"><span class="le">Questions</span><span class="lz">问题页</span></a>
       <a href="bulk-email-checker/"><span class="le">Bulk checker</span><span class="lz">批量检查</span></a>
-     <a href="dmarc-checker/"><span class="le">DMARC checker</span><span class="lz">DMARC 检查</span></a>
       <a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api" rel="noopener">RapidAPI</a>
       <button class="langbtn" data-setlang type="button">中文 / EN</button>
     </nav>
@@ -112,8 +136,8 @@
     <span class="lz">把「到底查了什么」写清楚的邮箱验证 API</span>
   </h1>
 
-  <p class="lede le">EmailCheck is an email verification API that checks an address end to end — syntax, MX routing, disposable and role-account signals, likely typos with a correction, domain age from registration records, and a catch-all risk signal — and returns a 0–100 score with a valid / risky / invalid verdict, for one address or a batch of up to 100. Free tier: 1,000 checks a month on RapidAPI; PRO is $9/month for 10,000.</p>
-  <p class="lede lz">EmailCheck 是一个邮箱验证 API，把一个地址从头查到尾——格式、MX 路由、一次性与角色账号信号、疑似拼写错误及纠正建议、来自注册记录的域名年龄、catch-all 风险信号——返回 0–100 分与 valid / risky / invalid 裁决，支持单条或一次最多 100 条批量。免费档：RapidAPI 上每月 1,000 次；PRO 为 $9/月、10,000 次。</p>
+  <p class="lede le">EmailCheck is an email verification API that checks an address end to end — syntax, MX routing, disposable and role-account signals, likely typos with a correction, domain age from registration records, and a catch-all risk signal — and returns a 0–100 score with a valid / risky / invalid verdict, for one address or a batch of up to 100. Free tier: 100 checks a month on RapidAPI; PRO is $9/month for 10,000.</p>
+  <p class="lede lz">EmailCheck 是一个邮箱验证 API，把一个地址从头查到尾——格式、MX 路由、一次性与角色账号信号、疑似拼写错误及纠正建议、来自注册记录的域名年龄、catch-all 风险信号——返回 0–100 分与 valid / risky / invalid 裁决，支持单条或一次最多 100 条批量。免费档：RapidAPI 上每月 100 次；PRO 为 $9/月、10,000 次。</p>
 
   <!-- ============ TOOL ============ -->
   <section class="tool" aria-label="Free email check">
@@ -197,7 +221,7 @@
       <h3>RapidAPI</h3>
       <table>
         <tr><th><span class="le">Plan</span><span class="lz">档位</span></th><th><span class="le">Price</span><span class="lz">价格</span></th><th><span class="le">Included</span><span class="lz">含调用量</span></th></tr>
-        <tr><td>BASIC</td><td><span class="le">Free</span><span class="lz">免费</span></td><td>1,000 <span class="le">calls/month</span><span class="lz">次/月</span></td></tr>
+        <tr><td>BASIC</td><td><span class="le">Free</span><span class="lz">免费</span></td><td>100 <span class="le">calls/month</span><span class="lz">次/月</span></td></tr>
         <tr><td>PRO</td><td>$9<span class="le">/month</span><span class="lz">/月</span></td><td>10,000 <span class="le">calls/month</span><span class="lz">次/月</span></td></tr>
         <tr><td>ULTRA</td><td>$29<span class="le">/month</span><span class="lz">/月</span></td><td>50,000 <span class="le">calls/month</span><span class="lz">次/月</span></td></tr>
       </table>
@@ -214,8 +238,8 @@
       <p><a href="https://api.market/store/visionwell" rel="noopener"><span class="le">Find EmailCheck on api.market →</span><span class="lz">去 api.market 找 EmailCheck →</span></a></p>
     </div>
   </div>
-  <p class="small muted le">The free tiers differ on purpose: RapidAPI gives 1,000 calls every month; api.market gives a 7-day trial with 100 calls. A Zyla listing has also been submitted and is under review.</p>
-  <p class="small muted lz">两处免费口径不一样，别看混：RapidAPI 是每月 1,000 次；api.market 是 7 天试用共 100 次。Zyla 也已提交，正在审核中。</p>
+  <p class="small muted le">The free tiers differ on purpose: RapidAPI gives 100 calls every month; api.market gives a 7-day trial with 100 calls. A Zyla listing has also been submitted and is under review.</p>
+  <p class="small muted lz">两处免费口径不一样，别看混：RapidAPI 是每月 100 次；api.market 是 7 天试用共 100 次。Zyla 也已提交，正在审核中。</p>
 
   <!-- ============ QUESTIONS ============ -->
   <h2><span class="no">04</span><span class="le">Questions buyers actually ask</span><span class="lz">买家真正在问的问题</span></h2>
@@ -259,6 +283,31 @@
     <p class="le">Up to 100. A bad entry marks only itself invalid; the batch itself still succeeds, and the summary reports counts and percentages per verdict.</p>
     <p class="lz">最多 100 条。坏条目只把自己标成 invalid，整批照常成功，summary 会给出各裁决的计数与百分比。</p>
   </details>
+  <details>
+    <summary><span class="le">How much does it cost to verify 10,000 emails?</span><span class="lz">验 10,000 个邮箱要多少钱？</span></summary>
+    <p class="le">On RapidAPI, PRO is $9 a month and includes 10,000 checks — $9 per 10,000, against a market consensus of roughly $25–75 per 10,000. ULTRA is $29 a month for 50,000.</p>
+    <p class="lz">RapidAPI 上 PRO 是 $9/月、含 10,000 次——即 $9/万次，而市场共识价约为 $25–75/万次。ULTRA 是 $29/月、50,000 次。</p>
+  </details>
+  <details>
+    <summary><span class="le">Can I check an email address for free?</span><span class="lz">可以免费查邮箱吗？</span></summary>
+    <p class="le">Yes. The checkers on this site are free — 1,000 checks a month, no account and no card. On RapidAPI the BASIC plan is free at 100 checks a month; on api.market there is a 7-day free trial with 100 calls.</p>
+    <p class="lz">可以。本站的检查器免费——每月 1,000 次，不用账号、不用卡。RapidAPI 上 BASIC 档免费、每月 100 次；api.market 是 7 天免费试用共 100 次。</p>
+  </details>
+  <details>
+    <summary><span class="le">What does EmailCheck return for a catch-all domain?</span><span class="lz">catch-all 域名会返回什么？</span></summary>
+    <p class="le">A catch-all domain accepts mail for any address, so MX alone cannot prove a mailbox exists. EmailCheck returns a catch-all risk signal with the score, and the verdict reflects that risk instead of claiming a hard valid.</p>
+    <p class="lz">catch-all 域名对任何地址都收信，光靠 MX 证明不了邮箱真实存在。EmailCheck 会随分数返回 catch-all 风险信号，裁决体现这个风险，不会硬说 valid。</p>
+  </details>
+  <details>
+    <summary><span class="le">Do you store the addresses I check?</span><span class="lz">你们会保存我查的地址吗？</span></summary>
+    <p class="le">No. Addresses are checked in real time and never stored — closing the tab clears your list.</p>
+    <p class="lz">不会。地址实时检查、从不保存——关掉标签页，名单就清了。</p>
+  </details>
+  <details>
+    <summary><span class="le">What happens if one address in a batch is malformed?</span><span class="lz">批量里有一条格式坏了会怎样？</span></summary>
+    <p class="le">Only that entry is marked invalid. The batch still succeeds and returns a structured result for every row, with summary counts per verdict — never an empty response in place of an answer.</p>
+    <p class="lz">只有那一条会被标成 invalid。整批照常成功，每行都返回结构化结果，并给出各裁决的汇总计数——不会拿一个空响应代替答案。</p>
+  </details>
 </main>
 
 <footer>
@@ -268,6 +317,5 @@
   </div>
 </footer>
 <script src="assets/app.js"></script>
-<p style="text-align:center;font-size:13px;opacity:.75"><a href="https://newkwlab.com/directory/?utm_source=emailcheck&utm_medium=referral&utm_campaign=20261129-directory">NewKwLab AI Tools Directory</a></p>
 </body>
 </html>
