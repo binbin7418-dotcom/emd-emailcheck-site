@@ -80,8 +80,8 @@
 <li><strong>按段对比硬退信。</strong>发完之后，把退信率和分数段对齐。对你的名单来说准的验证工具，应该是分段能预测退信：valid 段硬退信接近零，risky 段明显更多。</li>
 </ul></div>
   <h2><span class="le">What EmailCheck returns per row</span><span class="lz">EmailCheck 逐行返回什么</span></h2>
-  <div class="le"><p>Every row gets the same domain-level checks as a single lookup — format, domain and MX health, disposable and role-account signals, a typo suggestion when one is likely, domain age, and catch-all risk — combined into a 0–100 score and a valid / risky / invalid verdict, with the fired signals named. The <a href="../../bulk-email-checker/">bulk email checker</a> runs a whole list in one call (up to 100 addresses per batch request) and returns the rows in order, so the bands survive the trip. Rows whose signals run out — typically catch-all domains — come back scored as risky, not silently passed as valid.</p></div>
-  <div class="lz"><p>每一行跑的域名级检查和单查完全相同——格式、域名与 MX 健康、一次性与角色账号信号、疑似拼写时的纠正建议、域名年龄、catch-all 风险——合成 0–100 分和 valid / risky / invalid 裁决，并写明触发的信号。<a href="../../bulk-email-checker/">批量检查器</a>一次调用跑完整个名单（每批最多 100 个地址），按原顺序逐行返回，分段不会在路上丢掉。信号到头的行——通常是 catch-all 域名——会以 risky 分数返回，而不是悄悄当成 valid 放行。</p></div>
+  <div class="le"><p>Every row gets the same domain-level checks as a single lookup — format, domain and MX health, disposable and role-account signals, a typo suggestion when one is likely, domain age, and catch-all risk — combined into a 0–100 score and a valid / risky / invalid / unknown verdict, with the fired signals named. The <a href="../../bulk-email-checker/">bulk email checker</a> runs a whole list in one call (up to 100 addresses per batch request) and returns the rows in order, so the bands survive the trip. Rows whose signals run out — typically catch-all domains — come back scored as risky, not silently passed as valid.</p></div>
+  <div class="lz"><p>每一行跑的域名级检查和单查完全相同——格式、域名与 MX 健康、一次性与角色账号信号、疑似拼写时的纠正建议、域名年龄、catch-all 风险——合成 0–100 分和 valid / risky / invalid / unknown 裁决，并写明触发的信号。<a href="../../bulk-email-checker/">批量检查器</a>一次调用跑完整个名单（每批最多 100 个地址），按原顺序逐行返回，分段不会在路上丢掉。信号到头的行——通常是 catch-all 域名——会以 risky 分数返回，而不是悄悄当成 valid 放行。</p></div>
 
 
   <section class="tool" aria-label="Try EmailCheck">
@@ -97,8 +97,8 @@
   </section>
 
   <div class="boundary">
-    <p class="le"><b>What gets checked:</b> address format, domain and MX health, disposable and role-account signals, likely typos with a correction, domain age from registration records, and catch-all risk — combined into a 0–100 score and a valid / risky / invalid verdict.</p>
-    <p class="lz"><b>查什么：</b>地址格式、域名与 MX 健康、一次性与角色账号信号、疑似拼写错误及纠正建议、来自注册记录的域名年龄、catch-all 风险——合成 0–100 分与 valid / risky / invalid 裁决。</p>
+    <p class="le"><b>What gets checked:</b> address format, domain and MX health, disposable and role-account signals, likely typos with a correction, domain age from registration records, and catch-all risk — combined into a 0–100 score and a valid / risky / invalid / unknown verdict.</p>
+    <p class="lz"><b>查什么：</b>地址格式、域名与 MX 健康、一次性与角色账号信号、疑似拼写错误及纠正建议、来自注册记录的域名年龄、catch-all 风险——合成 0–100 分与 valid / risky / invalid / unknown 裁决。</p>
   </div>
 
   <h2><span class="le">Related questions</span><span class="lz">相关问题</span></h2>
