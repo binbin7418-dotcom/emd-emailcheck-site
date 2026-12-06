@@ -576,7 +576,7 @@
     { "@type": "Question", "name": "What does the score mean?", "acceptedAnswer": { "@type": "Answer", "text": "A 0–100 domain risk score. It starts at 100 and is reduced for missing MX, unknown domains, disposable domains, role accounts and likely typos; verdicts are valid (≥80 with MX present), risky (50–79, or a likely typo) and invalid; when a domain's records cannot be read reliably, the verdict is unknown instead of a guess." } },
     { "@type": "Question", "name": "How many addresses can I validate in one batch call?", "acceptedAnswer": { "@type": "Answer", "text": "Up to 100. A bad entry marks only itself invalid; the batch itself still succeeds, and the summary reports counts and percentages per verdict." } },
     { "@type": "Question", "name": "How much does it cost to verify 10,000 emails?", "acceptedAnswer": { "@type": "Answer", "text": "On RapidAPI, PRO is $9 a month and includes 10,000 checks — $9 per 10,000, against a market consensus of roughly $25–75 per 10,000. ULTRA is $29 a month for 50,000." } },
-    { "@type": "Question", "name": "Can I check an email address for free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The checkers on this site are free — 1,000 checks a month, no account and no card. On RapidAPI the BASIC plan is free at 100 checks a month; on api.market there is a 7-day free trial with 100 calls." } },
+    { "@type": "Question", "name": "Can I check an email address for free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The checkers on this site are free — 100 checks a month, no account and no card. On RapidAPI the BASIC plan is free at 100 checks a month; on api.market there is a 7-day free trial with 100 calls." } },
     { "@type": "Question", "name": "What does EmailCheck return for a catch-all domain?", "acceptedAnswer": { "@type": "Answer", "text": "A catch-all domain accepts mail for any address, so MX alone cannot prove a mailbox exists. EmailCheck returns a catch-all risk signal with the score, and the verdict reflects that risk instead of claiming a hard valid." } },
     { "@type": "Question", "name": "Do you store the addresses I check?", "acceptedAnswer": { "@type": "Answer", "text": "No. Addresses are checked in real time and never stored — closing the tab clears your list." } },
     { "@type": "Question", "name": "What happens if one address in a batch is malformed?", "acceptedAnswer": { "@type": "Answer", "text": "Only that entry is marked invalid. The batch still succeeds and returns a structured result for every row, with summary counts per verdict — never an empty response in place of an answer." } }
@@ -1153,8 +1153,8 @@ noscript .js-only{display:none;}
     </details>
     <details>
       <summary><span class="le">Can I check an email address for free?</span><span class="lz">可以免费查邮箱吗？</span></summary>
-      <p class="le">Yes. The checkers on this site are free — 1,000 checks a month, no account and no card. On RapidAPI the BASIC plan is free at 100 checks a month; on api.market there is a 7-day free trial with 100 calls.</p>
-      <p class="lz">可以。本站的检查器免费——每月 1,000 次，不用账号、不用卡。RapidAPI 上 BASIC 档免费、每月 100 次；api.market 是 7 天免费试用共 100 次。</p>
+      <p class="le">Yes. The checkers on this site are free — 100 checks a month, no account and no card. On RapidAPI the BASIC plan is free at 100 checks a month; on api.market there is a 7-day free trial with 100 calls.</p>
+      <p class="lz">可以。本站的检查器免费——每月 100 次，不用账号、不用卡。RapidAPI 上 BASIC 档免费、每月 100 次；api.market 是 7 天免费试用共 100 次。</p>
     </details>
     <details>
       <summary><span class="le">What does EmailCheck return for a catch-all domain?</span><span class="lz">catch-all 域名会返回什么？</span></summary>
