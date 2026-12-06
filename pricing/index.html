@@ -41,7 +41,7 @@
     {"@type":"Question","name":"Why is EmailCheck cheaper than ZeroBounce?","acceptedAnswer":{"@type":"Answer","text":"EmailCheck focuses on domain-level verification — format, MX records, disposable and role-based detection, and typo correction — delivered through a lean API-first service. ZeroBounce charges $129 per 10,000 for a broader suite that includes SMTP-level probing and compliance certifications. If you need deep mailbox probing today, that difference matters; SMTP-level verification is in development at EmailCheck."}},
     {"@type":"Question","name":"What checks are included in the $9 price?","acceptedAnswer":{"@type":"Answer","text":"Every verification includes format validation, MX record lookup, disposable-domain detection, role-based account flagging, domain typo correction, and a catch-all risk classification with one of four verdicts: valid, invalid, risky or unknown."}},
     {"@type":"Question","name":"Is there a free way to try EmailCheck before paying?","acceptedAnswer":{"@type":"Answer","text":"Yes. Single addresses can be checked free on the free email checker page, and the bulk verifier checks your first 100 addresses free. Paid bulk verification is $9 per 10,000 addresses."}},
-    {"@type":"Question","name":"How do the prices scale for 100,000 emails?","acceptedAnswer":{"@type":"Answer","text":"At headline per-10,000 rates, 100,000 verifications cost: EmailCheck $90, Reoon $119, MillionVerifier $390, NeverBounce $500, Bouncer $600, ZeroBounce $1,290. Some vendors offer extra bulk discounts at very high volumes, so check each pricing page before a million-scale purchase."}}
+    {"@type":"Question","name":"How do the prices scale for 100,000 emails?","acceptedAnswer":{"@type":"Answer","text":"At headline per-10,000 rates, 100,000 verifications cost: EmailCheck $129 (ULTRA plan plus per-check overage), Reoon $119, MillionVerifier $390, NeverBounce $500, Bouncer $600, ZeroBounce $1,290. Some vendors offer extra bulk discounts at very high volumes, so check each pricing page before a million-scale purchase."}}
   ]
 }
 </script>
@@ -96,13 +96,14 @@
         <tr><th>Volume</th><th>EmailCheck</th><th>Reoon</th><th>MillionVerifier</th><th>NeverBounce</th><th>Bouncer</th><th>ZeroBounce</th></tr>
       </thead>
       <tbody>
-        <tr><td>1,000</td><td><strong>$0.90</strong></td><td>$1.19</td><td>$3.90</td><td>$5.00</td><td>$6.00</td><td>$12.90</td></tr>
+        <tr><td>1,000</td><td><strong>$9</strong></td><td>$1.19</td><td>$3.90</td><td>$5.00</td><td>$6.00</td><td>$12.90</td></tr>
         <tr><td>10,000</td><td><strong>$9</strong></td><td>$11.90</td><td>$39</td><td>$50</td><td>$60</td><td>$129</td></tr>
-        <tr><td>50,000</td><td><strong>$45</strong></td><td>$59.50</td><td>$195</td><td>$250</td><td>$300</td><td>$645</td></tr>
-        <tr><td>100,000</td><td><strong>$90</strong></td><td>$119</td><td>$390</td><td>$500</td><td>$600</td><td>$1,290</td></tr>
+        <tr><td>50,000</td><td><strong>$29</strong></td><td>$59.50</td><td>$195</td><td>$250</td><td>$300</td><td>$645</td></tr>
+        <tr><td>100,000</td><td><strong>$129</strong></td><td>$119</td><td>$390</td><td>$500</td><td>$600</td><td>$1,290</td></tr>
       </tbody>
     </table>
   </div>
+  <p>EmailCheck column: the RapidAPI plans — PRO is $9/month including 10,000 checks, ULTRA is $29/month including 50,000, and checks beyond a plan's quota cost $0.002 each, so 100,000 checks cost $29 + 50,000 × $0.002 = $129. Competitor columns multiply each vendor's headline per-10,000 rate by the volume.</p>
 
   <h2>What the $9 includes</h2>
   <ul>
@@ -139,7 +140,7 @@
     <p>Yes. Single addresses can be checked free on the <a href="https://email.newkwlab.com/free-email-checker/">free email checker</a> page, and the bulk verifier checks your first 100 addresses free. Paid bulk verification is $9 per 10,000 addresses.</p>
 
     <h3>How do the prices scale for 100,000 emails?</h3>
-    <p>At headline per-10,000 rates, 100,000 verifications cost: EmailCheck $90, Reoon $119, MillionVerifier $390, NeverBounce $500, Bouncer $600, ZeroBounce $1,290. Some vendors offer extra bulk discounts at very high volumes, so check each pricing page before a million-scale purchase.</p>
+    <p>At headline per-10,000 rates, 100,000 verifications cost: EmailCheck $129 (ULTRA plan plus per-check overage), Reoon $119, MillionVerifier $390, NeverBounce $500, Bouncer $600, ZeroBounce $1,290. Some vendors offer extra bulk discounts at very high volumes, so check each pricing page before a million-scale purchase.</p>
   </div>
 
   <footer>
