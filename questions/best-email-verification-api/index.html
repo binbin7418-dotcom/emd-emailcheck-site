@@ -61,11 +61,11 @@
   </div>
 
   <h2><span class="le">The four checks that matter</span><span class="lz">真正要比的四样</span></h2>
-  <div class="le"><p><strong>1. Graded verdicts, not bare labels.</strong> A usable verification result is a score plus the signals behind it, not a bare valid/invalid stamp. EmailCheck returns a 0–100 score, the signals that fired (disposable, role account, typo pattern, catch-all risk, domain age), and a valid / risky / invalid verdict, so you can set your own threshold for each use case.</p>
+  <div class="le"><p><strong>1. Graded verdicts, not bare labels.</strong> A usable verification result is a score plus the signals behind it, not a bare valid/invalid stamp. EmailCheck returns a 0–100 score, the signals that fired (disposable, role account, typo pattern, catch-all risk, domain age), and a valid / risky / invalid / unknown verdict, so you can set your own threshold for each use case.</p>
 <p><strong>2. A real batch endpoint.</strong> List cleaning is the main job, so look for a batch call with per-address results and a summary — not a loop of single calls billed one by one. EmailCheck's <code>POST /validate/batch</code> takes up to 100 addresses and returns every verdict plus counts and percentages.</p>
 <p><strong>3. Price per 10,000.</strong> The market consensus is $25–75 per 10,000 verifications (see the pricing page linked below). EmailCheck PRO is $9 per 10,000 requests; the free BASIC tier gives you 1,000 checks a month to test with.</p>
 <p><strong>4. How “unknown” is billed.</strong> The loudest complaint cluster in competitor reviews is paying full price for non-answers — catch-all and unknown results charged like real verdicts. Ask any vendor, before paying, what an unresolved address returns and what it costs.</p></div>
-  <div class="lz"><p><strong>1. 分级裁决，不给光秃秃的标签。</strong>能用的验证结果是一个分数加上背后的信号，不是一个光秃秃的 valid/invalid 印章。EmailCheck 返回 0–100 分、触发的信号（一次性、角色账号、拼写模式、catch-all 风险、域名年龄）和 valid / risky / invalid 裁决，你可以按自己的场景设阈值。</p>
+  <div class="lz"><p><strong>1. 分级裁决，不给光秃秃的标签。</strong>能用的验证结果是一个分数加上背后的信号，不是一个光秃秃的 valid/invalid 印章。EmailCheck 返回 0–100 分、触发的信号（一次性、角色账号、拼写模式、catch-all 风险、域名年龄）和 valid / risky / invalid / unknown 裁决，你可以按自己的场景设阈值。</p>
 <p><strong>2. 真批量端点。</strong>清洗名单是主要活儿，要找的是「一次批量调用、逐条返回＋汇总」，不是把单查循环一百遍按次收费。EmailCheck 的 <code>POST /validate/batch</code> 一次最多 100 条，返回每条裁决加计数与百分比。</p>
 <p><strong>3. 每万次价格。</strong>市场共识价是 $25–75/10,000 次（见下方价格页）。EmailCheck PRO 是 $9/10,000 次；免费 BASIC 档每月 1,000 次可以先试。</p>
 <p><strong>4. 「unknown」怎么计费。</strong>竞品差评里最响的一簇，就是为非答案全额付费——catch-all 和 unknown 跟真裁决一个价。付费前先问清任何一家：测不准的地址返回什么、收多少钱。</p></div>
@@ -90,8 +90,8 @@
   </section>
 
   <div class="boundary">
-    <p class="le"><b>What gets checked:</b> address format, domain and MX health, disposable and role-account signals, likely typos with a correction, domain age from registration records, and catch-all risk — combined into a 0–100 score and a valid / risky / invalid verdict.</p>
-    <p class="lz"><b>查什么：</b>地址格式、域名与 MX 健康、一次性与角色账号信号、疑似拼写错误及纠正建议、来自注册记录的域名年龄、catch-all 风险——合成 0–100 分与 valid / risky / invalid 裁决。</p>
+    <p class="le"><b>What gets checked:</b> address format, domain and MX health, disposable and role-account signals, likely typos with a correction, domain age from registration records, and catch-all risk — combined into a 0–100 score and a valid / risky / invalid / unknown verdict.</p>
+    <p class="lz"><b>查什么：</b>地址格式、域名与 MX 健康、一次性与角色账号信号、疑似拼写错误及纠正建议、来自注册记录的域名年龄、catch-all 风险——合成 0–100 分与 valid / risky / invalid / unknown 裁决。</p>
   </div>
 
   <h2><span class="le">Related questions</span><span class="lz">相关问题</span></h2>
@@ -100,8 +100,7 @@
     <li><a href="../how-accurate-are-email-verification-apis/">How accurate are email verification APIs, really?</a></li>
     <li><a href="../why-do-verifiers-charge-full-price-for-unknown-results/">Why does my email verifier charge full price for “unknown” and catch-all results?</a></li>
     <li><a href="../zerobounce-alternative/">What is a cheaper ZeroBounce alternative for email verification?</a></li>
-   <li><a href="../../compare/emailcheck-vs-disify/">EmailCheck vs Disify — email verification APIs compared</a></li>
-   <li><a href="/dmarc-checker/">DMARC checker</a></li>
+    <li><a href="../../compare/emailcheck-vs-disify/">EmailCheck vs Disify — email verification APIs compared</a></li>
   </ul>
 </main>
 
