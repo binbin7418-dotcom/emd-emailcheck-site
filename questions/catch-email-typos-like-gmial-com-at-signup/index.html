@@ -81,6 +81,79 @@
 </ol></div>
 
 
+  <h2><span class="le">The pattern, running live</span><span class="lz">这个模式，现场跑一遍</span></h2>
+  <p class="le">A working signup form wired to the production API. It is prefilled with a typo address — create the account and watch what the form does:</p>
+  <p class="lz">一个接了生产 API 的真注册表单，已预填一个拼错的地址——点「创建账号」，看表单怎么做：</p>
+  <section class="tool" aria-label="Signup form demo">
+    <form id="demo-form">
+      <input type="email" id="demo-email" value="test@gmial.com" autocomplete="off" required>
+      <button class="btn" id="demo-btn" type="submit"><span class="le">Create account</span><span class="lz">创建账号</span></button>
+    </form>
+    <div class="suggest-bar" id="demo-suggest" hidden>
+      <span id="demo-suggest-text"></span>
+      <span>
+        <button type="button" class="btn" id="demo-yes">Use this</button>
+        <button type="button" class="btn ghostbtn" id="demo-no">Keep mine</button>
+      </span>
+    </div>
+    <p class="small" id="demo-msg" role="status"></p>
+  </section>
+  <style>
+    .suggest-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#FFF6DE;border:1px solid #E3C878;border-radius:10px;padding:10px 14px;margin-top:12px}
+    .suggest-bar[hidden]{display:none}
+    .ghostbtn{background:transparent;border:1px solid #999;color:inherit}
+  </style>
+
+  <h2><span class="le">The shortest version of the code</span><span class="lz">最短接入代码</span></h2>
+  <p class="le">One call on submit (or on blur). If the API suggests a correction, ask — never rewrite the field silently. For production volume the same call runs on RapidAPI with your key; this page's demo uses the same public endpoint as the checker on this site.</p>
+  <p class="lz">提交时（或失焦时）调一次。API 给了纠正建议就问用户——永远不要静默改字段。生产量级下，同样的调用走 RapidAPI 加你的 key；本页演示用的是本站检查器同一个公开端点。</p>
+  <pre><code>async function checkBeforeSignup(email) {
+  const r = await fetch('https://emailcheck-api.pages.dev/validate?email='
+    + encodeURIComponent(email));
+  const d = await r.json();
+  if (d.suggestion) {
+    // Ask, never auto-replace:
+    if (confirm('Did you mean ' + d.suggestion + '?')) return d.suggestion;
+  }
+  if (d.verdict === 'invalid' &amp;&amp; !d.suggestion) {
+    throw new Error('This address cannot receive mail: ' + d.signals.join(', '));
+  }
+  return email; // valid, risky, or the user kept their address
+}</code></pre>
+
+  <h2><span class="le">One real return</span><span class="lz">一次真实返回</span></h2>
+  <p class="le">Captured from the production API on 2026-12-07 for the prefilled address above — not a mock-up:</p>
+  <p class="lz">2026-12-07 从生产 API 实抓，就是上面预填的那个地址——不是示意图：</p>
+  <pre><code>{
+  "email": "test@gmial.com",
+  "valid": false,
+  "score": 40,
+  "verdict": "invalid",
+  "checks": { "syntax": true, "domainExists": true, "mxFound": false,
+              "disposable": false, "roleAccount": false, "freeProvider": false },
+  "signals": ["no_mx_records", "domain_typo_likely"],
+  "mxRecords": [],
+  "suggestion": "test@gmail.com",
+  "typoLikely": true,
+  "domainAgeDays": 8608,
+  "catchAllRisk": "unknown",
+  "scope": "domain-level"
+}</code></pre>
+
+  <h2><span class="le">Suggest, don't block</span><span class="lz">只提示，不拦截</span></h2>
+  <div class="le"><ul>
+    <li><b>Suggestion present (typoLikely):</b> ask, one tap to accept. If the user declines, let them through with a warning if the typed domain cannot receive mail — the address is theirs, and the suggestion can occasionally be wrong.</li>
+    <li><b>Invalid with no suggestion</b> (bad syntax, dead domain, no MX): the only hard stop. Say which check failed so the user can fix it, instead of a generic "invalid email".</li>
+    <li><b>Risk signals</b> (disposable, role account, catch-all): never block a signup on these alone. Log them and decide later — a role account is often the right address for a business signup.</li>
+    <li><b>The check itself fails</b> (network, timeout): fail open. Let the signup through and lean on the confirmation email, rather than punishing the user for your outage.</li>
+  </ul></div>
+  <div class="lz"><ul>
+    <li><b>有纠正建议（typoLikely）：</b>问一句，一键接受。用户拒绝就放行，顶多加一句「该域名收不了信」的提醒——地址是用户的，建议偶尔也会错。</li>
+    <li><b>invalid 且无建议</b>（语法错、域名不存在、无 MX）：唯一的硬拦截点。把没过的检查项说清楚，别笼统一句「邮箱无效」。</li>
+    <li><b>风险信号</b>（一次性、角色账号、catch-all）：永远不要只凭这些拦注册。记下来事后再判——角色账号对企业注册往往恰恰是对的地址。</li>
+    <li><b>检查本身失败</b>（网络、超时）：放行优先。让注册过去、用确认邮件兜底，别让用户为你的故障买单。</li>
+  </ul></div>
+
   <section class="tool" aria-label="Try EmailCheck">
     <h2><span class="le">Try it on a real address</span><span class="lz">拿真实地址试一下</span></h2>
     <p class="small muted le">Live call to the production API — the same check described on this page.</p>
@@ -94,8 +167,8 @@
   </section>
 
   <div class="boundary">
-    <p class="le"><b>What gets checked:</b> address format, domain and MX health, disposable and role-account signals, likely typos with a correction, domain age from registration records, and catch-all risk — combined into a 0–100 score and a valid / risky / invalid verdict.</p>
-    <p class="lz"><b>查什么：</b>地址格式、域名与 MX 健康、一次性与角色账号信号、疑似拼写错误及纠正建议、来自注册记录的域名年龄、catch-all 风险——合成 0–100 分与 valid / risky / invalid 裁决。</p>
+    <p class="le"><b>What gets checked:</b> address format, domain and MX health, disposable and role-account signals, likely typos with a correction, domain age from registration records, and catch-all risk — combined into a 0–100 score and a valid / risky / invalid / unknown verdict.</p>
+    <p class="lz"><b>查什么：</b>地址格式、域名与 MX 健康、一次性与角色账号信号、疑似拼写错误及纠正建议、来自注册记录的域名年龄、catch-all 风险——合成 0–100 分与 valid / risky / invalid / unknown 裁决。</p>
   </div>
 
   <h2><span class="le">Related questions</span><span class="lz">相关问题</span></h2>
@@ -119,5 +192,45 @@
   </div>
 </footer>
 <script src="../../assets/app.js"></script>
+<script>
+(function(){
+  var form=document.getElementById('demo-form'); if(!form) return;
+  var input=document.getElementById('demo-email'), btn=document.getElementById('demo-btn'),
+      bar=document.getElementById('demo-suggest'), txt=document.getElementById('demo-suggest-text'),
+      yes=document.getElementById('demo-yes'), no=document.getElementById('demo-no'),
+      msg=document.getElementById('demo-msg'), pending=null;
+  form.addEventListener('submit', function(e){
+    e.preventDefault(); bar.hidden=true; msg.textContent='';
+    var email=input.value.trim(); if(!email) return;
+    btn.disabled=true;
+    fetch('https://emailcheck-api.pages.dev/validate?email='+encodeURIComponent(email))
+      .then(function(r){return r.json();})
+      .then(function(d){
+        if(d.suggestion){
+          pending=d;
+          txt.textContent='Did you mean '+d.suggestion+'?';
+          bar.hidden=false;
+        } else if(d.verdict==='invalid'){
+          msg.textContent='Not saved: '+(d.signals&&d.signals.length?d.signals.join(', '):'the domain cannot receive mail')+' — ask the user to re-check the address.';
+        } else {
+          msg.textContent='Saved as '+email+' — verdict '+d.verdict+', score '+d.score+'/100.';
+        }
+      })
+      .catch(function(){ msg.textContent='The check did not complete — let the signup through and verify by confirmation email instead.'; })
+      .finally(function(){ btn.disabled=false; });
+  });
+  yes.addEventListener('click', function(){
+    if(!pending) return;
+    input.value=pending.suggestion; bar.hidden=true;
+    msg.textContent='Saved as '+pending.suggestion+' — the confirmation email can actually arrive.';
+    pending=null;
+  });
+  no.addEventListener('click', function(){
+    bar.hidden=true;
+    msg.textContent='Kept as typed, with a warning: this domain has no MX records, so a confirmation email cannot arrive.';
+    pending=null;
+  });
+})();
+</script>
 </body>
 </html>
