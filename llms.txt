@@ -30,7 +30,7 @@ The free checker on this site's homepage runs the same production check.
 ## Pricing (subscriptions run on the marketplaces)
 
 RapidAPI (https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api):
-- BASIC: free, 100 calls per month
+- BASIC: free, 1,000 calls per month
 - PRO: $9/month, 10,000 calls per month
 - ULTRA: $29/month, 50,000 calls per month
 
@@ -46,6 +46,10 @@ EmailCheck) is available on Gumroad; the credits never expire.
 - / — free single-check tool, endpoint docs, pricing, FAQ
 - /bulk-email-checker/ — free bulk checker tool (up to 100 addresses per run)
 - /verify-email-address/ — free single-address verification tool
+- /free-email-checker/ — free email checker landing page: what the free check includes, limits, and when to upgrade
+- /pricing/ — EmailCheck pricing with a per-10,000-emails cost comparison against ZeroBounce, NeverBounce, Bouncer, MillionVerifier and Reoon
+- /catch-all-email-checker/ — how catch-all domains are detected and why verifiers disagree on them
+- /zerobounce-alternatives/ — ZeroBounce alternatives compared on price per 10,000 emails and catch-all handling
 - /questions/best-email-verification-api/
 - /questions/why-do-verifiers-charge-full-price-for-unknown-results/
 - /questions/can-a-catch-all-email-address-be-verified/
