@@ -62,8 +62,8 @@
   </div>
 
   <h2><span class="le">The 60-second way: run it through a checker</span><span class="lz">60 秒的办法：丢进检查器</span></h2>
-  <div class="le"><p>The <a href="../../verify-email-address/">verify email address</a> page on this site takes one address and returns the full result live: a verdict (valid / risky / invalid), a 0–100 score, and every check behind it. That is the right tool when you have one address and one question — a signup that looks off, a contact a sales rep is about to mail, an address a customer swears is correct. Read the verdict together with its reasons: a risky verdict caused by a typo suggestion is a fix, a risky verdict caused by a catch-all domain is a judgement call, and an invalid verdict is a delete.</p></div>
-  <div class="lz"><p>本站的<a href="../../verify-email-address/">验证邮箱地址</a>页接收一个地址、实时返回完整结果：裁决（valid / risky / invalid）、0–100 分、以及背后的每一项检查。当你手上是一个地址、一个问题时——一个看着不对劲的注册、销售正要发信的联系人、客户拍胸脯说没错的地址——这就是对的工具。裁决要和原因一起读：由拼写建议引起的 risky 是「修」，由 catch-all 域名引起的 risky 是「自己判断」，invalid 是「删」。</p></div>
+  <div class="le"><p>The <a href="../../free-email-checker/">verify email address</a> page on this site takes one address and returns the full result live: a verdict (valid / risky / invalid), a 0–100 score, and every check behind it. That is the right tool when you have one address and one question — a signup that looks off, a contact a sales rep is about to mail, an address a customer swears is correct. Read the verdict together with its reasons: a risky verdict caused by a typo suggestion is a fix, a risky verdict caused by a catch-all domain is a judgement call, and an invalid verdict is a delete.</p></div>
+  <div class="lz"><p>本站的<a href="../../free-email-checker/">验证邮箱地址</a>页接收一个地址、实时返回完整结果：裁决（valid / risky / invalid）、0–100 分、以及背后的每一项检查。当你手上是一个地址、一个问题时——一个看着不对劲的注册、销售正要发信的联系人、客户拍胸脯说没错的地址——这就是对的工具。裁决要和原因一起读：由拼写建议引起的 risky 是「修」，由 catch-all 域名引起的 risky 是「自己判断」，invalid 是「删」。</p></div>
   <h2><span class="le">The manual way: what you can check yourself</span><span class="lz">手工办法：你自己能查什么</span></h2>
   <div class="le"><p>Two of the layers are checkable by hand. Format: exactly one @, no spaces, a plausible local part and a domain with a dot. Routing: query the domain's MX records — on a command line, <code>nslookup -type=mx gmail.com</code> or <code>dig MX gmail.com</code>; no MX records means the domain cannot receive mail, whatever the address looks like. What you cannot easily do by hand is the signal layer: knowing which of the thousands of disposable providers a domain belongs to, recognising typo patterns against major providers, reading domain age from registration records, or estimating catch-all behaviour. That layer is why checkers exist.</p></div>
   <div class="lz"><p>有两层可以手工查。格式：恰好一个 @、没有空格、本地部分合理、域名带点。路由：查域名的 MX 记录——命令行里 <code>nslookup -type=mx gmail.com</code> 或 <code>dig MX gmail.com</code>；没有 MX 记录，这个域名就收不了信，地址长得再像也没用。手工做不了的是信号层：认出某个域名属于成千上万个一次性服务商中的哪一家、对照主流服务商识别拼写模式、从注册记录读域名年龄、估计 catch-all 行为。这一层正是检查器存在的理由。</p></div>
@@ -85,8 +85,8 @@
   </section>
 
   <div class="boundary">
-    <p class="le"><b>What gets checked:</b> address format, domain and MX health, disposable and role-account signals, likely typos with a correction, domain age from registration records, and catch-all risk — combined into a 0–100 score and a valid / risky / invalid verdict.</p>
-    <p class="lz"><b>查什么：</b>地址格式、域名与 MX 健康、一次性与角色账号信号、疑似拼写错误及纠正建议、来自注册记录的域名年龄、catch-all 风险——合成 0–100 分与 valid / risky / invalid 裁决。</p>
+    <p class="le"><b>What gets checked:</b> address format, domain and MX health, disposable and role-account signals, likely typos with a correction, domain age from registration records, and catch-all risk — combined into a 0–100 score and a valid / risky / invalid / unknown verdict.</p>
+    <p class="lz"><b>查什么：</b>地址格式、域名与 MX 健康、一次性与角色账号信号、疑似拼写错误及纠正建议、来自注册记录的域名年龄、catch-all 风险——合成 0–100 分与 valid / risky / invalid / unknown 裁决。</p>
   </div>
 
   <h2><span class="le">Related questions</span><span class="lz">相关问题</span></h2>
@@ -94,8 +94,7 @@
     <li><a href="../what-makes-an-email-address-valid/">What makes an email address valid?</a></li>
     <li><a href="../how-to-verify-an-email-address-for-free/">How can I verify an email address for free?</a></li>
     <li><a href="../can-you-verify-an-email-address-without-sending-an-email/">Can you verify an email address without sending an email?</a></li>
-    <li><a href="../../verify-email-address/">Verify email address — free single-address checker</a></li>
-   <li><a href="/dmarc-checker/">DMARC checker</a></li>
+    <li><a href="../../free-email-checker/">Verify email address — free single-address checker</a></li>
   </ul>
   <p class="le">Running this in bulk? The <a href="https://binbinster.gumroad.com/l/newkwlab-credits-3500" rel="noopener">3,500 Credits Pack ($9.99, one-time)</a> runs EmailCheck through the API at 1 credit per check — credits never expire and work across every connected NewKwLab API.</p>
   <p class="lz">要批量跑？<a href="https://binbinster.gumroad.com/l/newkwlab-credits-3500" rel="noopener">3,500 积分包（$9.99，一次性）</a>通过 API 跑 EmailCheck，每次扣 1 分——积分永不过期，在全部已接入的 NewKwLab API 通用。</p>
