@@ -68,8 +68,8 @@
   <div class="le"><p>The bands turn the layers into decisions. <strong>Valid (80–100):</strong> every layer passed, no risk signal fired — send. <strong>Risky (50–79):</strong> the domain routes mail but something needs a decision — a catch-all risk you cannot resolve further, a disposable domain you may still choose to mail once, a typo you should correct first. <strong>Invalid (below 50):</strong> a hard failure — broken format, nonexistent domain, no MX, or a likely typo with no working MX behind it. The risky band is the honest middle that binary valid/invalid tools hide: on real lists it is a large share of addresses, and what you do with it (see <a href="../what-does-a-risky-email-verdict-mean/">what a risky verdict means</a>) is most of list hygiene.</p></div>
   <div class="lz"><p>分段把这几层变成决策。<strong>Valid（80–100）：</strong>每层都过、没有风险信号触发——发。<strong>Risky（50–79）：</strong>域名能收信，但有需要你拿主意的东西——无法再确认的 catch-all 风险、你可能仍选择发一次的一次性域名、应该先纠正的拼写。<strong>Invalid（50 以下）：</strong>硬失败——格式坏了、域名不存在、没有 MX、或疑似拼错且背后没有可用 MX。Risky 段是二元 valid/invalid 工具藏起来的诚实中间地带：在真实名单里它占很大比例，怎么处置它（见<a href="../what-does-a-risky-email-verdict-mean/">risky 裁决是什么意思</a>）就是名单清洗的大部分工作。</p></div>
   <h2><span class="le">What valid does not promise</span><span class="lz">Valid 不承诺什么</span></h2>
-  <div class="le"><p>A valid verdict does not say the mailbox exists — a domain can route mail perfectly while the individual account was deleted last week, and on catch-all domains every name is “accepted” by design. It does not say the person wants your mail; consent and engagement are your list's history, not a property of the address. And it does not freeze time: domains lapse and accounts close, which is why a list verified once still needs re-verification before later sends. What valid does say is narrower and, for sending decisions, sufficient: the address is real in every way that can be checked without sending, and nothing about it predicts a bounce. Run any address through the <a href="../../verify-email-address/">verify email address</a> checker to see its layers individually.</p></div>
-  <div class="lz"><p>Valid 裁决不表示邮箱存在——域名可以完美地路由邮件，而具体账号上周刚被删掉；在 catch-all 域名上，每个名字按设计都会被「接受」。它也不表示对方想收你的信；同意和互动是你名单的历史，不是地址的属性。它更不冻结时间：域名会过期、账号会关闭，所以验过一次的名单在后续发送前仍要重验。Valid 真正说的更窄，但对发送决策已经足够：这个地址在一切「不发信可查」的意义上都是真的，没有任何一点预示退信。把任何地址丢进<a href="../../verify-email-address/">验证邮箱地址</a>检查器，就能逐层看它自己的结果。</p></div>
+  <div class="le"><p>A valid verdict does not say the mailbox exists — a domain can route mail perfectly while the individual account was deleted last week, and on catch-all domains every name is “accepted” by design. It does not say the person wants your mail; consent and engagement are your list's history, not a property of the address. And it does not freeze time: domains lapse and accounts close, which is why a list verified once still needs re-verification before later sends. What valid does say is narrower and, for sending decisions, sufficient: the address is real in every way that can be checked without sending, and nothing about it predicts a bounce. Run any address through the <a href="../../free-email-checker/">verify email address</a> checker to see its layers individually.</p></div>
+  <div class="lz"><p>Valid 裁决不表示邮箱存在——域名可以完美地路由邮件，而具体账号上周刚被删掉；在 catch-all 域名上，每个名字按设计都会被「接受」。它也不表示对方想收你的信；同意和互动是你名单的历史，不是地址的属性。它更不冻结时间：域名会过期、账号会关闭，所以验过一次的名单在后续发送前仍要重验。Valid 真正说的更窄，但对发送决策已经足够：这个地址在一切「不发信可查」的意义上都是真的，没有任何一点预示退信。把任何地址丢进<a href="../../free-email-checker/">验证邮箱地址</a>检查器，就能逐层看它自己的结果。</p></div>
 
 
   <section class="tool" aria-label="Try EmailCheck">
@@ -85,8 +85,8 @@
   </section>
 
   <div class="boundary">
-    <p class="le"><b>What gets checked:</b> address format, domain and MX health, disposable and role-account signals, likely typos with a correction, domain age from registration records, and catch-all risk — combined into a 0–100 score and a valid / risky / invalid verdict.</p>
-    <p class="lz"><b>查什么：</b>地址格式、域名与 MX 健康、一次性与角色账号信号、疑似拼写错误及纠正建议、来自注册记录的域名年龄、catch-all 风险——合成 0–100 分与 valid / risky / invalid 裁决。</p>
+    <p class="le"><b>What gets checked:</b> address format, domain and MX health, disposable and role-account signals, likely typos with a correction, domain age from registration records, and catch-all risk — combined into a 0–100 score and a valid / risky / invalid / unknown verdict.</p>
+    <p class="lz"><b>查什么：</b>地址格式、域名与 MX 健康、一次性与角色账号信号、疑似拼写错误及纠正建议、来自注册记录的域名年龄、catch-all 风险——合成 0–100 分与 valid / risky / invalid / unknown 裁决。</p>
   </div>
 
   <h2><span class="le">Related questions</span><span class="lz">相关问题</span></h2>
@@ -94,7 +94,7 @@
     <li><a href="../how-to-verify-an-email-address/">How do I verify an email address?</a></li>
     <li><a href="../can-you-verify-an-email-address-without-sending-an-email/">Can you verify an email address without sending an email?</a></li>
     <li><a href="../what-does-a-risky-email-verdict-mean/">What does a “risky” verdict mean — should I still send to risky addresses?</a></li>
-    <li><a href="../../verify-email-address/">Verify email address — free single-address checker</a></li>
+    <li><a href="../../free-email-checker/">Verify email address — free single-address checker</a></li>
   </ul>
   <p class="le">Running this in bulk? The <a href="https://binbinster.gumroad.com/l/newkwlab-credits-3500" rel="noopener">3,500 Credits Pack ($9.99, one-time)</a> runs EmailCheck through the API at 1 credit per check — credits never expire and work across every connected NewKwLab API.</p>
   <p class="lz">要批量跑？<a href="https://binbinster.gumroad.com/l/newkwlab-credits-3500" rel="noopener">3,500 积分包（$9.99，一次性）</a>通过 API 跑 EmailCheck，每次扣 1 分——积分永不过期，在全部已接入的 NewKwLab API 通用。</p>
