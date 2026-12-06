@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What does an email verification API actually check? — EmailCheck</title>
-<meta name="description" content="Six things: address syntax; domain existence and age from registration records; MX routing; disposable, role and free-provider signals; likely typos with a correction; and catch-all risk — combined into a 0–100 score and a valid / risky / invalid verdict.">
+<meta name="description" content="Six things: address syntax; domain existence and age from registration records; MX routing; disposable, role and free-provider signals; likely typos with a correction; and catch-all risk — combined into a 0–100 score and a valid / risky / invalid / unknown verdict.">
 <link rel="canonical" href="https://email.newkwlab.com/questions/does-email-verification-check-if-a-mailbox-exists/">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="EmailCheck">
 <meta property="og:title" content="What does an email verification API actually check?">
-<meta property="og:description" content="Six things: address syntax; domain existence and age from registration records; MX routing; disposable, role and free-provider signals; likely typos with a correction; and catch-all risk — combined into a 0–100 score and a valid / risky / invalid verdict.">
+<meta property="og:description" content="Six things: address syntax; domain existence and age from registration records; MX routing; disposable, role and free-provider signals; likely typos with a correction; and catch-all risk — combined into a 0–100 score and a valid / risky / invalid / unknown verdict.">
 <meta property="og:url" content="https://email.newkwlab.com/questions/does-email-verification-check-if-a-mailbox-exists/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/icon-500.png">
@@ -27,7 +27,15 @@
    "name": "What does an email verification API actually check?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Six things: address syntax; domain existence and age from registration records; MX routing; disposable, role and free-provider signals; likely typos with a correction; and catch-all risk — combined into a 0–100 score and a valid / risky / invalid verdict."
+    "text": "Six things: address syntax; domain existence and age from registration records; MX routing; disposable, role and free-provider signals; likely typos with a correction; and catch-all risk — combined into a 0–100 score and a valid / risky / invalid / unknown verdict."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does an MX record prove an email address exists?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. An MX record is a property of the domain: it proves the domain is set up to receive mail, and says nothing about whether one specific mailbox exists. A domain with no MX records cannot receive mail at all (a strong negative), but a domain with MX records may still be a disposable provider or a catch-all that accepts every local part, real or invented. Proving a specific mailbox takes an SMTP conversation, which many servers refuse or answer dishonestly — so honest tools report the domain-level truth plus a catch-all risk signal instead of claiming mailbox proof."
    }
   }
  ]
@@ -57,8 +65,8 @@
 
   <div class="answer">
     <span class="tag"><span class="le">SHORT ANSWER</span><span class="lz">短答</span></span>
-    <p class="le">Six things: address syntax; domain existence and age from registration records; MX routing; disposable, role and free-provider signals; likely typos with a correction; and catch-all risk — combined into a 0–100 score and a valid / risky / invalid verdict.</p>
-    <p class="lz">六样东西：地址格式；域名是否存在、以及来自注册记录的域名年龄；MX 路由；一次性、角色与免费服务商信号；疑似拼写错误及纠正建议；catch-all 风险——合成 0–100 分与 valid / risky / invalid 裁决。</p>
+    <p class="le">Six things: address syntax; domain existence and age from registration records; MX routing; disposable, role and free-provider signals; likely typos with a correction; and catch-all risk — combined into a 0–100 score and a valid / risky / invalid / unknown verdict.</p>
+    <p class="lz">六样东西：地址格式；域名是否存在、以及来自注册记录的域名年龄；MX 路由；一次性、角色与免费服务商信号；疑似拼写错误及纠正建议；catch-all 风险——合成 0–100 分与 valid / risky / invalid / unknown 裁决。</p>
   </div>
 
   <h2><span class="le">What the checks catch</span><span class="lz">这些检查能抓住什么</span></h2>
@@ -80,6 +88,22 @@
 </ul></div>
 
 
+  <h2><span class="le">Does an MX record prove an email address exists?</span><span class="lz">有 MX 记录，能证明邮箱地址存在吗？</span></h2>
+  <div class="le"><p><strong>No.</strong> An MX record belongs to the domain, not the mailbox: it says the domain is set up to receive mail, and nothing about whether one specific inbox exists, is read, or belongs to the person who typed it. Three real checks, run against the production API on 2026-12-07:</p>
+<ul>
+<li><strong>No MX at all:</strong> <code>jane.doe@gmial.com</code> — the domain is registered but publishes zero MX records, so it cannot receive mail: verdict invalid, 40/100, with a gmail.com typo suggestion attached. Absence of MX is a strong negative.</li>
+<li><strong>MX present, mailbox still unknown:</strong> <code>teammate@mailinator.com</code> — MX records exist and the domain accepts mail, but it is a disposable provider whose inboxes are public: verdict risky, 50/100. The MX is genuine; the "mailbox" proves nothing.</li>
+<li><strong>MX present, no risk flags:</strong> an ordinary Gmail or Outlook address scores valid — and even then the honest claim is "this domain accepts mail for addresses like this", never "this inbox exists". On catch-all domains the server accepts every local part, so no MX-based check can separate a real mailbox from an invented one.</li>
+</ul>
+<p>What would prove a mailbox is an SMTP conversation (the RCPT TO step) — which many servers refuse outright or answer dishonestly, catch-alls most of all. That is why careful tools report the domain-level truth plus a catch-all risk signal instead of claiming proof they do not have. EmailCheck's own SMTP deep check is in development and is labelled that way until it ships. Run any address through the <a href="../../free-email-checker/">free checker</a> and read the verdict as a statement about the domain — not a promise about the mailbox.</p></div>
+  <div class="lz"><p><strong>不能。</strong>MX 记录是域名的属性，不是邮箱的属性：它只说明域名具备收信设置，至于某个具体收件箱是否存在、是否有人看、是不是输入者本人的，它什么都没说。三个真实检查，2026-12-07 在生产 API 上跑的：</p>
+<ul>
+<li><strong>完全没有 MX：</strong><code>jane.doe@gmial.com</code>——域名注册了，但 MX 记录为零，收不了信：裁决 invalid、40/100，并附 gmail.com 拼写建议。没有 MX 是很强的否定信号。</li>
+<li><strong>有 MX，邮箱仍未知：</strong><code>teammate@mailinator.com</code>——MX 存在、域名能收信，但它是一次性邮箱服务商，收件箱是公开的：裁决 risky、50/100。MX 是真的，「邮箱」什么都证明不了。</li>
+<li><strong>有 MX、无风险标记：</strong>普通 Gmail/Outlook 地址判 valid——但诚实的说法也只是「该域名接受这类地址的邮件」，不是「这个收件箱存在」。在 catch-all 域名上，服务器接受一切用户名，任何基于 MX 的检查都分不清真邮箱和编出来的邮箱。</li>
+</ul>
+<p>真要证明邮箱存在，靠的是 SMTP 对话（RCPT TO 那一步）——而很多服务器直接拒绝、或不诚实应答，catch-all 尤其如此。所以认真的工具只报域名层面的事实加 catch-all 风险信号，不冒充自己有证明。EmailCheck 自己的 SMTP 深验正在开发中、上线前会一直如实标注。拿任何地址去<a href="../../free-email-checker/">免费检查</a>跑一遍，把裁决当作对域名的判断读——不是对邮箱的承诺。</p></div>
+
   <section class="tool" aria-label="Try EmailCheck">
     <h2><span class="le">Try it on a real address</span><span class="lz">拿真实地址试一下</span></h2>
     <p class="small muted le">Live call to the production API — the same check described on this page.</p>
@@ -93,8 +117,8 @@
   </section>
 
   <div class="boundary">
-    <p class="le"><b>What gets checked:</b> address format, domain and MX health, disposable and role-account signals, likely typos with a correction, domain age from registration records, and catch-all risk — combined into a 0–100 score and a valid / risky / invalid verdict.</p>
-    <p class="lz"><b>查什么：</b>地址格式、域名与 MX 健康、一次性与角色账号信号、疑似拼写错误及纠正建议、来自注册记录的域名年龄、catch-all 风险——合成 0–100 分与 valid / risky / invalid 裁决。</p>
+    <p class="le"><b>What gets checked:</b> address format, domain and MX health, disposable and role-account signals, likely typos with a correction, domain age from registration records, and catch-all risk — combined into a 0–100 score and a valid / risky / invalid / unknown verdict.</p>
+    <p class="lz"><b>查什么：</b>地址格式、域名与 MX 健康、一次性与角色账号信号、疑似拼写错误及纠正建议、来自注册记录的域名年龄、catch-all 风险——合成 0–100 分与 valid / risky / invalid / unknown 裁决。</p>
   </div>
 
   <h2><span class="le">Related questions</span><span class="lz">相关问题</span></h2>
