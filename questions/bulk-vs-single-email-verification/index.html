@@ -68,8 +68,8 @@
   <div class="le"><p>A single result is a full card: verdict, 0–100 score, and every check shown individually — syntax, domain, MX, disposable, role account, free provider, catch-all risk, domain age, and a correction when a typo is likely. A bulk result is that same record repeated per row, plus the part a single check never needs: summary counts and percentages per verdict, disposable and typo totals across the run. The summary is not decoration — it is how you notice that 30% of an imported list is catch-all-risky before you send, rather than after the bounces arrive.</p></div>
   <div class="lz"><p>单个结果是一张完整的卡：裁决、0–100 分、逐项检查全展示——格式、域名、MX、一次性、角色账号、免费服务商、catch-all 风险、域名年龄，疑似拼写时还有纠正。批量结果是同样的记录逐行重复，外加单查永远用不到的部分：各裁决的汇总计数与百分比、整轮的一次性域名与疑似拼写总数。汇总不是装饰——它是让你在发送之前、而不是退信回来之后，发现一份导入名单里有 30% 是 catch-all 风险的办法。</p></div>
   <h2><span class="le">Which one you need</span><span class="lz">你需要哪个</span></h2>
-  <div class="le"><p>If addresses enter through a form, start with single checks at capture — they prevent bad data instead of cleaning it up later, and a typo suggestion at signup is worth more than the same discovery in a pre-send report. If you hold a list — a CRM export, an event list, a legacy database — start with a bulk run. In practice the two compose: single checks keep new data clean, bulk runs re-clean the backlog as it decays. Try the single check on the <a href="../../verify-email-address/">verify email address</a> page and the list run on the <a href="../../bulk-email-checker/">bulk email checker</a>; both call the same production API.</p></div>
-  <div class="lz"><p>如果地址是从表单进来的，先上收集当下的单查——它预防坏数据、而不是事后清洗，而且注册当下的拼写建议比发送前报告里发现同一个错误值钱得多。如果你手里是一份名单——CRM 导出、活动名单、老数据库——先跑批量。实际用起来两者是接力：单查保持新数据干净，批量查把存量随衰减反复清洗。单查在<a href="../../verify-email-address/">验证邮箱地址</a>页试，名单跑在<a href="../../bulk-email-checker/">批量检查器</a>试；两者调的是同一个生产 API。</p></div>
+  <div class="le"><p>If addresses enter through a form, start with single checks at capture — they prevent bad data instead of cleaning it up later, and a typo suggestion at signup is worth more than the same discovery in a pre-send report. If you hold a list — a CRM export, an event list, a legacy database — start with a bulk run. In practice the two compose: single checks keep new data clean, bulk runs re-clean the backlog as it decays. Try the single check on the <a href="../../free-email-checker/">verify email address</a> page and the list run on the <a href="../../bulk-email-checker/">bulk email checker</a>; both call the same production API.</p></div>
+  <div class="lz"><p>如果地址是从表单进来的，先上收集当下的单查——它预防坏数据、而不是事后清洗，而且注册当下的拼写建议比发送前报告里发现同一个错误值钱得多。如果你手里是一份名单——CRM 导出、活动名单、老数据库——先跑批量。实际用起来两者是接力：单查保持新数据干净，批量查把存量随衰减反复清洗。单查在<a href="../../free-email-checker/">验证邮箱地址</a>页试，名单跑在<a href="../../bulk-email-checker/">批量检查器</a>试；两者调的是同一个生产 API。</p></div>
 
 
   <section class="tool" aria-label="Try EmailCheck">
@@ -85,8 +85,8 @@
   </section>
 
   <div class="boundary">
-    <p class="le"><b>What gets checked:</b> address format, domain and MX health, disposable and role-account signals, likely typos with a correction, domain age from registration records, and catch-all risk — combined into a 0–100 score and a valid / risky / invalid verdict.</p>
-    <p class="lz"><b>查什么：</b>地址格式、域名与 MX 健康、一次性与角色账号信号、疑似拼写错误及纠正建议、来自注册记录的域名年龄、catch-all 风险——合成 0–100 分与 valid / risky / invalid 裁决。</p>
+    <p class="le"><b>What gets checked:</b> address format, domain and MX health, disposable and role-account signals, likely typos with a correction, domain age from registration records, and catch-all risk — combined into a 0–100 score and a valid / risky / invalid / unknown verdict.</p>
+    <p class="lz"><b>查什么：</b>地址格式、域名与 MX 健康、一次性与角色账号信号、疑似拼写错误及纠正建议、来自注册记录的域名年龄、catch-all 风险——合成 0–100 分与 valid / risky / invalid / unknown 裁决。</p>
   </div>
 
   <h2><span class="le">Related questions</span><span class="lz">相关问题</span></h2>
@@ -94,7 +94,7 @@
     <li><a href="../what-is-bulk-email-verification/">What is bulk email verification?</a></li>
     <li><a href="../how-does-bulk-email-verification-work/">How does bulk email verification work?</a></li>
     <li><a href="../how-to-verify-an-email-address/">How do I verify an email address?</a></li>
-    <li><a href="../../verify-email-address/">Verify email address — free single-address checker</a></li>
+    <li><a href="../../free-email-checker/">Verify email address — free single-address checker</a></li>
     <li><a href="../../bulk-email-checker/">Bulk email checker — verify a whole list in one call</a></li>
   </ul>
   <p class="le">Running this in bulk? The <a href="https://binbinster.gumroad.com/l/newkwlab-credits-3500" rel="noopener">3,500 Credits Pack ($9.99, one-time)</a> runs EmailCheck through the API at 1 credit per check — credits never expire and work across every connected NewKwLab API.</p>
