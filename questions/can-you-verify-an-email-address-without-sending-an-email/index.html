@@ -62,8 +62,8 @@
   </div>
 
   <h2><span class="le">Everything that works without sending</span><span class="lz">不发信就能做的一切</span></h2>
-  <div class="le"><p>The full domain-level stack runs on lookups, not messages. Format validation is local. Domain existence and MX routing are DNS queries — the same records a mail server would consult to deliver your message. Disposable and role-account detection is pattern and list matching. Typo detection compares the domain against major providers. Domain age comes from registration records. Catch-all risk is inferred from MX and provider patterns and returned as a labelled signal. Put together — as the <a href="../../verify-email-address/">verify email address</a> checker does — that is enough to sort addresses into valid, risky and invalid with the evidence shown, which is the decision list hygiene actually needs.</p></div>
-  <div class="lz"><p>整套域名级检查跑的是查询，不是发信。格式校验在本地完成；域名存在与 MX 路由是 DNS 查询——正是邮件服务器投递前要查的同一批记录；一次性与角色账号检测是模式与名单匹配；拼写检测是把域名和主流服务商比对；域名年龄来自注册记录；catch-all 风险由 MX 与服务商模式推断、并以信号形式明示返回。合在一起——就像<a href="../../verify-email-address/">验证邮箱地址</a>检查器做的——足够把地址分成 valid、risky、invalid 并附证据，而这正是名单清洗需要的决策。</p></div>
+  <div class="le"><p>The full domain-level stack runs on lookups, not messages. Format validation is local. Domain existence and MX routing are DNS queries — the same records a mail server would consult to deliver your message. Disposable and role-account detection is pattern and list matching. Typo detection compares the domain against major providers. Domain age comes from registration records. Catch-all risk is inferred from MX and provider patterns and returned as a labelled signal. Put together — as the <a href="../../free-email-checker/">verify email address</a> checker does — that is enough to sort addresses into valid, risky and invalid with the evidence shown, which is the decision list hygiene actually needs.</p></div>
+  <div class="lz"><p>整套域名级检查跑的是查询，不是发信。格式校验在本地完成；域名存在与 MX 路由是 DNS 查询——正是邮件服务器投递前要查的同一批记录；一次性与角色账号检测是模式与名单匹配；拼写检测是把域名和主流服务商比对；域名年龄来自注册记录；catch-all 风险由 MX 与服务商模式推断、并以信号形式明示返回。合在一起——就像<a href="../../free-email-checker/">验证邮箱地址</a>检查器做的——足够把地址分成 valid、risky、invalid 并附证据，而这正是名单清洗需要的决策。</p></div>
   <h2><span class="le">The one thing that does not work</span><span class="lz">唯一做不到的那件事</span></h2>
   <div class="le"><p>Confirming an individual mailbox. The protocol route — connecting over SMTP and asking the server whether it would accept mail for that user — is rejected or greylisted by major providers precisely because verifiers abused it, and on catch-all domains the server answers “yes” for every name anyway. So mailbox confirmation is not a feature honest tools sell. What they can sell is everything around it: if the domain is real, routes mail, is not disposable, and the address is well-formed, the remaining uncertainty is narrow and known. The detailed version of this boundary is in <a href="../does-email-verification-check-if-a-mailbox-exists/">does email verification check if a mailbox exists</a>.</p></div>
   <div class="lz"><p>确认某个具体邮箱。协议路线——走 SMTP 连上去问服务器接不接这个用户的信——会被主流服务商拒绝或灰名单处理，原因正是验证工具滥用过它；而且在 catch-all 域名上，服务器对任何名字都答「收」。所以「确认邮箱」不是诚实工具会卖的功能。能卖的是它周围的一切：域名是真的、能路由邮件、不是一次性的、地址格式正确——剩下的不确定性就既窄又已知了。这个边界的详细版在<a href="../does-email-verification-check-if-a-mailbox-exists/">邮箱验证到底查不查邮箱存在</a>。</p></div>
@@ -85,8 +85,8 @@
   </section>
 
   <div class="boundary">
-    <p class="le"><b>What gets checked:</b> address format, domain and MX health, disposable and role-account signals, likely typos with a correction, domain age from registration records, and catch-all risk — combined into a 0–100 score and a valid / risky / invalid verdict.</p>
-    <p class="lz"><b>查什么：</b>地址格式、域名与 MX 健康、一次性与角色账号信号、疑似拼写错误及纠正建议、来自注册记录的域名年龄、catch-all 风险——合成 0–100 分与 valid / risky / invalid 裁决。</p>
+    <p class="le"><b>What gets checked:</b> address format, domain and MX health, disposable and role-account signals, likely typos with a correction, domain age from registration records, and catch-all risk — combined into a 0–100 score and a valid / risky / invalid / unknown verdict.</p>
+    <p class="lz"><b>查什么：</b>地址格式、域名与 MX 健康、一次性与角色账号信号、疑似拼写错误及纠正建议、来自注册记录的域名年龄、catch-all 风险——合成 0–100 分与 valid / risky / invalid / unknown 裁决。</p>
   </div>
 
   <h2><span class="le">Related questions</span><span class="lz">相关问题</span></h2>
@@ -94,7 +94,7 @@
     <li><a href="../does-email-verification-check-if-a-mailbox-exists/">Does an email verification API check whether the actual mailbox exists?</a></li>
     <li><a href="../what-makes-an-email-address-valid/">What makes an email address valid?</a></li>
     <li><a href="../how-to-verify-an-email-address/">How do I verify an email address?</a></li>
-    <li><a href="../../verify-email-address/">Verify email address — free single-address checker</a></li>
+    <li><a href="../../free-email-checker/">Verify email address — free single-address checker</a></li>
   </ul>
   <p class="le">Running this in bulk? The <a href="https://binbinster.gumroad.com/l/newkwlab-credits-3500" rel="noopener">3,500 Credits Pack ($9.99, one-time)</a> runs EmailCheck through the API at 1 credit per check — credits never expire and work across every connected NewKwLab API.</p>
   <p class="lz">要批量跑？<a href="https://binbinster.gumroad.com/l/newkwlab-credits-3500" rel="noopener">3,500 积分包（$9.99，一次性）</a>通过 API 跑 EmailCheck，每次扣 1 分——积分永不过期，在全部已接入的 NewKwLab API 通用。</p>
