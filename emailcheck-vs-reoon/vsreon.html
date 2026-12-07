@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EmailCheck vs Reoon — Price, Batch Billing and Checks Compared | EmailCheck</title>
+<meta name="description" content="EmailCheck vs Reoon compared on public facts: $9 vs $11.90 per 10,000, batch counting (100 addresses = 1 request), SMTP probing, catch-all handling and free tiers. Prices read 2026-12-07.">
+<link rel="canonical" href="https://email.newkwlab.com/emailcheck-vs-reoon/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is EmailCheck cheaper than Reoon?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At the 10,000-address headline, yes: $9 against Reoon's $11.90. The shapes differ — Reoon's $11.90 is a one-time pack, EmailCheck's $9 is a monthly plan — and if you send addresses through EmailCheck's batch endpoint, 100 addresses count as one request, which changes list economics completely. For ongoing checks, the subscription plus batch counting is cheaper per address by a wide margin."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Reoon check catch-all domains?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Reoon's pricing page lists catch-all detection among its standard checks, backed by an SMTP-level check of the individual mailbox. EmailCheck takes a different route today: it returns a catch-all risk signal and scores the address risky instead of claiming the mailbox question is settled."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does EmailCheck probe mailboxes over SMTP, like Reoon?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. EmailCheck verifies at the domain level — format, MX records, disposable and role-account signals, typo correction, domain age — and labels its scope in every result. SMTP-level mailbox probing is in development. One caution that applies to any prober: on catch-all domains the receiving server accepts every address it is asked about, so a probe answer there is a signal, not proof that a mailbox exists."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which one should I pick for cleaning one big list, once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a single one-off clean, either tool works. The difference shows up when the checking is ongoing — a signup form, an API integration, a list you re-verify every month — or when a list goes through the batch endpoint, where 100 addresses count as one request; that is most API list work, and it is where EmailCheck's pricing pulls away."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I try both for free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. EmailCheck: single addresses are free in the checker on this page with no account, and the API's BASIC plan includes 100 requests a month free. Reoon: 20 free credits every day (up to 600 a month) plus 100 instant credits when you register, no credit card — figures from Reoon's pricing page, read 2026-12-07."
+      }
+    }
+  ]
+}
+</script>
+<style>
+/* ============================================================
+   EmailCheck — /free-email-checker/ — same design kit as homepage
+   ============================================================ */
+:root{
+  --ink:#10182b;
+  --ink-soft:#3b4463;
+  --muted:#6b7284;
+  --line:#e4e7ef;
+  --line-soft:#edf0f6;
+  --bg:#ffffff;
+  --bg-soft:#f6f7fb;
+
+  --navy-900:#0c1430;
+  --navy-800:#121d42;
+  --navy-700:#1a2a5c;
+  --navy-600:#223774;
+
+  --amber:#f5b400;
+  --amber-dark:#d99900;
+  --amber-ink:#1a1400;
+
+  --ok:#1f8a4c;
+  --ok-bg:#e9f8ee;
+  --risk:#b3791d;
+  --risk-bg:#fdf3df;
+  --bad:#c23b3b;
+  --bad-bg:#fbe9e9;
+
+  --radius-lg:20px;
+  --radius-md:14px;
+  --radius-sm:9px;
+  --radius-pill:999px;
+
+  --shadow-card:0 20px 45px -20px rgba(12,20,48,.35);
+  --shadow-soft:0 8px 20px -10px rgba(12,20,48,.18);
+
+  --font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono: "SF Mono",Consolas,"Liberation Mono",Menlo,monospace;
+
+  --maxw:760px;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;background:var(--bg);}
+body{
+  font-family:var(--font);
+  color:var(--ink);
+  line-height:1.65;
+  font-size:16.5px;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--navy-700); text-decoration:none;}
+a:hover{text-decoration:underline;}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
+
+/* breadcrumb bar */
+.crumbbar{
+  border-bottom:1px solid var(--line-soft); background:var(--bg-soft);
+}
+.crumbbar-in{
+  max-width:var(--maxw); margin:0 auto; padding:14px 20px;
+  font-size:13.5px; color:var(--muted); font-weight:600;
+}
+.crumbbar-in a{color:var(--navy-700); font-weight:700;}
+
+/* hero */
+.hero{
+  position:relative;
+  background:
+    radial-gradient(circle at 85% -10%, rgba(245,180,0,.16), transparent 45%),
+    linear-gradient(160deg, var(--navy-900) 0%, var(--navy-700) 60%, var(--navy-600) 100%);
+  color:#eef1fb;
+  padding:clamp(36px,8vw,64px) 20px clamp(48px,9vw,80px);
+  overflow:hidden;
+}
+.hero::after{
+  content:"";
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size:38px 38px;
+  mask-image:radial-gradient(circle at 50% 0%, rgba(0,0,0,.9), transparent 70%);
+  pointer-events:none;
+}
+.hero-in{max-width:var(--maxw); margin:0 auto; text-align:center; position:relative; z-index:1;}
+.crumb{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:12px; font-weight:700; letter-spacing:.07em; text-transform:uppercase;
+  color:#c9d4f5; background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);
+  padding:6px 14px; border-radius:var(--radius-pill);
+  margin:0 0 20px;
+}
+.hero h1{
+  font-size:clamp(28px,6vw,40px);
+  line-height:1.14; letter-spacing:-.015em;
+  margin:0 0 12px; font-weight:800; color:#fff;
+}
+.hero p.lede{
+  font-size:15px; color:#aab6e0; max-width:560px; margin:0 auto 30px;
+}
+
+/* tool card */
+.toolcard{
+  background:#fff; color:var(--ink);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-card);
+  padding:clamp(20px,4vw,30px);
+  max-width:560px; margin:0 auto;
+  text-align:left;
+}
+.toolcard form{display:flex; gap:10px; flex-wrap:wrap;}
+.toolcard input[type="email"]{
+  flex:1 1 220px; min-width:0;
+  padding:14px 16px; font-size:15.5px;
+  border:1.5px solid var(--line); border-radius:var(--radius-md);
+  font-family:var(--font);
+}
+.toolcard input[type="email"]:focus{outline:3px solid rgba(26,42,92,.18); border-color:var(--navy-700);}
+.btn{
+  border:0; cursor:pointer; font-family:var(--font);
+  font-weight:700; font-size:15.5px;
+  padding:14px 22px; border-radius:var(--radius-md);
+  background:var(--amber); color:var(--amber-ink);
+  box-shadow:var(--shadow-soft);
+  transition:transform .15s ease, box-shadow .15s ease;
+  white-space:nowrap;
+}
+.btn:hover{transform:translateY(-1px); box-shadow:0 16px 30px -14px rgba(245,180,0,.6);}
+.toolcard-foot{font-size:12.8px; color:var(--muted); margin:14px 0 0;}
+.hero-foot{margin-top:18px; font-size:12.5px; color:#9fabd6;}
+
+main{max-width:var(--maxw); margin:0 auto; padding:0 20px 70px;}
+.section{padding:clamp(38px,7vw,56px) 0;}
+.section + .section{border-top:1px solid var(--line-soft);}
+h2{font-size:clamp(21px,4vw,26px); line-height:1.25; margin:0 0 14px; font-weight:800; letter-spacing:-.01em;}
+h2.faq-title{margin-bottom:6px;}
+p{margin:0 0 14px;}
+
+/* checks grid (cards) */
+.checks{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:18px 0 0;
+}
+.card{
+  border:1px solid var(--line); border-radius:var(--radius-md);
+  padding:16px 18px; background:var(--bg);
+}
+.card strong{display:block; margin-bottom:6px; font-size:14.5px;}
+.card{font-size:13.8px; color:var(--ink-soft);}
+.card a{font-weight:700;}
+
+/* numbered steps */
+ol.steps-list{list-style:none; margin:18px 0 0; padding:0; display:grid; gap:12px;}
+ol.steps-list li{
+  display:grid; grid-template-columns:36px 1fr; gap:14px; align-items:start;
+  border:1px solid var(--line-soft); border-radius:var(--radius-md); padding:14px 16px;
+}
+ol.steps-list li::before{
+  counter-increment:steps;
+  content:counter(steps);
+  width:34px; height:34px; border-radius:10px;
+  background:var(--navy-800); color:#fff; font-weight:800; font-size:13.5px;
+  display:flex; align-items:center; justify-content:center;
+}
+ol.steps-list{counter-reset:steps;}
+ol.steps-list li p, ol.steps-list li{font-size:14.5px; color:var(--ink-soft);}
+ol.steps-list strong{color:var(--ink);}
+
+/* note callout */
+.note{
+  border-left:4px solid var(--amber-dark); background:var(--bg-soft);
+  border-radius:0 var(--radius-md) var(--radius-md) 0;
+  padding:16px 18px; margin:22px 0; font-size:14.3px; color:var(--ink-soft);
+}
+.note strong{color:var(--ink); display:block; margin-bottom:4px;}
+
+/* verdict legend */
+.verdicts{list-style:none; margin:16px 0 0; padding:0; display:grid; gap:10px;}
+.verdicts li{
+  border:1px solid var(--line-soft); border-radius:var(--radius-md);
+  padding:12px 16px; font-size:14.3px; color:var(--ink-soft);
+}
+.verdicts strong{color:var(--ink); font-weight:800;}
+
+/* faq */
+.faq-list{margin-top:8px;}
+details{
+  border:1px solid var(--line-soft); border-radius:var(--radius-md);
+  padding:0; margin:0 0 10px; overflow:hidden;
+}
+details summary{
+  padding:15px 16px; font-weight:700; font-size:14.8px; cursor:pointer;
+  list-style:none; display:flex; justify-content:space-between; align-items:center; gap:12px;
+}
+details summary::-webkit-details-marker{display:none;}
+details summary::after{content:"+"; font-size:19px; font-weight:400; color:var(--muted); flex:none;}
+details[open] summary::after{content:"–";}
+details p{margin:0; padding:0 16px 15px; color:var(--ink-soft); font-size:14px;}
+
+footer{
+  border-top:1px solid var(--line-soft); background:var(--bg-soft);
+}
+.foot-in{
+  max-width:var(--maxw); margin:0 auto; padding:22px 20px;
+  display:flex; flex-wrap:wrap; gap:14px 20px; font-size:13.5px;
+}
+.foot-in a{color:var(--ink-soft); font-weight:700;}
+.foot-in a:hover{color:var(--navy-700);}
+
+.fade-in{opacity:1; transform:none;}
+@media (prefers-reduced-motion:no-preference){
+  .fade-in.js-anim{animation:fadeUp .5s ease-out both;}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+}
+
+@media (max-width:560px){
+  .toolcard form{flex-direction:column;}
+  .toolcard .btn{width:100%;}
+}
+</style>
+</head>
+<div class="crumbbar">
+  <div class="crumbbar-in">
+    <a href="https://email.newkwlab.com/">EmailCheck</a> › EmailCheck vs Reoon
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-in">
+    <span class="crumb">Comparisons</span>
+    <h1>EmailCheck vs Reoon</h1>
+    <p class="lede">EmailCheck is built for lists and signup flows: a subscription API that counts a 100-address batch as one request. Reoon sells one-time credit packs and checks at the mailbox level. Both are compared below on public pricing pages, read 2026-12-07 — facts first, including where the two tools genuinely differ.</p>
+
+    <div class="toolcard fade-in js-anim">
+      <form action="#" method="get" id="ec-form">
+        <label class="visually-hidden" for="ec-email">Email address to check</label>
+        <input type="email" id="ec-email" name="email" placeholder="name@example.com" aria-label="Email address to check" required="">
+        <button class="btn" id="ec-btn" type="submit">Check email</button>
+      </form>
+      <div id="ec-result" aria-live="polite"></div>
+      <p id="ec-error" class="tool-error" role="alert"></p>
+      <p class="toolcard-foot">Free for single addresses. Checking a list? The first 100 addresses in the <a href="https://email.newkwlab.com/bulk-email-checker/">bulk verifier</a> are free too. API plans are on <a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api">RapidAPI</a>.</p>
+      <p class="toolcard-note">This is EmailCheck's own checker, live on the production API — the fastest way to see exactly what a result looks like before you compare anything. It verifies at the domain level and does not probe mailboxes; the result states that scope.</p>
+    </div>
+
+    <p class="hero-foot">No sign-up. No credit card. Results appear instantly.</p>
+  </div>
+</section>
+<main>
+  <section class="section">
+    <h2>The short version</h2>
+    <div class="checks">
+      <div class="card"><strong>Reoon</strong>A verifier built around one-time credit packs. Its checks include an SMTP-level look at the individual mailbox, plus disposable, role-account and catch-all detection; unknown results are not charged. Pricing page read 2026-12-07.</div>
+      <div class="card"><strong>EmailCheck</strong>A subscription API that verifies at the domain level — format, MX, disposable and role signals, typo correction, domain age, catch-all risk — and is explicit that it does not prove a mailbox exists. Its batch endpoint counts 100 addresses as a single request, which is where its pricing pulls away.</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Side by side</h2>
+    <table class="mx-table">
+      <thead><tr><th></th><th>EmailCheck</th><th>Reoon</th></tr></thead>
+      <tbody>
+        <tr><td><strong>How you pay</strong></td><td>Monthly subscription, priced in API requests</td><td>One-time instant credits (never expire), or a daily-credit subscription</td></tr>
+        <tr><td><strong>Free tier</strong></td><td>Single checks free on this site, no account; API BASIC plan: 100 requests/month free</td><td>20 free credits/day (up to 600/month) + 100 instant credits at sign-up, no card</td></tr>
+        <tr><td><strong>10,000 verifications</strong></td><td>$9 (PRO plan, 10,000 requests included)</td><td>$11.90 (10,000 instant credits, one-time)</td></tr>
+        <tr><td><strong>50,000 verifications</strong></td><td>$29 (ULTRA plan, 50,000 requests included)</td><td>$58.95 (50,000 instant credits, one-time)</td></tr>
+        <tr><td><strong>How a batch counts</strong></td><td>Up to 100 addresses per request, counted as <strong>one</strong> request</td><td>One credit per verification</td></tr>
+        <tr><td><strong>Mailbox (SMTP) probing</strong></td><td>No — domain-level checks only; SMTP probing in development</td><td>Yes — an SMTP check of the individual mailbox is part of its standard checks</td></tr>
+        <tr><td><strong>Catch-all handling</strong></td><td>Catch-all risk signal; address scored risky, limits stated</td><td>Catch-all detection listed among its standard checks</td></tr>
+        <tr><td><strong>Typo correction</strong></td><td>Yes — a misspelled domain returns a suggested correction</td><td>Not listed on its public pricing page (checked 2026-12-07)</td></tr>
+        <tr><td><strong>Result shape</strong></td><td>valid / risky / invalid verdict + 0–100 score + named signals</td><td>safe / valid / role / catch-all / disposable / spam trap / invalid / unknown + score out of 100</td></tr>
+      </tbody>
+    </table>
+    <p>Reoon figures are from Reoon's own pricing page, read on 2026-12-07; the 50,000-credit pack price is cross-checked against two independent summaries of the same page dated 2026-12-02. Anything we could not verify on a public page is marked as not listed rather than guessed.</p>
+  </section>
+
+  <section class="section">
+    <h2>Where the two differ</h2>
+    <p>Reoon's credit packs are bought once and do not expire, and unknown results are not charged — a shape that suits irregular, one-off jobs. Its checks include an SMTP conversation with the receiving server; EmailCheck's equivalent is in development. One limit applies to probing anywhere it is offered: on catch-all domains the receiving server accepts every address it is asked about, and many servers refuse the probe outright — so a probe answer is a signal about the server, not proof that a mailbox exists. EmailCheck plans are monthly and unused requests do not roll over; uploaded lists at Reoon are deleted after 15 days, as stated on its pricing page.</p>
+  </section>
+
+  <section class="section">
+    <h2>Where EmailCheck is stronger</h2>
+    <ul class="verdicts">
+      <li><strong>Batch economics.</strong> A 100-address batch counts as one request. Checking a 100,000-address list through the batch endpoint uses 1,000 requests — inside a $9 PRO plan. The same list at Reoon costs 100,000 credits ($116.40 at the 100,000 pack).</li>
+      <li><strong>Lower headline price.</strong> $9 per 10,000 against $11.90 — and $29 per 50,000 against $58.95 — for ongoing, single-style checks.</li>
+      <li><strong>Typo correction.</strong> A misspelled domain (gmial.com) comes back with a suggested fix, which is the one verification result a signup form can act on in the moment.</li>
+      <li><strong>Labeled limits.</strong> Every result states its scope: domain-level, no mailbox claim. On catch-all domains that honesty is the difference between a risk you can manage and a "verified" you cannot trust.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Pricing, side by side</h2>
+    <table class="mx-table">
+      <thead><tr><th>Verifications (single-check style)</th><th>EmailCheck</th><th>Reoon instant credits</th></tr></thead>
+      <tbody>
+        <tr><td>10,000</td><td><strong>$9</strong> (PRO, monthly)</td><td>$11.90 (one-time)</td></tr>
+        <tr><td>50,000</td><td><strong>$29</strong> (ULTRA, monthly)</td><td>$58.95 (one-time)</td></tr>
+        <tr><td>100,000</td><td>$129 (ULTRA + 50,000 × $0.002 overage)</td><td>$116.40 (one-time)</td></tr>
+      </tbody>
+    </table>
+    <p>Read the EmailCheck column as the single-check price: one address per request. Through the batch endpoint, the same 100,000-address list takes 1,000 requests — inside the $9 PRO plan — which is how lists are actually cleaned. The shapes also differ: EmailCheck's figures buy a month of capacity, Reoon's buy credits that do not expire. Reoon also offers a daily-credit subscription from $9/month for 500 credits a day. Prices read 2026-12-07.</p>
+  </section>
+
+  <section class="section">
+    <h2 class="faq-title">Frequently asked questions</h2>
+    <div class="faq-list">
+      <details>
+        <summary>Is EmailCheck cheaper than Reoon?</summary>
+        <p>At the 10,000-address headline, yes: $9 against Reoon's $11.90. The shapes differ — Reoon's $11.90 is a one-time pack, EmailCheck's $9 is a monthly plan — and if you send addresses through EmailCheck's batch endpoint, 100 addresses count as one request, which changes list economics completely. For ongoing checks, the subscription plus batch counting is cheaper per address by a wide margin.</p>
+      </details>
+      <details>
+        <summary>Does Reoon check catch-all domains?</summary>
+        <p>Yes. Reoon's pricing page lists catch-all detection among its standard checks, backed by an SMTP-level check of the individual mailbox. EmailCheck takes a different route today: it returns a catch-all risk signal and scores the address risky instead of claiming the mailbox question is settled.</p>
+      </details>
+      <details>
+        <summary>Does EmailCheck probe mailboxes over SMTP, like Reoon?</summary>
+        <p>No. EmailCheck verifies at the domain level — format, MX records, disposable and role-account signals, typo correction, domain age — and labels its scope in every result. SMTP-level mailbox probing is in development. One caution that applies to any prober: on catch-all domains the receiving server accepts every address it is asked about, so a probe answer there is a signal, not proof that a mailbox exists.</p>
+      </details>
+      <details>
+        <summary>Which one should I pick for cleaning one big list, once?</summary>
+        <p>For a single one-off clean, either tool works. The difference shows up when the checking is ongoing — a signup form, an API integration, a list you re-verify every month — or when a list goes through the batch endpoint, where 100 addresses count as one request; that is most API list work, and it is where EmailCheck's pricing pulls away.</p>
+      </details>
+      <details>
+        <summary>Can I try both for free?</summary>
+        <p>Yes. EmailCheck: single addresses are free in the checker on this page with no account, and the API's BASIC plan includes 100 requests a month free. Reoon: 20 free credits every day (up to 600 a month) plus 100 instant credits when you register, no credit card — figures from Reoon's pricing page, read 2026-12-07.</p>
+      </details>
+    </div>
+    <div class="note">
+      <strong>Disclosure.</strong>
+      EmailCheck is our product. Every Reoon figure on this page comes from Reoon's public pricing page (read 2026-12-07) or is marked as not published. We do not quote accuracy percentages for either service — ours is not independently benchmarked, and neither, on public evidence, is theirs.
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <a href="https://email.newkwlab.com/free-email-checker/">Free Email Checker</a>
+    <a href="https://email.newkwlab.com/bulk-email-checker/">Bulk Email Verifier</a>
+    <a href="https://email.newkwlab.com/pricing/">Pricing</a>
+    <a href="https://email.newkwlab.com/catch-all-email-checker/">Catch-All Checker</a>
+    <a href="https://email.newkwlab.com/zerobounce-alternatives/">ZeroBounce Alternatives</a>
+  </div>
+</footer>
+<style>
+.tool-error{color:#b3261e;font-size:13px;min-height:16px;margin:8px 0 0;}
+.toolcard-note{font-size:12.8px;color:var(--muted);margin:10px 0 0;line-height:1.55;}
+.result-card{margin-top:14px;background:#f4f6fd;border:1px solid #dbe1f5;border-radius:14px;padding:16px 18px;text-align:left;}
+.result-card .result-verdict{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.04em;}
+.result-card.invalid .result-verdict{color:#b3261e;}
+.result-card.valid .result-verdict{color:#137333;}
+.result-card.risky .result-verdict{color:#9a6a00;}
+.result-card .result-score{color:#3c4664;font-size:13px;margin-top:2px;}
+.result-card .result-list{margin:10px 0 0;padding-left:18px;color:var(--ink);font-size:13.5px;line-height:1.6;}
+.example-wrap{max-width:var(--maxw);margin:0 auto;padding:34px 20px 0;}
+.example-wrap .result-card{max-width:640px;}
+.mx-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px;line-height:1.55;}
+.mx-table th,.mx-table td{border:1px solid #dbe1f5;padding:8px 10px;text-align:left;vertical-align:top;}
+.mx-table th{background:#f4f6fd;font-weight:700;}
+</style>
+<script>
+(function(){
+  "use strict";
+  // Wired to the live single-check endpoint (same production API as the homepage checker).
+  var form = document.getElementById('ec-form');
+  var btn = document.getElementById('ec-btn');
+  var errEl = document.getElementById('ec-error');
+  var resultEl = document.getElementById('ec-result');
+  function renderResult(data){
+    var verdict = (data && data.verdict) || 'unknown';
+    var cls = verdict === 'valid' ? 'valid' : (verdict === 'invalid' ? 'invalid' : 'risky');
+    var html = '<div class="result-card ' + cls + '">' +
+      '<div class="result-verdict">' + verdict + '</div>' +
+      '<div class="result-score">score: ' + (data.score != null ? data.score : '—') + ' / 100</div>' +
+      '<ul class="result-list">' +
+      (data.suggestion ? '<li>suggestion: ' + data.suggestion + '</li>' : '') +
+      (data.checks && data.checks.nullMx ? '<li>null MX: this domain declares that it accepts no mail</li>' : '') +
+      (data.checks && data.checks.implicitMx ? '<li>no MX records: delivery falls back to the domain\u2019s address records (implicit MX)</li>' : '') +
+      (data.catchAllRisk ? '<li>catch-all risk: ' + data.catchAllRisk + '</li>' : '') +
+      (data.domainAgeDays != null ? '<li>domain age: ' + data.domainAgeDays + ' days (RDAP)</li>' : '') +
+      '</ul></div>';
+    resultEl.innerHTML = html;
+  }
+  if (form) {
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      errEl.textContent = '';
+      resultEl.innerHTML = '';
+      var email = document.getElementById('ec-email').value.trim();
+      if (!email) { errEl.textContent = 'Enter an email address.'; return; }
+      btn.disabled = true;
+      var originalText = btn.innerHTML;
+      btn.innerHTML = 'Checking…';
+      // Fail-open timeout (2026-12-07): the check gives up at 5s and the
+      // address is treated as unknown, never as invalid — a slow check
+      // must not block or condemn a signup.
+      var ctl = ('AbortController' in window) ? new AbortController() : null;
+      var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 5000) : null;
+      fetch('https://emailcheck-api.pages.dev/validate?email=' + encodeURIComponent(email), ctl ? { signal: ctl.signal } : undefined)
+        .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function(data){ renderResult(data); if (data && data.verdict && !data.error) { ecCount('check'); if (data.rdapStatus === 'timeout' || data.rdapStatus === 'unavailable') ecCount('timeout'); } })
+        .catch(function(err){
+          if (err && err.name === 'AbortError') { errEl.textContent = 'The check timed out after 5 seconds — treat this address as unknown, not invalid, and let the signup continue.'; }
+          else { errEl.textContent = 'Could not reach the checker right now — please try again.'; }
+        })
+        .finally(function(){ if (timer) clearTimeout(timer); btn.disabled = false; btn.innerHTML = originalText; });
+    });
+  }
+  function ecCount(ev) {
+    try {
+      var internal = (location.hash || '').indexOf('selftest') > -1;
+      var body = JSON.stringify({ event: ev, page: 'vs-reoon', internal: internal });
+      if (navigator.sendBeacon) { navigator.sendBeacon('https://sksktools.com/trends/ec-count', new Blob([body], { type: 'text/plain' })); }
+    } catch (e) {}
+  }
+  document.querySelectorAll('a[href*="bulk-email-checker"]').forEach(function (a) { a.addEventListener('click', function () { ecCount('bulk_click'); }); });
+  document.querySelectorAll('a[href*="rapidapi.com"]').forEach(function (a) { a.addEventListener('click', function () { ecCount('rapidapi_click'); }); });
+  document.querySelectorAll('.fade-in').forEach(function(el){ el.classList.add('js-anim'); });
+})();
+</script>
+</body></html>
