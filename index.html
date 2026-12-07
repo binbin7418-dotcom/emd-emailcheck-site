@@ -1258,7 +1258,7 @@ noscript .js-only{display:none;}
       var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 5000) : null;
       fetch(ENDPOINT, ctl ? { signal: ctl.signal } : undefined)
         .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-        .then(function(data){ renderResult(data); if (data && data.verdict && !data.error) ecCount('check'); })
+        .then(function(data){ renderResult(data); if (data && data.verdict && !data.error) { ecCount('check'); if (data.rdapStatus === 'timeout' || data.rdapStatus === 'unavailable') ecCount('timeout'); } })
         .catch(function(err){
           if (err && err.name === 'AbortError') { errEl.textContent = 'The check timed out after 5 seconds — treat this address as unknown, not invalid, and let the signup continue.'; }
           else { errEl.textContent = 'Could not reach the checker right now — please try again.'; }
