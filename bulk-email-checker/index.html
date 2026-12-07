@@ -125,14 +125,9 @@
 <main>
   <p class="crumb"><a href="../">EmailCheck</a> / <span class="le">Bulk Email Checker</span><span class="lz">批量邮箱校验</span></p>
   <h1><span class="le">Bulk Email Verification</span><span class="lz">批量邮箱验证</span></h1>
-  <p class="bk-sub"><span class="le">Paste up to 100 addresses — or upload a CSV/TXT file — and get a verdict, a 0–100 score and the reason for every address.</span><span class="lz">粘贴最多 100 个地址——或上传 CSV/TXT 文件——每条都返回裁决、0–100 分和命中原因。</span></p>
-   <div class="bk-paths">
-        <p class="le"><strong>On the web:</strong> paste your list in the checker below — free, no sign-up, up to 100 addresses per run.</p>
-        <p class="lz"><strong>在网页上用：</strong>把名单粘到下面的工具里——免费、不用注册、每轮最多 100 条。</p>
-        <p class="le"><strong>In your code:</strong> call <code>POST /validate/batch</code> on RapidAPI — up to 100 addresses in one request, and a batch call counts as a single request against your quota (free BASIC plan: 100 requests a month). <a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api" rel="noopener">Get the API →</a></p>
-        <p class="lz"><strong>在代码里用：</strong>在 RapidAPI 调 <code>POST /validate/batch</code>——一次最多 100 条、整批只算 1 次请求额度（免费 BASIC 每月 100 次）。<a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api" rel="noopener">去拿 API →</a></p>
-   </div>
-<!-- ============ TOOL ============ -->
+  <p class="bk-sub"><span class="le">Pre-check a list before you import or send: paste up to 100 addresses — or upload a CSV/TXT file — and get the list sorted for you: clear problems on one side, addresses that need a human look on the other.</span><span class="lz">导入或发送前先预检一份名单：粘贴最多 100 个地址——或上传 CSV/TXT 文件——结果直接替你分好堆：一边是明显有问题的，一边是需要人工看一眼的。</span></p>
+
+  <!-- ============ TOOL ============ -->
   <section class="tool bk-console" aria-label="Bulk email checker">
     <h2><span class="le">Check a list now</span><span class="lz">现在就验一份名单</span></h2>
     <form id="bk-form">
@@ -149,6 +144,7 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
       </div>
     </form>
     <p class="bk-trust"><span class="le">✓ Free &nbsp;·&nbsp; ✓ No sign-up &nbsp;·&nbsp; ✓ Results in seconds</span><span class="lz">✓ 免费 &nbsp;·&nbsp; ✓ 不用注册 &nbsp;·&nbsp; ✓ 几秒出结果</span></p>
+    <p class="bk-triage"><span class="le">How to read the result: <strong>clear problems</strong> = invalid, disposable or likely-typo rows — fix or drop them. <strong>Needs a human look</strong> = risky rows (catch-all risk, role accounts) — decide case by case. Valid rows are ready to import.</span><span class="lz">结果这样读：<strong>明显问题</strong>＝invalid、一次性域名、疑似拼写错误的行——改掉或删掉；<strong>人工复核</strong>＝risky 行（catch-all 风险、角色账号）——逐条定夺；valid 行可直接导入。</span></p>
     <p class="err" id="bk-error" role="alert"></p>
     <div class="result" id="bk-result" aria-live="polite"></div>
     <p class="small muted le">One address per line, up to 100 per run. This posts to the production <code>POST /validate/batch</code> endpoint — the same check the API sells. No sign-up; the free tier on RapidAPI includes 100 calls a month.</p>
@@ -457,8 +453,7 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
     })
       .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
       .then(function (d) {
-         ecCount('check');
-         var res = d.results || [];
+        var res = d.results || [];
         lastResults = res;
         var s = d.summary || {};
         function cnt(k) { return s[k] ? s[k].count : res.filter(function (r) { return r.verdict === k; }).length; }
@@ -497,14 +492,6 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
     document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
   });
-   function ecCount(ev) {
-      try {
-           var internal = (location.hash || '').indexOf('selftest') > -1;
-         var body = JSON.stringify({ event: ev, page: 'bulk', internal: internal });
-       if (navigator.sendBeacon) { navigator.sendBeacon('https://sksktools.com/trends/ec-count', new Blob([body], { type: 'text/plain' })); }
-      } catch (e) {}
-   }
- document.querySelectorAll('a[href*="rapidapi.com/binbin7418/api/emailcheck"]').forEach(function (a) { a.addEventListener('click', function () { ecCount('rapidapi_click'); }); });
 })();
 </script>
 </body>
