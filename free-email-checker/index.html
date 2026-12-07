@@ -788,11 +788,11 @@ footer{
 <div class="example-wrap">
   <h2>What a result looks like</h2>
   <p>Example result — the real output of this checker for a made-up address, run on 2026-12-07:</p>
-  <div class="result-card invalid">
-    <div class="result-verdict">invalid — jane.doe@gmial.com</div>
-    <div class="result-score">score: 40 / 100</div>
+  <div class="result-card risky">
+    <div class="result-verdict">risky — jane.doe@gmial.com</div>
+    <div class="result-score">score: 50 / 100</div>
     <ul class="result-list">
-      <li>Why: no MX records — gmial.com is not set up to receive mail, and the domain looks like a typo of gmail.com.</li>
+      <li>Why: no MX records, so delivery would fall back to the domain's address records (implicit MX) — possible in theory, but not a setup anyone runs on purpose. The domain also looks like a typo of gmail.com.</li>
       <li>Suggestion: jane.doe@gmail.com</li>
       <li>What to do: show the suggestion and let the person confirm it. Never swap the address silently.</li>
     </ul>
@@ -804,12 +804,29 @@ footer{
     <h2>What this checker tests</h2>
     <div class="checks">
       <div class="card"><strong>Format (syntax)</strong>The address is well-formed: one @, a valid local part, and a real top-level domain.</div>
-      <div class="card"><strong>MX records</strong>The domain actually has mail servers configured to receive email. No MX, no delivery.</div>
+      <div class="card"><strong>MX records</strong>The domain's mail servers, read live. No MX is not an automatic fail: mail can fall back to the domain's address records (implicit MX). A null MX is different — that is the domain explicitly refusing all mail.</div>
       <div class="card"><strong>Disposable domains</strong>The address is not from a throwaway or temporary-mail provider.</div>
       <div class="card"><strong>Role-based accounts</strong>info@, support@, admin@ and similar shared inboxes are flagged, not silently passed.</div>
       <div class="card"><strong>Typo correction</strong>Common domain misspellings (gmial.com, hotmial.com, yaho.com) get a suggested fix.</div>
       <div class="card"><strong>Catch-all risk</strong>Domains that accept mail for every address are marked risky — see our <a href="https://email.newkwlab.com/catch-all-email-checker/">catch-all checker</a>.</div>
     </div>
+  </section>
+
+  <section class="section">
+    <h2>What each MX setup actually returns</h2>
+    <p>Every row below is a live result from this checker, run on 2026-12-07 — not a mock-up. "No MX" is where most checkers get it wrong, so it is spelled out in full.</p>
+    <table class="mx-table">
+      <thead><tr><th>What the domain publishes</th><th>Example</th><th>EmailCheck returns</th><th>At signup</th></tr></thead>
+      <tbody>
+        <tr><td>Normal MX records</td><td>test@gmail.com</td><td><strong>valid</strong>, 100/100</td><td>Accept.</td></tr>
+        <tr><td>No MX, but address (A/AAAA) records exist — implicit MX</td><td>test@gmial.com</td><td><strong>risky</strong>, 50/100, with the suggestion test@gmail.com</td><td>Do not hard-block. Delivery falls back to the address records, so mail can arrive — but nobody runs a real inbox this way. Show the typo suggestion and let the person confirm.</td></tr>
+        <tr><td>Null MX (RFC 7505): the domain declares it accepts no mail</td><td>someone@example.com</td><td><strong>invalid</strong>, 55/100</td><td>Block, and say why: this domain accepts no mail at all.</td></tr>
+        <tr><td>Working MX, but a disposable / throwaway provider</td><td>test@mailinator.com</td><td><strong>risky</strong>, 50/100</td><td>The domain receives mail fine; the risk is the provider. Warn or block according to your own policy on throwaway signups.</td></tr>
+        <tr><td>Domain does not exist</td><td>test@nonexistent-domain-zzz123.com</td><td><strong>invalid</strong>, 15/100</td><td>Block. Usually a mistyped domain, not a mail problem.</td></tr>
+        <tr><td>DNS cannot be read (timeout or server failure)</td><td>—</td><td><strong>unknown</strong></td><td>Never block on a timeout. The checker returns unknown rather than guessing invalid; let the signup continue and re-check later.</td></tr>
+      </tbody>
+    </table>
+    <p>One distinction runs through the whole table: whether a <em>domain</em> can receive mail and whether a specific <em>mailbox</em> exists are two different questions. This checker answers the first one. It does not probe mailboxes, so a valid result never promises that the exact inbox is real.</p>
   </section>
 
   <section class="section">
@@ -897,6 +914,9 @@ footer{
 .result-card .result-list{margin:10px 0 0;padding-left:18px;color:var(--ink);font-size:13.5px;line-height:1.6;}
 .example-wrap{max-width:var(--maxw);margin:0 auto;padding:34px 20px 0;}
 .example-wrap .result-card{max-width:640px;}
+.mx-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px;line-height:1.55;}
+.mx-table th,.mx-table td{border:1px solid #dbe1f5;padding:8px 10px;text-align:left;vertical-align:top;}
+.mx-table th{background:#f4f6fd;font-weight:700;}
 </style>
 <script>
 (function(){
