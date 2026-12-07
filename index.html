@@ -1254,7 +1254,7 @@ noscript .js-only{display:none;}
       var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 5000) : null;
       fetch(ENDPOINT, ctl ? { signal: ctl.signal } : undefined)
         .then(function(r){ return r.json(); })
-        .then(function(data){ renderResult(data); })
+        .then(function(data){ renderResult(data); ecCount('check'); })
         .catch(function(err){
           if (err && err.name === 'AbortError') { errEl.textContent = 'The check timed out after 5 seconds — treat this address as unknown, not invalid, and let the signup continue.'; }
           else { errEl.textContent = 'Could not reach the checker right now — please try again.'; }
