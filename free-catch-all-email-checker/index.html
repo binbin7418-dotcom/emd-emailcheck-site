@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Catch-All Email Checker — Test If a Domain Accepts Every Address | EmailCheck</title>
+<meta name="description" content="Free catch-all email checker: enter an address and see whether its domain accepts mail for any name — plus format, MX, disposable and typo checks. No sign-up.">
+<link rel="canonical" href="https://email.newkwlab.com/free-catch-all-email-checker/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a catch-all email domain?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A catch-all domain is a mail server configured to accept mail for every address at that domain — including names nobody created. Mail to a real employee and mail to a random string land in the same place (usually one inbox or a rule). It is a legitimate, common setup for company domains, and it is also why a specific mailbox on such a domain cannot be confirmed from the outside."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I check for free whether a domain is catch-all?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — enter an address at that domain in the checker at the top of this page. If the domain shows a catch-all risk signal, the result comes back risky with the catch-all flag shown in the result, instead of a clean valid. Single checks here are free and need no account."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why can't MX records tell me if a domain is catch-all?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MX records only say which servers receive mail for the domain. The decision to accept every local part is made inside the receiving server when a sender asks about a specific address — nothing in DNS advertises it. A domain with perfectly normal MX records can still be catch-all, and most are."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I send email to catch-all addresses?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Carefully, and not blind. Do not hard-block them at signup — real customers, especially at smaller companies, sit behind catch-all domains. Do require a confirmation-link click before treating the account as verified, segment catch-all addresses in your sends, and watch their engagement separately: a share of those mailboxes does not exist, and mailing them repeatedly is how sender reputations get damaged."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can any tool prove a mailbox exists on a catch-all domain?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — not without sending mail to it. An SMTP conversation can ask the server about an address, but a catch-all server answers &quot;yes&quot; to everything, which is exactly the case you wanted to test. EmailCheck does not probe mailboxes over SMTP (that deeper check is in development), and on catch-all domains any service that promises certainty is guessing. What a checker can honestly give you is a labeled risk signal — which is what we return."
+      }
+    }
+  ]
+}
+</script>
+<style>
+/* ============================================================
+   EmailCheck — /free-email-checker/ — same design kit as homepage
+   ============================================================ */
+:root{
+  --ink:#10182b;
+  --ink-soft:#3b4463;
+  --muted:#6b7284;
+  --line:#e4e7ef;
+  --line-soft:#edf0f6;
+  --bg:#ffffff;
+  --bg-soft:#f6f7fb;
+
+  --navy-900:#0c1430;
+  --navy-800:#121d42;
+  --navy-700:#1a2a5c;
+  --navy-600:#223774;
+
+  --amber:#f5b400;
+  --amber-dark:#d99900;
+  --amber-ink:#1a1400;
+
+  --ok:#1f8a4c;
+  --ok-bg:#e9f8ee;
+  --risk:#b3791d;
+  --risk-bg:#fdf3df;
+  --bad:#c23b3b;
+  --bad-bg:#fbe9e9;
+
+  --radius-lg:20px;
+  --radius-md:14px;
+  --radius-sm:9px;
+  --radius-pill:999px;
+
+  --shadow-card:0 20px 45px -20px rgba(12,20,48,.35);
+  --shadow-soft:0 8px 20px -10px rgba(12,20,48,.18);
+
+  --font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono: "SF Mono",Consolas,"Liberation Mono",Menlo,monospace;
+
+  --maxw:760px;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;background:var(--bg);}
+body{
+  font-family:var(--font);
+  color:var(--ink);
+  line-height:1.65;
+  font-size:16.5px;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--navy-700); text-decoration:none;}
+a:hover{text-decoration:underline;}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
+
+/* breadcrumb bar */
+.crumbbar{
+  border-bottom:1px solid var(--line-soft); background:var(--bg-soft);
+}
+.crumbbar-in{
+  max-width:var(--maxw); margin:0 auto; padding:14px 20px;
+  font-size:13.5px; color:var(--muted); font-weight:600;
+}
+.crumbbar-in a{color:var(--navy-700); font-weight:700;}
+
+/* hero */
+.hero{
+  position:relative;
+  background:
+    radial-gradient(circle at 85% -10%, rgba(245,180,0,.16), transparent 45%),
+    linear-gradient(160deg, var(--navy-900) 0%, var(--navy-700) 60%, var(--navy-600) 100%);
+  color:#eef1fb;
+  padding:clamp(36px,8vw,64px) 20px clamp(48px,9vw,80px);
+  overflow:hidden;
+}
+.hero::after{
+  content:"";
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size:38px 38px;
+  mask-image:radial-gradient(circle at 50% 0%, rgba(0,0,0,.9), transparent 70%);
+  pointer-events:none;
+}
+.hero-in{max-width:var(--maxw); margin:0 auto; text-align:center; position:relative; z-index:1;}
+.crumb{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:12px; font-weight:700; letter-spacing:.07em; text-transform:uppercase;
+  color:#c9d4f5; background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);
+  padding:6px 14px; border-radius:var(--radius-pill);
+  margin:0 0 20px;
+}
+.hero h1{
+  font-size:clamp(28px,6vw,40px);
+  line-height:1.14; letter-spacing:-.015em;
+  margin:0 0 12px; font-weight:800; color:#fff;
+}
+.hero p.lede{
+  font-size:15px; color:#aab6e0; max-width:560px; margin:0 auto 30px;
+}
+
+/* tool card */
+.toolcard{
+  background:#fff; color:var(--ink);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-card);
+  padding:clamp(20px,4vw,30px);
+  max-width:560px; margin:0 auto;
+  text-align:left;
+}
+.toolcard form{display:flex; gap:10px; flex-wrap:wrap;}
+.toolcard input[type="email"]{
+  flex:1 1 220px; min-width:0;
+  padding:14px 16px; font-size:15.5px;
+  border:1.5px solid var(--line); border-radius:var(--radius-md);
+  font-family:var(--font);
+}
+.toolcard input[type="email"]:focus{outline:3px solid rgba(26,42,92,.18); border-color:var(--navy-700);}
+.btn{
+  border:0; cursor:pointer; font-family:var(--font);
+  font-weight:700; font-size:15.5px;
+  padding:14px 22px; border-radius:var(--radius-md);
+  background:var(--amber); color:var(--amber-ink);
+  box-shadow:var(--shadow-soft);
+  transition:transform .15s ease, box-shadow .15s ease;
+  white-space:nowrap;
+}
+.btn:hover{transform:translateY(-1px); box-shadow:0 16px 30px -14px rgba(245,180,0,.6);}
+.toolcard-foot{font-size:12.8px; color:var(--muted); margin:14px 0 0;}
+.hero-foot{margin-top:18px; font-size:12.5px; color:#9fabd6;}
+
+main{max-width:var(--maxw); margin:0 auto; padding:0 20px 70px;}
+.section{padding:clamp(38px,7vw,56px) 0;}
+.section + .section{border-top:1px solid var(--line-soft);}
+h2{font-size:clamp(21px,4vw,26px); line-height:1.25; margin:0 0 14px; font-weight:800; letter-spacing:-.01em;}
+h2.faq-title{margin-bottom:6px;}
+p{margin:0 0 14px;}
+
+/* checks grid (cards) */
+.checks{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:18px 0 0;
+}
+.card{
+  border:1px solid var(--line); border-radius:var(--radius-md);
+  padding:16px 18px; background:var(--bg);
+}
+.card strong{display:block; margin-bottom:6px; font-size:14.5px;}
+.card{font-size:13.8px; color:var(--ink-soft);}
+.card a{font-weight:700;}
+
+/* numbered steps */
+ol.steps-list{list-style:none; margin:18px 0 0; padding:0; display:grid; gap:12px;}
+ol.steps-list li{
+  display:grid; grid-template-columns:36px 1fr; gap:14px; align-items:start;
+  border:1px solid var(--line-soft); border-radius:var(--radius-md); padding:14px 16px;
+}
+ol.steps-list li::before{
+  counter-increment:steps;
+  content:counter(steps);
+  width:34px; height:34px; border-radius:10px;
+  background:var(--navy-800); color:#fff; font-weight:800; font-size:13.5px;
+  display:flex; align-items:center; justify-content:center;
+}
+ol.steps-list{counter-reset:steps;}
+ol.steps-list li p, ol.steps-list li{font-size:14.5px; color:var(--ink-soft);}
+ol.steps-list strong{color:var(--ink);}
+
+/* note callout */
+.note{
+  border-left:4px solid var(--amber-dark); background:var(--bg-soft);
+  border-radius:0 var(--radius-md) var(--radius-md) 0;
+  padding:16px 18px; margin:22px 0; font-size:14.3px; color:var(--ink-soft);
+}
+.note strong{color:var(--ink); display:block; margin-bottom:4px;}
+
+/* verdict legend */
+.verdicts{list-style:none; margin:16px 0 0; padding:0; display:grid; gap:10px;}
+.verdicts li{
+  border:1px solid var(--line-soft); border-radius:var(--radius-md);
+  padding:12px 16px; font-size:14.3px; color:var(--ink-soft);
+}
+.verdicts strong{color:var(--ink); font-weight:800;}
+
+/* faq */
+.faq-list{margin-top:8px;}
+details{
+  border:1px solid var(--line-soft); border-radius:var(--radius-md);
+  padding:0; margin:0 0 10px; overflow:hidden;
+}
+details summary{
+  padding:15px 16px; font-weight:700; font-size:14.8px; cursor:pointer;
+  list-style:none; display:flex; justify-content:space-between; align-items:center; gap:12px;
+}
+details summary::-webkit-details-marker{display:none;}
+details summary::after{content:"+"; font-size:19px; font-weight:400; color:var(--muted); flex:none;}
+details[open] summary::after{content:"–";}
+details p{margin:0; padding:0 16px 15px; color:var(--ink-soft); font-size:14px;}
+
+footer{
+  border-top:1px solid var(--line-soft); background:var(--bg-soft);
+}
+.foot-in{
+  max-width:var(--maxw); margin:0 auto; padding:22px 20px;
+  display:flex; flex-wrap:wrap; gap:14px 20px; font-size:13.5px;
+}
+.foot-in a{color:var(--ink-soft); font-weight:700;}
+.foot-in a:hover{color:var(--navy-700);}
+
+.fade-in{opacity:1; transform:none;}
+@media (prefers-reduced-motion:no-preference){
+  .fade-in.js-anim{animation:fadeUp .5s ease-out both;}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+}
+
+@media (max-width:560px){
+  .toolcard form{flex-direction:column;}
+  .toolcard .btn{width:100%;}
+}
+</style>
+</head>
+<div class="crumbbar">
+  <div class="crumbbar-in">
+    <a href="https://email.newkwlab.com/">EmailCheck</a> › Free Catch-All Email Checker
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-in">
+    <span class="crumb">Free Email Tools</span>
+    <h1>Free Catch-All Email Checker</h1>
+    <p class="lede">Some domains accept mail for <em>any</em> address — real mailboxes and invented ones alike. Enter an address below: if its domain shows a catch-all risk signal, you get a risky verdict with the flag in the open, not a fake &quot;valid&quot;.</p>
+
+    <div class="toolcard fade-in js-anim">
+      <form action="#" method="get" id="ec-form">
+        <label class="visually-hidden" for="ec-email">Email address to check</label>
+        <input type="email" id="ec-email" name="email" placeholder="name@example.com" aria-label="Email address to check" required="">
+        <button class="btn" id="ec-btn" type="submit">Check email</button>
+      </form>
+      <div id="ec-result" aria-live="polite"></div>
+      <p id="ec-error" class="tool-error" role="alert"></p>
+      <p class="toolcard-foot">Free for single addresses. Checking a list? The first 100 addresses in the <a href="https://email.newkwlab.com/bulk-email-checker/">bulk verifier</a> are free too.</p>
+      <p class="toolcard-note">What this checker tells you: whether the domain is set up to receive mail, and whether it shows a catch-all risk signal. What it cannot tell you: whether the specific mailbox exists. It reads the domain's mail setup — it does not probe mailboxes, so a result here is a labeled risk assessment, not a promise that an inbox is real.</p>
+    </div>
+
+    <p class="hero-foot">No sign-up. No credit card. Results appear instantly.</p>
+  </div>
+</section>
+<div class="example-wrap">
+  <h2>What a result looks like</h2>
+  <p>Example result — the real output of this checker for a well-known disposable provider whose domain shows a catch-all signal, run on 2026-12-07:</p>
+  <div class="result-card risky">
+    <div class="result-verdict">risky — test@mailinator.com</div>
+    <div class="result-score">score: 50 / 100</div>
+    <ul class="result-list">
+      <li>Why: the domain accepts mail, but it shows a catch-all risk signal — the server takes mail for addresses whether or not a specific mailbox exists. The provider is also disposable: the inbox is public.</li>
+      <li>What to do: never treat a catch-all result as a confirmed mailbox. Require a confirmation click, and segment these addresses when you send.</li>
+    </ul>
+  </div>
+</div>
+
+<main>
+  <section class="section">
+    <h2>What "catch-all" actually means</h2>
+    <p>A normal mail server keeps a list of real mailboxes and rejects everything else. A catch-all server skips the list: whatever name you put before the @, it accepts the message. Sometimes everything lands in one person's inbox; sometimes a rule files or discards it. Either way, from the outside, <em>every</em> address at the domain looks deliverable — including addresses that belong to nobody.</p>
+    <p>Catch-all setups are common in three places: small and mid-size companies that want to never miss a misaddressed email, domains run on Google Workspace or Microsoft 365 with a catch-all rule switched on, and disposable or parked domains that accept everything by default.</p>
+  </section>
+
+  <section class="section">
+    <h2>Why MX records can't detect it</h2>
+    <p>Most free checkers stop at DNS: does the domain exist, does it publish MX records, do those servers respond. Catch-all is invisible to all of that, because it is not a DNS property. The MX records of a catch-all domain look completely ordinary — the accept-everything decision happens later, inside the server, at the moment a sender asks "will you take mail for this address?"</p>
+    <div class="note">
+      <strong>The one external test — and its limit.</strong>
+      The only way to probe catch-all from outside is an SMTP conversation: ask the server about an address that cannot possibly exist. If it says yes, the domain is catch-all (or the server answers yes to everything, which amounts to the same risk). EmailCheck does not probe mailboxes over SMTP — that deeper verification is in development. What we return today is a catch-all <em>risk signal</em> with a risky verdict: an honest label, not a fake confirmation.
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>What EmailCheck gives you on a catch-all domain</h2>
+    <div class="checks">
+      <div class="card"><strong>A risky verdict, not a pass</strong>When the catch-all risk signal fires, the address is scored risky instead of valid — the domain is real, the mailbox is unconfirmed, and the result says so.</div>
+      <div class="card"><strong>The signal, in the open</strong>The API response carries the catch-all risk flag alongside the score, so your signup form or your list pipeline can branch on it instead of guessing from the verdict alone.</div>
+      <div class="card"><strong>The same flag in bulk</strong>Batch results carry the same per-address signals, so catch-all addresses can be segmented out of a list before you send — see the <a href="https://email.newkwlab.com/bulk-email-checker/">bulk verifier</a>.</div>
+      <div class="card"><strong>No existence claims</strong>We verify at the domain level: format, MX, disposable and role-account signals, typo correction, domain age. A valid result means the domain is set up to receive mail — never that the exact inbox is real.</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>What to do with catch-all addresses</h2>
+    <ol class="steps-list">
+      <li><div><strong>Do not hard-block at signup.</strong> Real customers hide behind catch-all domains, especially at smaller companies. Blocking them costs signups you wanted.</div></li>
+      <li><div><strong>Gate on the confirmation click.</strong> Create the account, but treat it as unverified until the confirmation link is clicked. A catch-all address that never clicks was probably never a mailbox.</div></li>
+      <li><div><strong>Segment when you send.</strong> Keep catch-all addresses in their own segment, watch opens and bounces separately, and sunset them faster than confirmed addresses.</div></li>
+      <li><div><strong>Never read "accepted" as "delivered".</strong> A catch-all server accepting your message says nothing about whether a person — or anyone — will ever see it.</div></li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <h2>Checking catch-all risk at scale</h2>
+    <p>Single addresses are free in the checker above. Through the API, the same checks — including the catch-all risk signal — run under these plans (also listed on <a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api">RapidAPI</a>):</p>
+    
+    <table class="mx-table">
+      <thead><tr><th>Plan</th><th>Price</th><th>Included</th><th>Beyond the plan</th></tr></thead>
+      <tbody>
+        <tr><td>BASIC</td><td>Free</td><td>100 API requests / month</td><td>—</td></tr>
+        <tr><td>PRO</td><td>$9 / month</td><td>10,000 API requests / month</td><td>$0.002 per extra request</td></tr>
+        <tr><td>ULTRA</td><td>$29 / month</td><td>50,000 API requests / month</td><td>$0.002 per extra request</td></tr>
+      </tbody>
+    </table>
+    <p>One detail changes the arithmetic for lists: the batch endpoint (<code>POST /validate/batch</code>) takes up to 100 addresses in a single request and counts as <strong>one</strong> request against the plan. A 10,000-address list sent through the batch endpoint uses 100 requests — exactly the free BASIC monthly allowance, or 1% of a PRO plan. Single checks on this page are free with no account at all.</p>
+  </section>
+
+  <section class="section">
+    <h2 class="faq-title">Frequently asked questions</h2>
+    <div class="faq-list">
+      <details>
+        <summary>What is a catch-all email domain?</summary>
+        <p>A catch-all domain is a mail server configured to accept mail for every address at that domain — including names nobody created. Mail to a real employee and mail to a random string land in the same place (usually one inbox or a rule). It is a legitimate, common setup for company domains, and it is also why a specific mailbox on such a domain cannot be confirmed from the outside.</p>
+      </details>
+      <details>
+        <summary>Can I check for free whether a domain is catch-all?</summary>
+        <p>Yes — enter an address at that domain in the checker at the top of this page. If the domain shows a catch-all risk signal, the result comes back <strong>risky</strong> with the catch-all flag shown in the result, instead of a clean valid. Single checks here are free and need no account.</p>
+      </details>
+      <details>
+        <summary>Why can't MX records tell me if a domain is catch-all?</summary>
+        <p>MX records only say which servers receive mail for the domain. The decision to accept every local part is made inside the receiving server when a sender asks about a specific address — nothing in DNS advertises it. A domain with perfectly normal MX records can still be catch-all, and most are.</p>
+      </details>
+      <details>
+        <summary>Should I send email to catch-all addresses?</summary>
+        <p>Carefully, and not blind. Do not hard-block them at signup — real customers, especially at smaller companies, sit behind catch-all domains. Do require a confirmation-link click before treating the account as verified, segment catch-all addresses in your sends, and watch their engagement separately: a share of those mailboxes does not exist, and mailing them repeatedly is how sender reputations get damaged.</p>
+      </details>
+      <details>
+        <summary>Can any tool prove a mailbox exists on a catch-all domain?</summary>
+        <p>No — not without sending mail to it. An SMTP conversation can ask the server about an address, but a catch-all server answers &quot;yes&quot; to everything, which is exactly the case you wanted to test. EmailCheck does not probe mailboxes over SMTP (that deeper check is in development), and on catch-all domains any service that promises certainty is guessing. What a checker can honestly give you is a labeled risk signal — which is what we return.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <a href="https://email.newkwlab.com/free-email-checker/">Free Email Checker</a>
+    <a href="https://email.newkwlab.com/bulk-email-checker/">Bulk Email Verifier</a>
+    <a href="https://email.newkwlab.com/pricing/">Pricing</a>
+    <a href="https://email.newkwlab.com/catch-all-email-checker/">Catch-All Checker</a>
+    <a href="https://email.newkwlab.com/zerobounce-alternatives/">ZeroBounce Alternatives</a>
+  </div>
+</footer>
+<style>
+.tool-error{color:#b3261e;font-size:13px;min-height:16px;margin:8px 0 0;}
+.toolcard-note{font-size:12.8px;color:var(--muted);margin:10px 0 0;line-height:1.55;}
+.result-card{margin-top:14px;background:#f4f6fd;border:1px solid #dbe1f5;border-radius:14px;padding:16px 18px;text-align:left;}
+.result-card .result-verdict{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.04em;}
+.result-card.invalid .result-verdict{color:#b3261e;}
+.result-card.valid .result-verdict{color:#137333;}
+.result-card.risky .result-verdict{color:#9a6a00;}
+.result-card .result-score{color:#3c4664;font-size:13px;margin-top:2px;}
+.result-card .result-list{margin:10px 0 0;padding-left:18px;color:var(--ink);font-size:13.5px;line-height:1.6;}
+.example-wrap{max-width:var(--maxw);margin:0 auto;padding:34px 20px 0;}
+.example-wrap .result-card{max-width:640px;}
+.mx-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px;line-height:1.55;}
+.mx-table th,.mx-table td{border:1px solid #dbe1f5;padding:8px 10px;text-align:left;vertical-align:top;}
+.mx-table th{background:#f4f6fd;font-weight:700;}
+</style>
+<script>
+(function(){
+  "use strict";
+  // Wired to the live single-check endpoint (same production API as the homepage checker).
+  var form = document.getElementById('ec-form');
+  var btn = document.getElementById('ec-btn');
+  var errEl = document.getElementById('ec-error');
+  var resultEl = document.getElementById('ec-result');
+  function renderResult(data){
+    var verdict = (data && data.verdict) || 'unknown';
+    var cls = verdict === 'valid' ? 'valid' : (verdict === 'invalid' ? 'invalid' : 'risky');
+    var html = '<div class="result-card ' + cls + '">' +
+      '<div class="result-verdict">' + verdict + '</div>' +
+      '<div class="result-score">score: ' + (data.score != null ? data.score : '—') + ' / 100</div>' +
+      '<ul class="result-list">' +
+      (data.suggestion ? '<li>suggestion: ' + data.suggestion + '</li>' : '') +
+      (data.checks && data.checks.nullMx ? '<li>null MX: this domain declares that it accepts no mail</li>' : '') +
+      (data.checks && data.checks.implicitMx ? '<li>no MX records: delivery falls back to the domain\u2019s address records (implicit MX)</li>' : '') +
+      (data.catchAllRisk ? '<li>catch-all risk: ' + data.catchAllRisk + '</li>' : '') +
+      (data.domainAgeDays != null ? '<li>domain age: ' + data.domainAgeDays + ' days (RDAP)</li>' : '') +
+      '</ul></div>';
+    resultEl.innerHTML = html;
+  }
+  if (form) {
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      errEl.textContent = '';
+      resultEl.innerHTML = '';
+      var email = document.getElementById('ec-email').value.trim();
+      if (!email) { errEl.textContent = 'Enter an email address.'; return; }
+      btn.disabled = true;
+      var originalText = btn.innerHTML;
+      btn.innerHTML = 'Checking…';
+      // Fail-open timeout (2026-12-07): the check gives up at 5s and the
+      // address is treated as unknown, never as invalid — a slow check
+      // must not block or condemn a signup.
+      var ctl = ('AbortController' in window) ? new AbortController() : null;
+      var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 5000) : null;
+      fetch('https://emailcheck-api.pages.dev/validate?email=' + encodeURIComponent(email), ctl ? { signal: ctl.signal } : undefined)
+        .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function(data){ renderResult(data); if (data && data.verdict && !data.error) ecCount('check'); })
+        .catch(function(err){
+          if (err && err.name === 'AbortError') { errEl.textContent = 'The check timed out after 5 seconds — treat this address as unknown, not invalid, and let the signup continue.'; }
+          else { errEl.textContent = 'Could not reach the checker right now — please try again.'; }
+        })
+        .finally(function(){ if (timer) clearTimeout(timer); btn.disabled = false; btn.innerHTML = originalText; });
+    });
+  }
+  function ecCount(ev) {
+    try {
+      var internal = (location.hash || '').indexOf('selftest') > -1;
+      var body = JSON.stringify({ event: ev, page: 'catchall', internal: internal });
+      if (navigator.sendBeacon) { navigator.sendBeacon('https://sksktools.com/trends/ec-count', new Blob([body], { type: 'text/plain' })); }
+    } catch (e) {}
+  }
+  document.querySelectorAll('a[href*="bulk-email-checker"]').forEach(function (a) { a.addEventListener('click', function () { ecCount('bulk_click'); }); });
+  document.querySelectorAll('a[href*="rapidapi.com"]').forEach(function (a) { a.addEventListener('click', function () { ecCount('rapidapi_click'); }); });
+  document.querySelectorAll('.fade-in').forEach(function(el){ el.classList.add('js-anim'); });
+})();
+</script>
+</body></html>
