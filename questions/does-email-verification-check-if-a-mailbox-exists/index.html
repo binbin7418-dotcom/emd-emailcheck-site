@@ -91,14 +91,14 @@
   <h2><span class="le">Does an MX record prove an email address exists?</span><span class="lz">有 MX 记录，能证明邮箱地址存在吗？</span></h2>
   <div class="le"><p><strong>No.</strong> An MX record belongs to the domain, not the mailbox: it says the domain is set up to receive mail, and nothing about whether one specific inbox exists, is read, or belongs to the person who typed it. Three real checks, run against the production API on 2026-12-07:</p>
 <ul>
-<li><strong>No MX at all:</strong> <code>jane.doe@gmial.com</code> — the domain is registered but publishes zero MX records, so it cannot receive mail: verdict invalid, 40/100, with a gmail.com typo suggestion attached. Absence of MX is a strong negative.</li>
+<li><strong>No MX at all:</strong> <code>jane.doe@gmial.com</code> — the domain is registered but publishes zero MX records. Mail can still fall back to the domain's address records (implicit MX), so the honest verdict is risky, 50/100, with a gmail.com typo suggestion attached. Absence of MX is a caution, not a refusal — the true refusal is a null MX, where the domain declares it accepts no mail (someone@example.com: invalid, 55/100).</li>
 <li><strong>MX present, mailbox still unknown:</strong> <code>teammate@mailinator.com</code> — MX records exist and the domain accepts mail, but it is a disposable provider whose inboxes are public: verdict risky, 50/100. The MX is genuine; the "mailbox" proves nothing.</li>
 <li><strong>MX present, no risk flags:</strong> an ordinary Gmail or Outlook address scores valid — and even then the honest claim is "this domain accepts mail for addresses like this", never "this inbox exists". On catch-all domains the server accepts every local part, so no MX-based check can separate a real mailbox from an invented one.</li>
 </ul>
 <p>What would prove a mailbox is an SMTP conversation (the RCPT TO step) — which many servers refuse outright or answer dishonestly, catch-alls most of all. That is why careful tools report the domain-level truth plus a catch-all risk signal instead of claiming proof they do not have. EmailCheck's own SMTP deep check is in development and is labelled that way until it ships. Run any address through the <a href="../../free-email-checker/">free checker</a> and read the verdict as a statement about the domain — not a promise about the mailbox.</p></div>
   <div class="lz"><p><strong>不能。</strong>MX 记录是域名的属性，不是邮箱的属性：它只说明域名具备收信设置，至于某个具体收件箱是否存在、是否有人看、是不是输入者本人的，它什么都没说。三个真实检查，2026-12-07 在生产 API 上跑的：</p>
 <ul>
-<li><strong>完全没有 MX：</strong><code>jane.doe@gmial.com</code>——域名注册了，但 MX 记录为零，收不了信：裁决 invalid、40/100，并附 gmail.com 拼写建议。没有 MX 是很强的否定信号。</li>
+<li><strong>完全没有 MX：</strong><code>jane.doe@gmial.com</code>——域名注册了，但 MX 记录为零。邮件仍可回落到域名的地址记录（隐式 MX），所以诚实的裁决是 risky、50/100，并附 gmail.com 拼写建议。没有 MX 是警告、不是拒绝——真正的拒绝是 Null MX，即域名声明自己不收任何邮件（someone@example.com：invalid、55/100）。</li>
 <li><strong>有 MX，邮箱仍未知：</strong><code>teammate@mailinator.com</code>——MX 存在、域名能收信，但它是一次性邮箱服务商，收件箱是公开的：裁决 risky、50/100。MX 是真的，「邮箱」什么都证明不了。</li>
 <li><strong>有 MX、无风险标记：</strong>普通 Gmail/Outlook 地址判 valid——但诚实的说法也只是「该域名接受这类地址的邮件」，不是「这个收件箱存在」。在 catch-all 域名上，服务器接受一切用户名，任何基于 MX 的检查都分不清真邮箱和编出来的邮箱。</li>
 </ul>
