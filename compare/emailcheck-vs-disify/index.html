@@ -22,7 +22,7 @@
  "@type": "Article",
  "headline": "EmailCheck vs Disify — email verification APIs compared",
  "datePublished": "2026-11-24",
- "dateModified": "2026-11-24",
+ "dateModified": "2026-12-07",
  "author": { "@type": "Organization", "name": "EmailCheck" },
  "publisher": { "@type": "Organization", "name": "EmailCheck" },
  "mainEntityOfPage": "https://email.newkwlab.com/compare/emailcheck-vs-disify/"
@@ -149,6 +149,7 @@
       <li><strong>user@mailinator.com (disposable).</strong> Both flagged it as disposable. EmailCheck: verdict <code>risky</code>, score 50, catch-all risk <code>possible</code>. Disify: <code>disposable: true</code> with blacklist signals.</li>
     </ul>
     <p>One honest note in EmailCheck's favour and one against. In its favour: the score and verdict are computed for you, on every tier. Against it: on mailinator it still says <code>valid: true</code> at the top level alongside the risky verdict — read the verdict and the score, not the boolean.</p>
+    <p><strong>Update, 2026-12-07:</strong> EmailCheck's handling of no-MX domains changed after this test. gmial.com publishes no MX records but does publish address records, so mail falls back to them (implicit MX) — since 2026-12-07 the same address returns verdict <code>risky</code>, score 50, with the gmail.com suggestion unchanged. A domain that declares it accepts no mail at all (null MX) still returns invalid. The 2026-11-24 results above are kept as measured.</p>
   </div>
   <div class="lz">
     <p>2026-11-24 我们用同三个地址调了两家 API——Disify 匿名调、EmailCheck 调生产端点——拼写地址各跑了 3 次。每次裁决都一致；答案的形态不一致。</p>
@@ -158,6 +159,7 @@
       <li><strong>user@mailinator.com（一次性域名）。</strong>两家都标了一次性。EmailCheck：裁决 <code>risky</code>、50 分、catch-all 风险 <code>possible</code>。Disify：<code>disposable: true</code> 并带黑名单信号。</li>
     </ul>
     <p>一句对 EmailCheck 有利、一句不利，都照实说。有利：分数和裁决每档都替你算好。不利：对 mailinator 它顶层仍返回 <code>valid: true</code>、同时给 risky 裁决——要读裁决和分数，别读那个布尔值。</p>
+    <p><strong>2026-12-07 更新：</strong>本次测试之后，EmailCheck 对无 MX 域名的处理已改。gmial.com 没有 MX 记录、但有地址记录，邮件会回落到地址记录（隐式 MX）——自 2026-12-07 起，同一地址返回裁决 <code>risky</code>、50 分，gmail.com 建议不变。声明自己完全不收信的域名（Null MX）仍返回 invalid。上面 2026-11-24 的实测结果按原样保留。</p>
   </div>
 
   <h2><span class="le">Where Disify is stronger</span><span class="lz">Disify 更强的地方</span></h2>
