@@ -497,7 +497,18 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
     document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
   });
+   function ecCount(ev) {
+      try {
+           var internal = (location.hash || '').indexOf('selftest') > -1;
+         var body = JSON.stringify({ event: ev, internal: internal });
+       if (navigator.sendBeacon) { navigator.sendBeacon('https://sksktools.com/api/ec-count', new Blob([body], { type: 'text/plain' })); }
+      } catch (e) {}
+   }
+ document.querySelectorAll('a[href*="rapidapi.com/binbin7418/api/emailcheck"]').forEach(function (a) { a.addEventListener('click', function () { ecCount('bulk_click'); }); });
 })();
+ 
+
+
 </script>
 </body>
 </html>
