@@ -1226,6 +1226,8 @@ noscript .js-only{display:none;}
       '<div class="result-score">score: ' + (data.score != null ? data.score : '—') + '</div>' +
       '<ul class="result-list">' +
       (data.suggestion ? '<li>suggestion: ' + data.suggestion + '</li>' : '') +
+      (data.checks && data.checks.nullMx ? '<li>null MX: this domain declares that it accepts no mail</li>' : '') +
+      (data.checks && data.checks.implicitMx ? '<li>no MX records: delivery falls back to the domain\u2019s address records (implicit MX)</li>' : '') +
       (data.catchAllRisk ? '<li>catch-all risk: ' + data.catchAllRisk + '</li>' : '') +
       (data.domainAgeDays != null ? '<li>domain age: ' + data.domainAgeDays + ' days (RDAP)</li>' : '') +
       '</ul></div>';
@@ -1246,13 +1248,19 @@ noscript .js-only{display:none;}
       // Same endpoint/contract as the production homepage checker (/validate).
       // Replace ENDPOINT with the real production base URL at deploy time — unchanged from current site.
       var ENDPOINT = 'https://emailcheck-api.pages.dev/validate?email=' + encodeURIComponent(email);
-      fetch(ENDPOINT)
+      // Fail-open timeout (2026-12-07): give up at 5s; the address is then
+      // treated as unknown, never as invalid.
+      var ctl = ('AbortController' in window) ? new AbortController() : null;
+      var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 5000) : null;
+      fetch(ENDPOINT, ctl ? { signal: ctl.signal } : undefined)
         .then(function(r){ return r.json(); })
         .then(function(data){ renderResult(data); })
-        .catch(function(){
-          errEl.textContent = 'Could not reach the checker right now — please try again.';
+        .catch(function(err){
+          if (err && err.name === 'AbortError') { errEl.textContent = 'The check timed out after 5 seconds — treat this address as unknown, not invalid, and let the signup continue.'; }
+          else { errEl.textContent = 'Could not reach the checker right now — please try again.'; }
         })
         .finally(function(){
+          if (timer) clearTimeout(timer);
           btn.disabled = false;
           btn.innerHTML = originalText;
         });
