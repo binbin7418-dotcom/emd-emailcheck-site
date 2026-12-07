@@ -914,6 +914,8 @@ footer{
       '<div class="result-score">score: ' + (data.score != null ? data.score : '—') + ' / 100</div>' +
       '<ul class="result-list">' +
       (data.suggestion ? '<li>suggestion: ' + data.suggestion + '</li>' : '') +
+      (data.checks && data.checks.nullMx ? '<li>null MX: this domain declares that it accepts no mail</li>' : '') +
+      (data.checks && data.checks.implicitMx ? '<li>no MX records: delivery falls back to the domain\u2019s address records (implicit MX)</li>' : '') +
       (data.catchAllRisk ? '<li>catch-all risk: ' + data.catchAllRisk + '</li>' : '') +
       (data.domainAgeDays != null ? '<li>domain age: ' + data.domainAgeDays + ' days (RDAP)</li>' : '') +
       '</ul></div>';
@@ -929,11 +931,19 @@ footer{
       btn.disabled = true;
       var originalText = btn.innerHTML;
       btn.innerHTML = 'Checking…';
-      fetch('https://emailcheck-api.pages.dev/validate?email=' + encodeURIComponent(email))
+      // Fail-open timeout (2026-12-07): the check gives up at 5s and the
+      // address is treated as unknown, never as invalid — a slow check
+      // must not block or condemn a signup.
+      var ctl = ('AbortController' in window) ? new AbortController() : null;
+      var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 5000) : null;
+      fetch('https://emailcheck-api.pages.dev/validate?email=' + encodeURIComponent(email), ctl ? { signal: ctl.signal } : undefined)
         .then(function(r){ return r.json(); })
         .then(function(data){ renderResult(data); })
-        .catch(function(){ errEl.textContent = 'Could not reach the checker right now — please try again.'; })
-        .finally(function(){ btn.disabled = false; btn.innerHTML = originalText; });
+        .catch(function(err){
+          if (err && err.name === 'AbortError') { errEl.textContent = 'The check timed out after 5 seconds — treat this address as unknown, not invalid, and let the signup continue.'; }
+          else { errEl.textContent = 'Could not reach the checker right now — please try again.'; }
+        })
+        .finally(function(){ if (timer) clearTimeout(timer); btn.disabled = false; btn.innerHTML = originalText; });
     });
   }
   document.querySelectorAll('.fade-in').forEach(function(el){ el.classList.add('js-anim'); });
