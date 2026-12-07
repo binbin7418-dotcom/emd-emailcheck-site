@@ -501,7 +501,7 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
       try {
            var internal = (location.hash || '').indexOf('selftest') > -1;
          var body = JSON.stringify({ event: ev, internal: internal });
-       if (navigator.sendBeacon) { navigator.sendBeacon('https://sksktools.com/api/ec-count', new Blob([body], { type: 'text/plain' })); }
+       if (navigator.sendBeacon) { navigator.sendBeacon('https://sksktools.com/trends/ec-count', new Blob([body], { type: 'text/plain' })); }
       } catch (e) {}
    }
  document.querySelectorAll('a[href*="rapidapi.com/binbin7418/api/emailcheck"]').forEach(function (a) { a.addEventListener('click', function () { ecCount('bulk_click'); }); });
