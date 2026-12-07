@@ -457,7 +457,8 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
     })
       .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
       .then(function (d) {
-        var res = d.results || [];
+         ecCount('check');
+         var res = d.results || [];
         lastResults = res;
         var s = d.summary || {};
         function cnt(k) { return s[k] ? s[k].count : res.filter(function (r) { return r.verdict === k; }).length; }
