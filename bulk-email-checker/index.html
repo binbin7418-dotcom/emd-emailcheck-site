@@ -453,6 +453,8 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
     })
       .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
       .then(function (d) {
+        ecCount('check');
+        if ((d.results || []).some(function (r) { return r.rdapStatus === 'timeout' || r.rdapStatus === 'unavailable'; })) ecCount('timeout');
         var res = d.results || [];
         lastResults = res;
         var s = d.summary || {};
@@ -492,6 +494,14 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
     document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
   });
+   function ecCount(ev) {
+      try {
+           var internal = (location.hash || '').indexOf('selftest') > -1;
+         var body = JSON.stringify({ event: ev, page: 'bulk', internal: internal });
+       if (navigator.sendBeacon) { navigator.sendBeacon('https://sksktools.com/trends/ec-count', new Blob([body], { type: 'text/plain' })); }
+      } catch (e) {}
+   }
+ document.querySelectorAll('a[href*="rapidapi.com/binbin7418/api/emailcheck"]').forEach(function (a) { a.addEventListener('click', function () { ecCount('rapidapi_click'); }); });
 })();
 </script>
 </body>
