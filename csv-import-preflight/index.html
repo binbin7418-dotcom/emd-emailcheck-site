@@ -257,6 +257,17 @@ footer{
 .pf-table th, .pf-table td { border: 1px solid var(--line, #e2e2ea); padding: 6px 8px; text-align: left; vertical-align: top; }
 .pf-table th { background: rgba(0,0,0,.04); }
 #pf-download { margin-top: 14px; }
+.pf-export { margin-top: 22px; border-top: 1px solid var(--line, #e2e2ea); padding-top: 16px; text-align: left; }
+.pf-export-title { font-size: 16px; margin: 0 0 6px; }
+.pf-export-note { font-size: 13.5px; color: var(--ink-soft, #444); margin: 8px 0 0; line-height: 1.55; }
+.pf-group { border: 1px solid var(--line, #e2e2ea); border-radius: 10px; padding: 10px 14px 12px; margin-top: 12px; }
+.pf-group-title { font-size: 14px; margin: 0 0 6px; }
+.pf-pick { display: block; padding: 6px 8px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+.pf-pick:hover { background: rgba(0,0,0,.03); }
+.pf-pick input { margin-right: 8px; }
+.pf-unresolved { margin: 14px 0 0; font-size: 14px; }
+#pf-clean-download { margin-top: 12px; }
+.pf-export-summary { font-size: 13.5px; margin: 10px 0 0; }
 .pf-example { text-align: left; }
 .pf-example table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 10px; }
 .pf-example th, .pf-example td { border: 1px solid var(--line, #e2e2ea); padding: 6px 8px; text-align: left; }
@@ -264,7 +275,7 @@ footer{
 </style>
 
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my CSV uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The preflight runs entirely in your browser — the file is read on your device and never sent to a server. You can disconnect from the internet after the page loads and it will still work. Nothing about your list is stored, logged or shared."}}, {"@type": "Question", "name": "What counts as a conflict?", "acceptedAnswer": {"@type": "Answer", "text": "Two or more rows with the same email address where at least one other field differs — a different company, name, phone or any other column. Conflicts are the dangerous rows: most CRMs silently keep one version on import, and the wrong one tends to surface when sales contacts the customer. The preflight flags every row in the group and names the fields that differ. It never picks a winner for you."}}, {"@type": "Question", "name": "Does it fix or clean my file?", "acceptedAnswer": {"@type": "Answer", "text": "No. It reports — you decide. The downloadable report lists row numbers, issue types and the fields in conflict, so you can fix the source file yourself. It deliberately contains no names, emails or other contact values, so it is safe to share with a colleague or attach to a ticket."}}, {"@type": "Question", "name": "Which files does it accept?", "acceptedAnswer": {"@type": "Answer", "text": "CSV exports from any CRM or spreadsheet. Comma, semicolon and tab delimiters are detected automatically. UTF-8 is preferred; files saved by Excel in Windows-1252 are read too, with an on-screen warning so you can check accented names. Limits: 3 MB, 20,000 rows, 100 columns."}}, {"@type": "Question", "name": "What does it not check?", "acceptedAnswer": {"@type": "Answer", "text": "It keys records by email only — it does not match against records already inside your CRM, and it does not merge different emails that belong to the same person. For the addresses themselves — format, MX, disposable and typo checks on the whole list — use the bulk email verifier after the preflight."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my CSV uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The preflight runs entirely in your browser — the file is read on your device and never sent to a server. You can disconnect from the internet after the page loads and it will still work. Nothing about your list is stored, logged or shared."}}, {"@type": "Question", "name": "What counts as a conflict?", "acceptedAnswer": {"@type": "Answer", "text": "Two or more rows with the same email address where at least one other field differs — a different company, name, phone or any other column. Conflicts are the dangerous rows: most CRMs silently keep one version on import, and the wrong one tends to surface when sales contacts the customer. The preflight flags every row in the group and names the fields that differ. It never picks a winner for you."}}, {"@type": "Question", "name": "Does it fix or clean my file?", "acceptedAnswer": {"@type": "Answer", "text": "It reports first — and then, if you want, it builds the cleaned file with you. The downloadable report lists row numbers, issue types and the fields in conflict, and deliberately contains no names, emails or other contact values, so it is safe to share with a colleague or attach to a ticket. Separately, you can pick the row to keep for each conflict group and download a cleaned CSV: your picked winners, exact duplicates folded to one row, untouched rows kept exactly as they were, and rows with missing or malformed emails left out. Conflict groups you leave undecided are left out of the cleaned file entirely — the tool never picks a winner for you. The cleaned file does contain your contact values; that is its job. Both files are generated in your browser and never uploaded."}}, {"@type": "Question", "name": "Which files does it accept?", "acceptedAnswer": {"@type": "Answer", "text": "CSV exports from any CRM or spreadsheet. Comma, semicolon and tab delimiters are detected automatically. UTF-8 is preferred; files saved by Excel in Windows-1252 are read too, with an on-screen warning so you can check accented names. Limits: 3 MB, 20,000 rows, 100 columns."}}, {"@type": "Question", "name": "What does it not check?", "acceptedAnswer": {"@type": "Answer", "text": "It keys records by email only — it does not match against records already inside your CRM, and it does not merge different emails that belong to the same person. For the addresses themselves — format, MX, disposable and typo checks on the whole list — use the bulk email verifier after the preflight."}}]}
 </script>
 </head>
 <body>
@@ -330,6 +341,8 @@ footer{
       <li>Drop it above. The check runs locally — delimiter and encoding are detected, rows are grouped by email.</li>
       <li>Fix the flagged rows in your source file, using the downloadable report, then import with confidence.</li>
     </ol>
+    <h2>Or export a cleaned file</h2>
+    <p>If you would rather decide here than edit the source file: pick the row to keep for each conflict group, then download the cleaned CSV. It contains your picked winner for each decided group, exact duplicates folded down to a single row, and every other usable row exactly as it was. Rows whose email is missing or malformed are left out. Groups you do not decide are left out entirely — the tool never picks a winner on your behalf. The cleaned file is a plain contacts CSV; whether a given CRM imports it unchanged depends on that CRM's own import rules.</p>
     <h2>Next step: check the addresses themselves</h2>
     <p>A clean structure is only half the job — the addresses can still bounce. Run the same list through the <a href="https://email.newkwlab.com/bulk-email-checker/">bulk email verifier</a> (first 100 free) to catch dead domains, disposable addresses and typos like gmial.com before they reach your CRM. Developers can do both steps through the <a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api">EmailCheck API on RapidAPI</a>.</p>
   </div>
@@ -348,7 +361,7 @@ footer{
       </details>
       <details>
         <summary>Does it fix or clean my file?</summary>
-        <p>No. It reports — you decide. The downloadable report lists row numbers, issue types and the fields in conflict, so you can fix the source file yourself. It deliberately contains no names, emails or other contact values, so it is safe to share with a colleague or attach to a ticket.</p>
+        <p>It reports first — and then, if you want, it builds the cleaned file with you. The downloadable report lists row numbers, issue types and the fields in conflict, and deliberately contains no names, emails or other contact values, so it is safe to share with a colleague or attach to a ticket. Separately, you can pick the row to keep for each conflict group and download a cleaned CSV: your picked winners, exact duplicates folded to one row, untouched rows kept exactly as they were, and rows with missing or malformed emails left out. Conflict groups you leave undecided are left out of the cleaned file entirely — the tool never picks a winner for you. The cleaned file does contain your contact values; that is its job. Both files are generated in your browser and never uploaded.</p>
       </details>
       <details>
         <summary>Which files does it accept?</summary>
@@ -500,20 +513,21 @@ function preflight(text) {
 
   var groupCount = 0, conflictGroups = 0, duplicateGroups = 0;
   var groupedRows = {};
+  var groupDetails = []; // { id, type, email, fields, members: [{ row, dataIndex, values }] }
   order.forEach(function (key) {
     var members = groups[key];
     if (members.length < 2) { return; }
     groupCount++;
     var gid = 'G' + groupCount;
     // Which fields differ inside the group?
-    var diffFields = [];
+    var diffFields = [], diffIdx = [];
     header.forEach(function (h, ci) {
       // The email column keys the group case-insensitively, so a case-only
       // difference in the email itself is not a content conflict.
       var norm = function (v) { return ci === emailIdx ? v.toLowerCase() : v; };
       var first = norm(cell(data[members[0]], ci));
       for (var m = 1; m < members.length; m++) {
-        if (norm(cell(data[members[m]], ci)) !== first) { diffFields.push(h || ('Column ' + (ci + 1))); break; }
+        if (norm(cell(data[members[m]], ci)) !== first) { diffFields.push(h || ('Column ' + (ci + 1))); diffIdx.push(ci); break; }
       }
     });
     var isConflict = diffFields.length > 0;
@@ -527,6 +541,20 @@ function preflight(text) {
         fields: isConflict ? diffFields : [],
         email: cell(data[di], emailIdx)
       });
+    });
+    groupDetails.push({
+      id: gid,
+      type: isConflict ? 'conflict' : 'exact_duplicate',
+      email: cell(data[members[0]], emailIdx),
+      fields: isConflict ? diffFields : [],
+      fieldIndexes: isConflict ? diffIdx : [],
+      members: members.map(function (di) {
+        return {
+          row: di + 2,
+          dataIndex: di,
+          values: header.map(function (h, ci) { return cell(data[di], ci); })
+        };
+      })
     });
   });
 
@@ -556,8 +584,74 @@ function preflight(text) {
     conflictGroups: conflictGroups,
     duplicateGroups: duplicateGroups,
     counts: counts,
-    issues: issues
+    issues: issues,
+    // Raw material for the cleaned export: header + parsed data rows as-is,
+    // plus per-group member detail for the winner picker.
+    header: header,
+    data: data,
+    groupDetails: groupDetails
   };
+}
+
+function serializeCsv(rows, delimiter) {
+  function esc(v) {
+    var s = String(v == null ? '' : v);
+    if (s.indexOf(delimiter) >= 0 || s.indexOf('"') >= 0 || s.indexOf('\n') >= 0 || s.indexOf('\r') >= 0) {
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    return s;
+  }
+  return rows.map(function (r) { return r.map(esc).join(delimiter); }).join('\r\n') + '\r\n';
+}
+
+function buildCleanedCsv(result, picks) {
+  // The user's cleaned file — unlike the report, this one DOES contain contact
+  // values; that is its purpose (it is the list itself, cleaned, generated
+  // locally). Composition, in original file order:
+  // - conflict group with a picked winner: the winner row only
+  // - conflict group with NO pick: the whole group is left out (never auto-picked)
+  // - exact-duplicate group: folded to its first row
+  // - rows with missing or malformed email: left out (counted)
+  // - every other row (clean, almost-empty): kept as-is
+  picks = picks || {};
+  var issueByDataIndex = {};
+  result.issues.forEach(function (it) { issueByDataIndex[it.row - 2] = it; });
+
+  var stats = {
+    keptRows: 0, resolvedGroups: 0, loserRows: 0,
+    unresolvedGroups: [], unresolvedRows: 0,
+    foldedExtraRows: 0, excludedErrorRows: 0, sparseKeptRows: 0
+  };
+  var emit = {}; // dataIndex -> true
+  result.groupDetails.forEach(function (g) {
+    if (g.type === 'exact_duplicate') {
+      emit[g.members[0].dataIndex] = true;
+      stats.foldedExtraRows += g.members.length - 1;
+      return;
+    }
+    var winner = picks[g.id];
+    var isMember = g.members.some(function (m) { return m.dataIndex === winner; });
+    if (isMember) {
+      emit[winner] = true;
+      stats.resolvedGroups++;
+      stats.loserRows += g.members.length - 1;
+    } else {
+      stats.unresolvedGroups.push(g.id);
+      stats.unresolvedRows += g.members.length;
+    }
+  });
+
+  var outRows = [result.header];
+  result.data.forEach(function (r, di) {
+    var it = issueByDataIndex[di];
+    if (!it) { outRows.push(r); stats.keptRows++; return; }
+    if (it.type === 'missing_email' || it.type === 'format_review') { stats.excludedErrorRows++; return; }
+    if (it.type === 'sparse') { outRows.push(r); stats.keptRows++; stats.sparseKeptRows++; return; }
+    // conflict / exact_duplicate rows: emitted only via their group decision.
+    if (emit[di]) { outRows.push(r); stats.keptRows++; }
+  });
+
+  return { csv: '\uFEFF' + serializeCsv(outRows, result.delimiter), stats: stats };
 }
 
 function buildReport(result) {
@@ -581,7 +675,7 @@ function buildReport(result) {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { decodeBytes: decodeBytes, detectDelimiter: detectDelimiter, parseCsv: parseCsv, preflight: preflight, buildReport: buildReport, LIMITS: PREFLIGHT_LIMITS };
+  module.exports = { decodeBytes: decodeBytes, detectDelimiter: detectDelimiter, parseCsv: parseCsv, preflight: preflight, buildReport: buildReport, serializeCsv: serializeCsv, buildCleanedCsv: buildCleanedCsv, LIMITS: PREFLIGHT_LIMITS };
 }
 
 </script>
@@ -612,10 +706,28 @@ if (typeof module !== 'undefined' && module.exports) {
     sparse: 'Almost empty — check manually'
   };
 
+  var currentResult = null;
+  var picks = {}; // conflict group id -> winning dataIndex, chosen by the user
+
   function showError(msg) { errorBox.textContent = msg; errorBox.style.display = 'block'; }
-  function clearAll() { errorBox.style.display = 'none'; errorBox.textContent = ''; warnBox.style.display = 'none'; warnBox.textContent = ''; result.innerHTML = ''; }
+  function clearAll() { errorBox.style.display = 'none'; errorBox.textContent = ''; warnBox.style.display = 'none'; warnBox.textContent = ''; result.innerHTML = ''; currentResult = null; picks = {}; }
+
+  function updatePickStatus() {
+    var el = document.getElementById('pf-pick-status');
+    if (!el || !currentResult) { return; }
+    var total = currentResult.conflictGroups;
+    var decided = 0;
+    currentResult.groupDetails.forEach(function (g) { if (g.type === 'conflict' && picks[g.id] !== undefined) { decided++; } });
+    if (decided < total) {
+      el.innerHTML = '<strong>' + decided + ' of ' + total + '</strong> conflict groups decided — <strong>' + (total - decided) + ' undecided</strong>. Undecided groups are left out of the cleaned file entirely.';
+    } else {
+      el.innerHTML = 'All <strong>' + total + '</strong> conflict groups decided.';
+    }
+  }
 
   function render(r, fileName) {
+    currentResult = r;
+    picks = {};
     var html = '<div class="pf-summary">';
     html += '<p class="pf-headline"><strong>' + r.issueRows + '</strong> of <strong>' + r.totalRows + '</strong> rows need a decision before import';
     if (r.conflictGroups > 0) { html += ' — including <strong>' + r.conflictGroups + '</strong> conflicting group' + (r.conflictGroups > 1 ? 's' : ''); }
@@ -635,6 +747,31 @@ if (typeof module !== 'undefined' && module.exports) {
       });
       html += '</tbody></table></div>';
       html += '<button class="btn" id="pf-download" type="button">Download the report (rows + issues only, no contact data)</button>';
+      html += '<div class="pf-export">';
+      if (r.conflictGroups > 0) {
+        html += '<h3 class="pf-export-title">Decide the conflicts, then export the cleaned file</h3>';
+        html += '<p class="pf-export-note">For each group, pick the row to keep. The preflight never picks for you.</p>';
+        r.groupDetails.forEach(function (g) {
+          if (g.type !== 'conflict') { return; }
+          html += '<div class="pf-group"><p class="pf-group-title"><strong>' + g.id + '</strong> · ' + escapeHtml(g.email) + ' — differs on: ' + escapeHtml(g.fields.join(', ')) + '</p>';
+          g.members.forEach(function (m) {
+            var desc = g.fieldIndexes.map(function (ci, k) { return g.fields[k] + ': ' + m.values[ci]; }).join(' · ');
+            html += '<label class="pf-pick"><input type="radio" name="pf-pick-' + g.id + '" data-group="' + g.id + '" value="' + m.dataIndex + '">Row ' + m.row + ' — ' + escapeHtml(desc) + '</label>';
+          });
+          html += '</div>';
+        });
+        html += '<p class="pf-unresolved" id="pf-pick-status" role="status"></p>';
+      }
+      var note = 'The cleaned file contains ';
+      if (r.conflictGroups > 0) { note += 'the winner you picked for each conflict group, '; }
+      if (r.duplicateGroups > 0) { note += 'exact duplicates folded down to one row, '; }
+      note += 'and every untouched row kept exactly as it was. Rows with a missing or malformed email are left out — they are counted in the summary above. ';
+      if (r.conflictGroups > 0) { note += 'Conflict groups you have not decided are left out of the cleaned file entirely; a row is never picked for you. '; }
+      note += 'The cleaned file is a plain contacts file — it does contain your list data, cleaned — and no specific CRM import format is promised. It is generated on your device, like everything on this page.';
+      html += '<p class="pf-export-note">' + note + '</p>';
+      html += '<button class="btn" id="pf-clean-download" type="button">Download cleaned CSV</button>';
+      html += '<p class="pf-export-summary" id="pf-export-summary" role="status"></p>';
+      html += '</div>';
     }
     result.innerHTML = html;
     var dl = document.getElementById('pf-download');
@@ -646,6 +783,28 @@ if (typeof module !== 'undefined' && module.exports) {
         a.download = 'csv-preflight-report.csv';
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      });
+    }
+    result.querySelectorAll('input[type="radio"][data-group]').forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        picks[radio.getAttribute('data-group')] = parseInt(radio.value, 10);
+        updatePickStatus();
+      });
+    });
+    updatePickStatus();
+    var cleanBtn = document.getElementById('pf-clean-download');
+    if (cleanBtn) {
+      cleanBtn.addEventListener('click', function () {
+        var out = buildCleanedCsv(currentResult, picks);
+        var blob = new Blob([out.csv], { type: 'text/csv;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'csv-preflight-cleaned.csv';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        var s = out.stats;
+        document.getElementById('pf-export-summary').textContent = 'Cleaned file downloaded: ' + s.keptRows + ' rows kept · ' + s.excludedErrorRows + ' rows with missing or malformed email left out · ' + s.unresolvedGroups.length + ' undecided conflict group(s) (' + s.unresolvedRows + ' rows) left out · ' + s.foldedExtraRows + ' duplicate copies folded away.';
+        ecCount('clean_export');
       });
     }
   }
