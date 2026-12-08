@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV Import Preflight — Catch CRM Conflicts Before You Import | EmailCheck</title>
+<meta name="description" content="Free preflight for CRM CSV imports: finds same-email conflicting records, exact duplicates and broken rows before your CRM silently keeps the wrong one. Runs 100% in your browser — your file is never uploaded.">
+<link rel="canonical" href="https://email.newkwlab.com/csv-import-preflight/">
+<style>
+/* ============================================================
+   EmailCheck — /free-email-checker/ — same design kit as homepage
+   ============================================================ */
+:root{
+  --ink:#10182b;
+  --ink-soft:#3b4463;
+  --muted:#6b7284;
+  --line:#e4e7ef;
+  --line-soft:#edf0f6;
+  --bg:#ffffff;
+  --bg-soft:#f6f7fb;
+
+  --navy-900:#0c1430;
+  --navy-800:#121d42;
+  --navy-700:#1a2a5c;
+  --navy-600:#223774;
+
+  --amber:#f5b400;
+  --amber-dark:#d99900;
+  --amber-ink:#1a1400;
+
+  --ok:#1f8a4c;
+  --ok-bg:#e9f8ee;
+  --risk:#b3791d;
+  --risk-bg:#fdf3df;
+  --bad:#c23b3b;
+  --bad-bg:#fbe9e9;
+
+  --radius-lg:20px;
+  --radius-md:14px;
+  --radius-sm:9px;
+  --radius-pill:999px;
+
+  --shadow-card:0 20px 45px -20px rgba(12,20,48,.35);
+  --shadow-soft:0 8px 20px -10px rgba(12,20,48,.18);
+
+  --font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono: "SF Mono",Consolas,"Liberation Mono",Menlo,monospace;
+
+  --maxw:760px;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;background:var(--bg);}
+body{
+  font-family:var(--font);
+  color:var(--ink);
+  line-height:1.65;
+  font-size:16.5px;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--navy-700); text-decoration:none;}
+a:hover{text-decoration:underline;}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
+
+/* breadcrumb bar */
+.crumbbar{
+  border-bottom:1px solid var(--line-soft); background:var(--bg-soft);
+}
+.crumbbar-in{
+  max-width:var(--maxw); margin:0 auto; padding:14px 20px;
+  font-size:13.5px; color:var(--muted); font-weight:600;
+}
+.crumbbar-in a{color:var(--navy-700); font-weight:700;}
+
+/* hero */
+.hero{
+  position:relative;
+  background:
+    radial-gradient(circle at 85% -10%, rgba(245,180,0,.16), transparent 45%),
+    linear-gradient(160deg, var(--navy-900) 0%, var(--navy-700) 60%, var(--navy-600) 100%);
+  color:#eef1fb;
+  padding:clamp(36px,8vw,64px) 20px clamp(48px,9vw,80px);
+  overflow:hidden;
+}
+.hero::after{
+  content:"";
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size:38px 38px;
+  mask-image:radial-gradient(circle at 50% 0%, rgba(0,0,0,.9), transparent 70%);
+  pointer-events:none;
+}
+.hero-in{max-width:var(--maxw); margin:0 auto; text-align:center; position:relative; z-index:1;}
+.crumb{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:12px; font-weight:700; letter-spacing:.07em; text-transform:uppercase;
+  color:#c9d4f5; background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);
+  padding:6px 14px; border-radius:var(--radius-pill);
+  margin:0 0 20px;
+}
+.hero h1{
+  font-size:clamp(28px,6vw,40px);
+  line-height:1.14; letter-spacing:-.015em;
+  margin:0 0 12px; font-weight:800; color:#fff;
+}
+.hero p.lede{
+  font-size:15px; color:#aab6e0; max-width:560px; margin:0 auto 30px;
+}
+
+/* tool card */
+.toolcard{
+  background:#fff; color:var(--ink);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-card);
+  padding:clamp(20px,4vw,30px);
+  max-width:560px; margin:0 auto;
+  text-align:left;
+}
+.toolcard form{display:flex; gap:10px; flex-wrap:wrap;}
+.toolcard input[type="email"]{
+  flex:1 1 220px; min-width:0;
+  padding:14px 16px; font-size:15.5px;
+  border:1.5px solid var(--line); border-radius:var(--radius-md);
+  font-family:var(--font);
+}
+.toolcard input[type="email"]:focus{outline:3px solid rgba(26,42,92,.18); border-color:var(--navy-700);}
+.btn{
+  border:0; cursor:pointer; font-family:var(--font);
+  font-weight:700; font-size:15.5px;
+  padding:14px 22px; border-radius:var(--radius-md);
+  background:var(--amber); color:var(--amber-ink);
+  box-shadow:var(--shadow-soft);
+  transition:transform .15s ease, box-shadow .15s ease;
+  white-space:nowrap;
+}
+.btn:hover{transform:translateY(-1px); box-shadow:0 16px 30px -14px rgba(245,180,0,.6);}
+.toolcard-foot{font-size:12.8px; color:var(--muted); margin:14px 0 0;}
+.hero-foot{margin-top:18px; font-size:12.5px; color:#9fabd6;}
+
+main{max-width:var(--maxw); margin:0 auto; padding:0 20px 70px;}
+.section{padding:clamp(38px,7vw,56px) 0;}
+.section + .section{border-top:1px solid var(--line-soft);}
+h2{font-size:clamp(21px,4vw,26px); line-height:1.25; margin:0 0 14px; font-weight:800; letter-spacing:-.01em;}
+h2.faq-title{margin-bottom:6px;}
+p{margin:0 0 14px;}
+
+/* checks grid (cards) */
+.checks{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:18px 0 0;
+}
+.card{
+  border:1px solid var(--line); border-radius:var(--radius-md);
+  padding:16px 18px; background:var(--bg);
+}
+.card strong{display:block; margin-bottom:6px; font-size:14.5px;}
+.card{font-size:13.8px; color:var(--ink-soft);}
+.card a{font-weight:700;}
+
+/* numbered steps */
+ol.steps-list{list-style:none; margin:18px 0 0; padding:0; display:grid; gap:12px;}
+ol.steps-list li{
+  display:grid; grid-template-columns:36px 1fr; gap:14px; align-items:start;
+  border:1px solid var(--line-soft); border-radius:var(--radius-md); padding:14px 16px;
+}
+ol.steps-list li::before{
+  counter-increment:steps;
+  content:counter(steps);
+  width:34px; height:34px; border-radius:10px;
+  background:var(--navy-800); color:#fff; font-weight:800; font-size:13.5px;
+  display:flex; align-items:center; justify-content:center;
+}
+ol.steps-list{counter-reset:steps;}
+ol.steps-list li p, ol.steps-list li{font-size:14.5px; color:var(--ink-soft);}
+ol.steps-list strong{color:var(--ink);}
+
+/* note callout */
+.note{
+  border-left:4px solid var(--amber-dark); background:var(--bg-soft);
+  border-radius:0 var(--radius-md) var(--radius-md) 0;
+  padding:16px 18px; margin:22px 0; font-size:14.3px; color:var(--ink-soft);
+}
+.note strong{color:var(--ink); display:block; margin-bottom:4px;}
+
+/* verdict legend */
+.verdicts{list-style:none; margin:16px 0 0; padding:0; display:grid; gap:10px;}
+.verdicts li{
+  border:1px solid var(--line-soft); border-radius:var(--radius-md);
+  padding:12px 16px; font-size:14.3px; color:var(--ink-soft);
+}
+.verdicts strong{color:var(--ink); font-weight:800;}
+
+/* faq */
+.faq-list{margin-top:8px;}
+details{
+  border:1px solid var(--line-soft); border-radius:var(--radius-md);
+  padding:0; margin:0 0 10px; overflow:hidden;
+}
+details summary{
+  padding:15px 16px; font-weight:700; font-size:14.8px; cursor:pointer;
+  list-style:none; display:flex; justify-content:space-between; align-items:center; gap:12px;
+}
+details summary::-webkit-details-marker{display:none;}
+details summary::after{content:"+"; font-size:19px; font-weight:400; color:var(--muted); flex:none;}
+details[open] summary::after{content:"–";}
+details p{margin:0; padding:0 16px 15px; color:var(--ink-soft); font-size:14px;}
+
+footer{
+  border-top:1px solid var(--line-soft); background:var(--bg-soft);
+}
+.foot-in{
+  max-width:var(--maxw); margin:0 auto; padding:22px 20px;
+  display:flex; flex-wrap:wrap; gap:14px 20px; font-size:13.5px;
+}
+.foot-in a{color:var(--ink-soft); font-weight:700;}
+.foot-in a:hover{color:var(--navy-700);}
+
+.fade-in{opacity:1; transform:none;}
+@media (prefers-reduced-motion:no-preference){
+  .fade-in.js-anim{animation:fadeUp .5s ease-out both;}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+}
+
+@media (max-width:560px){
+  .toolcard form{flex-direction:column;}
+  .toolcard .btn{width:100%;}
+}
+</style>
+<style>
+.tool-error{color:#b3261e;font-size:13px;min-height:16px;margin:8px 0 0;}
+.toolcard-note{font-size:12.8px;color:var(--muted);margin:10px 0 0;line-height:1.55;}
+.result-card{margin-top:14px;background:#f4f6fd;border:1px solid #dbe1f5;border-radius:14px;padding:16px 18px;text-align:left;}
+.result-card .result-verdict{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.04em;}
+.result-card.invalid .result-verdict{color:#b3261e;}
+.result-card.valid .result-verdict{color:#137333;}
+.result-card.risky .result-verdict{color:#9a6a00;}
+.result-card .result-score{color:#3c4664;font-size:13px;margin-top:2px;}
+.result-card .result-list{margin:10px 0 0;padding-left:18px;color:var(--ink);font-size:13.5px;line-height:1.6;}
+.example-wrap{max-width:var(--maxw);margin:0 auto;padding:34px 20px 0;}
+.example-wrap .result-card{max-width:640px;}
+.mx-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px;line-height:1.55;}
+.mx-table th,.mx-table td{border:1px solid #dbe1f5;padding:8px 10px;text-align:left;vertical-align:top;}
+.mx-table th{background:#f4f6fd;font-weight:700;}
+</style>
+
+<style>
+.pf-drop { border: 2px dashed var(--line, #d8d8e0); border-radius: 12px; padding: 28px 18px; text-align: center; }
+.pf-drop.pf-drag { border-color: var(--accent, #4200DB); background: rgba(66,0,219,.04); }
+.pf-drop p { margin: 6px 0; }
+.pf-file-label { display: inline-block; cursor: pointer; }
+.pf-warning { display: none; margin-top: 14px; padding: 10px 14px; border-radius: 8px; background: #FFF8EF; border: 1px solid #CB7600; color: #5a3b00; }
+.pf-summary { margin-top: 18px; text-align: left; }
+.pf-counts { margin: 8px 0 0; padding-left: 18px; }
+.pf-tablewrap { overflow-x: auto; margin-top: 14px; }
+.pf-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.pf-table th, .pf-table td { border: 1px solid var(--line, #e2e2ea); padding: 6px 8px; text-align: left; vertical-align: top; }
+.pf-table th { background: rgba(0,0,0,.04); }
+#pf-download { margin-top: 14px; }
+.pf-example { text-align: left; }
+.pf-example table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 10px; }
+.pf-example th, .pf-example td { border: 1px solid var(--line, #e2e2ea); padding: 6px 8px; text-align: left; }
+.pf-flag { font-weight: 700; }
+</style>
+
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my CSV uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The preflight runs entirely in your browser — the file is read on your device and never sent to a server. You can disconnect from the internet after the page loads and it will still work. Nothing about your list is stored, logged or shared."}}, {"@type": "Question", "name": "What counts as a conflict?", "acceptedAnswer": {"@type": "Answer", "text": "Two or more rows with the same email address where at least one other field differs — a different company, name, phone or any other column. Conflicts are the dangerous rows: most CRMs silently keep one version on import, and the wrong one tends to surface when sales contacts the customer. The preflight flags every row in the group and names the fields that differ. It never picks a winner for you."}}, {"@type": "Question", "name": "Does it fix or clean my file?", "acceptedAnswer": {"@type": "Answer", "text": "No. It reports — you decide. The downloadable report lists row numbers, issue types and the fields in conflict, so you can fix the source file yourself. It deliberately contains no names, emails or other contact values, so it is safe to share with a colleague or attach to a ticket."}}, {"@type": "Question", "name": "Which files does it accept?", "acceptedAnswer": {"@type": "Answer", "text": "CSV exports from any CRM or spreadsheet. Comma, semicolon and tab delimiters are detected automatically. UTF-8 is preferred; files saved by Excel in Windows-1252 are read too, with an on-screen warning so you can check accented names. Limits: 3 MB, 20,000 rows, 100 columns."}}, {"@type": "Question", "name": "What does it not check?", "acceptedAnswer": {"@type": "Answer", "text": "It keys records by email only — it does not match against records already inside your CRM, and it does not merge different emails that belong to the same person. For the addresses themselves — format, MX, disposable and typo checks on the whole list — use the bulk email verifier after the preflight."}}]}
+</script>
+</head>
+<body>
+
+<div class="crumbbar">
+  <div class="crumbbar-in">
+    <a href="https://email.newkwlab.com/">EmailCheck</a> › CSV Import Preflight
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-in">
+    <span class="crumb">Free Import Tools</span>
+    <h1>CSV Import Preflight</h1>
+    <p class="lede">Before you import that list into your CRM, check it here first. When the same email shows up twice with different details, most CRMs silently keep one version — and the wrong one surfaces when sales contacts the customer. This preflight flags every conflicting row and names the fields that differ, so a human decides. It runs entirely in your browser: your file is never uploaded.</p>
+
+    <div class="toolcard fade-in js-anim">
+      <div class="pf-drop" id="pf-drop">
+        <p><strong>Drop your CSV here</strong> or</p>
+        <p><label class="btn pf-file-label" for="pf-file">Choose a CSV file</label>
+        <input type="file" id="pf-file" accept=".csv,text/csv,text/plain" class="visually-hidden"></p>
+        <p>Comma, semicolon or tab separated · up to 3 MB / 20,000 rows</p>
+        <p><button class="btn" id="pf-sample" type="button">Or run the synthetic sample file</button></p>
+      </div>
+      <p id="pf-warning" class="pf-warning" role="status"></p>
+      <div id="pf-result" aria-live="polite"></div>
+      <p id="pf-error" class="tool-error" role="alert"></p>
+      <p class="toolcard-foot">No sign-up. No upload. The report you download contains row numbers and issues only — never names or email addresses.</p>
+      <p class="toolcard-note">What this checker cannot do: match against records already inside your CRM, or merge two different emails that belong to the same person. It keys on the email column of the file you give it — nothing else.</p>
+    </div>
+
+    <p class="hero-foot">Free. Private by design — the file never leaves your device.</p>
+  </div>
+</section>
+
+<div class="example-wrap">
+  <h2>What a conflict looks like</h2>
+  <p>Synthetic example — made-up rows, the exact shape of the problem this catches:</p>
+  <div class="toolcard pf-example">
+    <table>
+      <thead><tr><th>Row</th><th>Email</th><th>Company</th><th>Preflight</th></tr></thead>
+      <tbody>
+        <tr><td>14</td><td>buyer@acme.com</td><td>Acme Ltd</td><td class="pf-flag">Conflict — Company differs</td></tr>
+        <tr><td>57</td><td>buyer@acme.com</td><td>Acme GmbH</td><td class="pf-flag">Conflict — Company differs</td></tr>
+      </tbody>
+    </table>
+    <p>Imported as-is, your CRM keeps one of these and discards the other — silently. The preflight flags both rows and the field that differs. Which record is right is your call, not the tool's.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="section-in">
+    <h2>What it catches</h2>
+    <ul>
+      <li><strong>Conflicting records</strong> — same email, different details. Every row in the group is flagged, with the differing fields named.</li>
+      <li><strong>Exact duplicates</strong> — same email, identical details. Safe to drop the copies, still worth knowing they were there.</li>
+      <li><strong>Missing or malformed emails</strong> — rows your CRM would reject or file under nothing.</li>
+      <li><strong>Almost-empty rows</strong> — an email with no name, company or any other data attached.</li>
+    </ul>
+    <h2>How it works</h2>
+    <ol>
+      <li>Export the list from your spreadsheet or old CRM as CSV.</li>
+      <li>Drop it above. The check runs locally — delimiter and encoding are detected, rows are grouped by email.</li>
+      <li>Fix the flagged rows in your source file, using the downloadable report, then import with confidence.</li>
+    </ol>
+    <h2>Next step: check the addresses themselves</h2>
+    <p>A clean structure is only half the job — the addresses can still bounce. Run the same list through the <a href="https://email.newkwlab.com/bulk-email-checker/">bulk email verifier</a> (first 100 free) to catch dead domains, disposable addresses and typos like gmial.com before they reach your CRM. Developers can do both steps through the <a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api">EmailCheck API on RapidAPI</a>.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-in">
+    <h2>Questions</h2>
+      <details>
+        <summary>Is my CSV uploaded anywhere?</summary>
+        <p>No. The preflight runs entirely in your browser — the file is read on your device and never sent to a server. You can disconnect from the internet after the page loads and it will still work. Nothing about your list is stored, logged or shared.</p>
+      </details>
+      <details>
+        <summary>What counts as a conflict?</summary>
+        <p>Two or more rows with the same email address where at least one other field differs — a different company, name, phone or any other column. Conflicts are the dangerous rows: most CRMs silently keep one version on import, and the wrong one tends to surface when sales contacts the customer. The preflight flags every row in the group and names the fields that differ. It never picks a winner for you.</p>
+      </details>
+      <details>
+        <summary>Does it fix or clean my file?</summary>
+        <p>No. It reports — you decide. The downloadable report lists row numbers, issue types and the fields in conflict, so you can fix the source file yourself. It deliberately contains no names, emails or other contact values, so it is safe to share with a colleague or attach to a ticket.</p>
+      </details>
+      <details>
+        <summary>Which files does it accept?</summary>
+        <p>CSV exports from any CRM or spreadsheet. Comma, semicolon and tab delimiters are detected automatically. UTF-8 is preferred; files saved by Excel in Windows-1252 are read too, with an on-screen warning so you can check accented names. Limits: 3 MB, 20,000 rows, 100 columns.</p>
+      </details>
+      <details>
+        <summary>What does it not check?</summary>
+        <p>It keys records by email only — it does not match against records already inside your CRM, and it does not merge different emails that belong to the same person. For the addresses themselves — format, MX, disposable and typo checks on the whole list — use the bulk email verifier after the preflight.</p>
+      </details>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-in">
+    <a href="https://email.newkwlab.com/bulk-email-checker/">Bulk Email Verifier</a>
+    <a href="https://email.newkwlab.com/free-email-checker/">Free Email Checker</a>
+    <a href="https://email.newkwlab.com/pricing/">Pricing</a>
+    <a href="https://email.newkwlab.com/catch-all-email-checker/">Catch-All Checker</a>
+  </div>
+</footer>
+
+<script>
+var SAMPLE_CSV = "Email,First Name,Last Name,Company,Phone\njane@acme.com,Jane,Doe,Acme Ltd,555-0101\njane@acme.com,Jane,Doe,Acme Ltd,555-0101\nbob@corp.com,Bob,Smith,Corp A,555-0102\nbob@corp.com,Bob,Smith,Corp B,555-0102\nsolo1@x.com,,,,\nsolo2@y.com,,,,\n,Ghost,User,NoEmail Inc,555-0103\nnot-an-email,Bad,Format,Format Co,555-0104\ncarol@clean.com,Carol,White,Clean Co,555-0105\ndave@clean.com,Dave,Black,Clean Co,555-0106\n";
+'use strict';
+/* CRM CSV Preflight — core logic (shared by the page and the node tests).
+   Pure functions only: text/bytes in, result object out. No DOM, no network.
+   Rules (per HANDOFF + acceptance addendum):
+   - Email is the only key (case-insensitive, trimmed; no Gmail dot/plus rewriting).
+   - Same email + any differing field = conflict: flag EVERY row in the group,
+     name the differing fields, never pick a winner.
+   - Same email + all fields identical = exact duplicate: flag every row in the group.
+   - Missing email, malformed email, sparse rows (email but nothing else) flagged singly.
+   - Limits: 3 MB, 20,000 non-empty data rows, 100 columns.
+*/
+
+var PREFLIGHT_LIMITS = { maxBytes: 3 * 1024 * 1024, maxRows: 20000, maxCols: 100 };
+
+function decodeBytes(buf) {
+  // Returns { text, encoding, fellBack }. UTF-8 strict first; Windows-1252 fallback.
+  var bytes = new Uint8Array(buf);
+  if (bytes.length > PREFLIGHT_LIMITS.maxBytes) {
+    return { error: 'too_big', size: bytes.length };
+  }
+  try {
+    var text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    return { text: text, encoding: 'utf-8', fellBack: false };
+  } catch (e) {
+    var fallback = new TextDecoder('windows-1252').decode(bytes);
+    return { text: fallback, encoding: 'windows-1252', fellBack: true };
+  }
+}
+
+function detectDelimiter(text) {
+  // Look at the first few non-empty lines; pick the candidate with the most
+  // consistent non-zero count outside quotes.
+  var lines = text.split(/\r\n|\r|\n/).filter(function (l) { return l.trim().length > 0; }).slice(0, 5);
+  var candidates = [',', ';', '\t', '|'];
+  var best = ',', bestScore = -1;
+  candidates.forEach(function (d) {
+    var counts = lines.map(function (line) {
+      var n = 0, inQ = false;
+      for (var i = 0; i < line.length; i++) {
+        var ch = line[i];
+        if (ch === '"') { inQ = !inQ; }
+        else if (ch === d && !inQ) { n++; }
+      }
+      return n;
+    });
+    var min = Math.min.apply(null, counts), max = Math.max.apply(null, counts);
+    var score = (min > 0 && min === max) ? min * 10 : (min > 0 ? min : 0);
+    if (score > bestScore) { bestScore = score; best = d; }
+  });
+  return best;
+}
+
+function parseCsv(text, delimiter) {
+  var rows = [], row = [], field = '', inQ = false, i, ch;
+  text = text.replace(/^\uFEFF/, '');
+  for (i = 0; i < text.length; i++) {
+    ch = text[i];
+    if (inQ) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') { field += '"'; i++; }
+        else { inQ = false; }
+      } else { field += ch; }
+    } else if (ch === '"') {
+      inQ = true;
+    } else if (ch === delimiter) {
+      row.push(field); field = '';
+    } else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && text[i + 1] === '\n') { i++; }
+      row.push(field); field = '';
+      rows.push(row); row = [];
+    } else { field += ch; }
+  }
+  if (field.length > 0 || row.length > 0) { row.push(field); rows.push(row); }
+  return rows;
+}
+
+var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function preflight(text) {
+  var delimiter = detectDelimiter(text);
+  var raw = parseCsv(text, delimiter);
+  // Drop fully empty lines.
+  var rows = raw.filter(function (r) {
+    return r.some(function (c) { return String(c).trim().length > 0; });
+  });
+  if (rows.length < 2) {
+    return { error: 'empty', message: 'The file has a header but no data rows.' };
+  }
+  var header = rows[0].map(function (h) { return String(h).trim(); });
+  if (header.length > PREFLIGHT_LIMITS.maxCols) {
+    return { error: 'too_many_columns', message: 'The file has ' + header.length + ' columns; the limit is ' + PREFLIGHT_LIMITS.maxCols + '.' };
+  }
+  var data = rows.slice(1);
+  if (data.length > PREFLIGHT_LIMITS.maxRows) {
+    return { error: 'too_many_rows', message: 'The file has ' + data.length + ' data rows; the limit is ' + PREFLIGHT_LIMITS.maxRows + '.' };
+  }
+  var emailIdx = -1;
+  header.forEach(function (h, idx) {
+    if (emailIdx < 0 && /e-?mail/i.test(h)) { emailIdx = idx; }
+  });
+  if (emailIdx < 0) {
+    return { error: 'no_email_column', message: 'No email column found. The preflight keys records by the email column — rename the header to "Email" and try again.' };
+  }
+
+  function cell(r, idx) { return idx < r.length ? String(r[idx]).trim() : ''; }
+
+  var issues = []; // { row (spreadsheet row no, header = 1), type, group, fields, email }
+  var groups = {}; // key -> [data indices]
+  var order = [];
+
+  data.forEach(function (r, di) {
+    var emailRaw = cell(r, emailIdx);
+    var rowNo = di + 2;
+    if (!emailRaw) {
+      issues.push({ row: rowNo, type: 'missing_email', group: '', fields: [], email: '' });
+      return;
+    }
+    if (!EMAIL_RE.test(emailRaw)) {
+      issues.push({ row: rowNo, type: 'format_review', group: '', fields: [], email: emailRaw });
+      return;
+    }
+    var key = emailRaw.toLowerCase();
+    if (!groups[key]) { groups[key] = []; order.push(key); }
+    groups[key].push(di);
+  });
+
+  var groupCount = 0, conflictGroups = 0, duplicateGroups = 0;
+  var groupedRows = {};
+  order.forEach(function (key) {
+    var members = groups[key];
+    if (members.length < 2) { return; }
+    groupCount++;
+    var gid = 'G' + groupCount;
+    // Which fields differ inside the group?
+    var diffFields = [];
+    header.forEach(function (h, ci) {
+      // The email column keys the group case-insensitively, so a case-only
+      // difference in the email itself is not a content conflict.
+      var norm = function (v) { return ci === emailIdx ? v.toLowerCase() : v; };
+      var first = norm(cell(data[members[0]], ci));
+      for (var m = 1; m < members.length; m++) {
+        if (norm(cell(data[members[m]], ci)) !== first) { diffFields.push(h || ('Column ' + (ci + 1))); break; }
+      }
+    });
+    var isConflict = diffFields.length > 0;
+    if (isConflict) { conflictGroups++; } else { duplicateGroups++; }
+    members.forEach(function (di) {
+      groupedRows[di] = true;
+      issues.push({
+        row: di + 2,
+        type: isConflict ? 'conflict' : 'exact_duplicate',
+        group: gid,
+        fields: isConflict ? diffFields : [],
+        email: cell(data[di], emailIdx)
+      });
+    });
+  });
+
+  // Sparse: has a valid email, not in any group, and every other field is empty.
+  data.forEach(function (r, di) {
+    var emailRaw = cell(r, emailIdx);
+    if (!emailRaw || !EMAIL_RE.test(emailRaw) || groupedRows[di]) { return; }
+    var othersEmpty = header.every(function (h, ci) {
+      return ci === emailIdx || cell(r, ci) === '';
+    });
+    if (othersEmpty) {
+      issues.push({ row: di + 2, type: 'sparse', group: '', fields: [], email: emailRaw });
+    }
+  });
+
+  issues.sort(function (a, b) { return a.row - b.row; });
+  var counts = { conflict: 0, exact_duplicate: 0, missing_email: 0, format_review: 0, sparse: 0 };
+  issues.forEach(function (it) { counts[it.type]++; });
+
+  return {
+    ok: true,
+    delimiter: delimiter,
+    totalRows: data.length,
+    issueRows: issues.length,
+    cleanRows: data.length - issues.length,
+    groups: groupCount,
+    conflictGroups: conflictGroups,
+    duplicateGroups: duplicateGroups,
+    counts: counts,
+    issues: issues
+  };
+}
+
+function buildReport(result) {
+  // Downloadable report: row numbers, issue types, group ids, conflicting field
+  // names and counts ONLY — never contact values. BOM UTF-8 for Excel.
+  var lines = [];
+  lines.push('summary,total_rows,' + result.totalRows);
+  lines.push('summary,issue_rows,' + result.issueRows);
+  lines.push('summary,clean_rows,' + result.cleanRows);
+  lines.push('summary,conflict_rows,' + result.counts.conflict);
+  lines.push('summary,exact_duplicate_rows,' + result.counts.exact_duplicate);
+  lines.push('summary,missing_email_rows,' + result.counts.missing_email);
+  lines.push('summary,format_review_rows,' + result.counts.format_review);
+  lines.push('summary,sparse_rows,' + result.counts.sparse);
+  lines.push('row,issue,group,conflicting_fields');
+  result.issues.forEach(function (it) {
+    var fields = it.fields.join(' | ').replace(/,/g, ' ');
+    lines.push([it.row, it.type, it.group, fields].join(','));
+  });
+  return '\uFEFF' + lines.join('\r\n') + '\r\n';
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { decodeBytes: decodeBytes, detectDelimiter: detectDelimiter, parseCsv: parseCsv, preflight: preflight, buildReport: buildReport, LIMITS: PREFLIGHT_LIMITS };
+}
+
+</script>
+<script>
+
+(function () {
+  var drop = document.getElementById('pf-drop');
+  var input = document.getElementById('pf-file');
+  var result = document.getElementById('pf-result');
+  var errorBox = document.getElementById('pf-error');
+  var warnBox = document.getElementById('pf-warning');
+  var sampleBtn = document.getElementById('pf-sample');
+
+  function ecCount(ev) {
+    try {
+      var body = JSON.stringify({ page: 'crm', event: ev, internal: location.hash.indexOf('selftest') >= 0 });
+      if (navigator.sendBeacon) { navigator.sendBeacon('https://sksktools.com/trends/ec-count', new Blob([body], { type: 'text/plain' })); }
+    } catch (e) {}
+  }
+  document.querySelectorAll('a[href*="bulk-email-checker"]').forEach(function (a) { a.addEventListener('click', function () { ecCount('bulk_click'); }); });
+  document.querySelectorAll('a[href*="rapidapi.com"]').forEach(function (a) { a.addEventListener('click', function () { ecCount('rapidapi_click'); }); });
+
+  var LABELS = {
+    conflict: 'Conflicting records — you decide which is right',
+    exact_duplicate: 'Exact duplicate',
+    missing_email: 'Missing email',
+    format_review: 'Email format looks wrong',
+    sparse: 'Almost empty — check manually'
+  };
+
+  function showError(msg) { errorBox.textContent = msg; errorBox.style.display = 'block'; }
+  function clearAll() { errorBox.style.display = 'none'; errorBox.textContent = ''; warnBox.style.display = 'none'; warnBox.textContent = ''; result.innerHTML = ''; }
+
+  function render(r, fileName) {
+    var html = '<div class="pf-summary">';
+    html += '<p class="pf-headline"><strong>' + r.issueRows + '</strong> of <strong>' + r.totalRows + '</strong> rows need a decision before import';
+    if (r.conflictGroups > 0) { html += ' — including <strong>' + r.conflictGroups + '</strong> conflicting group' + (r.conflictGroups > 1 ? 's' : ''); }
+    html += '.</p>';
+    html += '<ul class="pf-counts">';
+    if (r.counts.conflict) { html += '<li><strong>' + r.counts.conflict + '</strong> conflicting rows</li>'; }
+    if (r.counts.exact_duplicate) { html += '<li><strong>' + r.counts.exact_duplicate + '</strong> exact duplicates</li>'; }
+    if (r.counts.missing_email) { html += '<li><strong>' + r.counts.missing_email + '</strong> missing email</li>'; }
+    if (r.counts.format_review) { html += '<li><strong>' + r.counts.format_review + '</strong> malformed email</li>'; }
+    if (r.counts.sparse) { html += '<li><strong>' + r.counts.sparse + '</strong> almost-empty rows</li>'; }
+    if (r.issueRows === 0) { html += '<li>No issues found — this file is clean to import.</li>'; }
+    html += '</ul></div>';
+    if (r.issues.length) {
+      html += '<div class="pf-tablewrap"><table class="pf-table"><thead><tr><th>Row</th><th>Email</th><th>Issue</th><th>Group</th><th>Fields that differ</th></tr></thead><tbody>';
+      r.issues.forEach(function (it) {
+        html += '<tr><td>' + it.row + '</td><td>' + escapeHtml(it.email || '—') + '</td><td>' + LABELS[it.type] + '</td><td>' + (it.group || '—') + '</td><td>' + escapeHtml(it.fields.join(', ') || '—') + '</td></tr>';
+      });
+      html += '</tbody></table></div>';
+      html += '<button class="btn" id="pf-download" type="button">Download the report (rows + issues only, no contact data)</button>';
+    }
+    result.innerHTML = html;
+    var dl = document.getElementById('pf-download');
+    if (dl) {
+      dl.addEventListener('click', function () {
+        var blob = new Blob([buildReport(r)], { type: 'text/csv;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'csv-preflight-report.csv';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      });
+    }
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+  }
+
+  function runText(text, fellBack, fileName) {
+    if (fellBack) {
+      warnBox.textContent = 'This file does not look like UTF-8, so it was read as Windows-1252 (typical for Excel saves). Check that accented names below look right before you trust the result.';
+      warnBox.style.display = 'block';
+    }
+    var r = preflight(text);
+    if (r.error) { showError(r.message); return; }
+    render(r, fileName);
+    ecCount('check');
+  }
+
+  function runFile(file) {
+    clearAll();
+    if (!file) { return; }
+    if (file.size > PREFLIGHT_LIMITS.maxBytes) {
+      showError('That file is ' + (file.size / 1048576).toFixed(1) + ' MB — the preflight limit is 3 MB. Split the export and run each part.');
+      return;
+    }
+    file.arrayBuffer().then(function (buf) {
+      var dec = decodeBytes(buf);
+      if (dec.error === 'too_big') { showError('That file is over the 3 MB limit. Split the export and run each part.'); return; }
+      runText(dec.text, dec.fellBack, file.name);
+    }).catch(function () { showError('Could not read that file. Try exporting the list as CSV again.'); });
+  }
+
+  input.addEventListener('change', function () { runFile(input.files[0]); });
+  ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('pf-drag'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('pf-drag'); }); });
+  drop.addEventListener('drop', function (e) { runFile(e.dataTransfer.files[0]); });
+  sampleBtn.addEventListener('click', function () {
+    clearAll();
+    runText(SAMPLE_CSV, false, 'sample');
+  });
+})();
+
+</script>
+</body></html>
