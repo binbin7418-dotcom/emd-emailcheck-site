@@ -656,7 +656,7 @@ if (typeof module !== 'undefined' && module.exports) {
 
   function runText(text, fellBack, fileName) {
     if (fellBack) {
-      warnBox.textContent = 'This file does not look like UTF-8, so it was read as Windows-1252 (typical for Excel saves). Check that accented names below look right before you trust the result.';
+      warnBox.textContent = 'This file does not look like UTF-8, so it was read as Windows-1252 (typical for Excel saves). Check that accented characters in the results below look right before you trust the result.';
       warnBox.style.display = 'block';
     }
     var r = preflight(text);
