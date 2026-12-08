@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Trial Abuse Checker — Find Email Aliases That Are the Same Inbox | EmailCheck</title>
+<meta name="description" content="Free email alias checker: paste a list of addresses and see which ones normalize to the same inbox — Gmail dots, +tags and googlemail.com aliases one person uses to claim multiple free trials. No sign-up.">
+<link rel="canonical" href="https://email.newkwlab.com/trial-abuse-checker/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"What is an email alias, in the trial-abuse sense?","acceptedAnswer":{"@type":"Answer","text":"An alias here is a different-looking address that delivers to the same inbox. Gmail ignores dots in the part before the @ and ignores everything after a + sign, and googlemail.com is the same service as gmail.com. So johndoe@gmail.com, john.doe@gmail.com, johndoe+promo@gmail.com and johndoe@googlemail.com are four addresses but one inbox — and, without a check like this, four free trials."}},
+    {"@type":"Question","name":"Does a +tag always mean the same inbox?","acceptedAnswer":{"@type":"Answer","text":"No. Plus addressing is a per-provider feature. Gmail and Outlook.com support it; many other providers do not, and on an unknown provider a +tag can be part of a genuinely different address. This checker only strips a +tag where the provider is known to support it, and never folds dots or tags on unknown domains."}},
+    {"@type":"Question","name":"Is a match a fraud verdict?","acceptedAnswer":{"@type":"Answer","text":"No. Normalization follows each provider's documented delivery rules and identifies addresses that reach the same inbox. People use aliases for legitimate reasons — sorting mail, tracking who leaked an address. What you do with a match (ask, limit, or block a second trial) is a policy decision for your product, not a verdict from this tool."}},
+    {"@type":"Question","name":"How do I use this at signup, in code?","acceptedAnswer":{"@type":"Answer","text":"Call the normalize endpoint when an account is created, store the returned identity key hash next to the account, and check for an existing hash before granting a free trial. The same normalization is available in the EmailCheck API on RapidAPI, as a single call or in batches of up to 100 addresses counted as one request. Always store and send to the address exactly as the user typed it — the normalized form is an identity key, not a replacement address."}},
+    {"@type":"Question","name":"What should I store — the normalized address or the hash?","acceptedAnswer":{"@type":"Answer","text":"Store the identity key hash. It lets you detect that a new signup matches an existing inbox without keeping a second copy of the address, and it stays comparable even if the person deletes their account and signs up again with another alias."}}
+  ]
+}
+</script>
+<style>
+/* ============================================================
+   EmailCheck — /trial-abuse-checker/ — same design kit as homepage
+   ============================================================ */
+:root{
+  --ink:#10182b;
+  --ink-soft:#3b4463;
+  --muted:#6b7284;
+  --line:#e4e7ef;
+  --line-soft:#edf0f6;
+  --bg:#ffffff;
+  --bg-soft:#f6f7fb;
+
+  --navy-900:#0c1430;
+  --navy-800:#121d42;
+  --navy-700:#1a2a5c;
+  --navy-600:#223774;
+
+  --amber:#f5b400;
+  --amber-dark:#d99900;
+  --amber-ink:#1a1400;
+
+  --ok:#1f8a4c;
+  --ok-bg:#e9f8ee;
+  --risk:#b3791d;
+  --risk-bg:#fdf3df;
+  --bad:#c23b3b;
+  --bad-bg:#fbe9e9;
+
+  --radius-lg:20px;
+  --radius-md:14px;
+  --radius-sm:9px;
+  --radius-pill:999px;
+
+  --shadow-card:0 20px 45px -20px rgba(12,20,48,.35);
+  --shadow-soft:0 8px 20px -10px rgba(12,20,48,.18);
+
+  --font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono: "SF Mono",Consolas,"Liberation Mono",Menlo,monospace;
+
+  --maxw:760px;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;background:var(--bg);}
+body{
+  font-family:var(--font);
+  color:var(--ink);
+  line-height:1.65;
+  font-size:16.5px;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--navy-700); text-decoration:none;}
+a:hover{text-decoration:underline;}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
+
+/* breadcrumb bar */
+.crumbbar{
+  border-bottom:1px solid var(--line-soft); background:var(--bg-soft);
+}
+.crumbbar-in{
+  max-width:var(--maxw); margin:0 auto; padding:14px 20px;
+  font-size:13.5px; color:var(--muted); font-weight:600;
+}
+.crumbbar-in a{color:var(--navy-700); font-weight:700;}
+
+/* hero */
+.hero{
+  position:relative;
+  background:
+    radial-gradient(circle at 85% -10%, rgba(245,180,0,.16), transparent 45%),
+    linear-gradient(160deg, var(--navy-900) 0%, var(--navy-700) 60%, var(--navy-600) 100%);
+  color:#eef1fb;
+  padding:clamp(36px,8vw,64px) 20px clamp(48px,9vw,80px);
+  overflow:hidden;
+}
+.hero::after{
+  content:"";
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size:38px 38px;
+  mask-image:radial-gradient(circle at 50% 0%, rgba(0,0,0,.9), transparent 70%);
+  pointer-events:none;
+}
+.hero-in{max-width:var(--maxw); margin:0 auto; text-align:center; position:relative; z-index:1;}
+.crumb{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:12px; font-weight:700; letter-spacing:.07em; text-transform:uppercase;
+  color:#c9d4f5; background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);
+  padding:6px 14px; border-radius:var(--radius-pill);
+  margin:0 0 20px;
+}
+.hero h1{
+  font-size:clamp(28px,6vw,40px);
+  line-height:1.14; letter-spacing:-.015em;
+  margin:0 0 12px; font-weight:800; color:#fff;
+}
+.hero p.lede{
+  font-size:15px; color:#aab6e0; max-width:560px; margin:0 auto 30px;
+}
+
+/* tool card */
+.toolcard{
+  background:#fff; color:var(--ink);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-card);
+  padding:clamp(20px,4vw,30px);
+  max-width:560px; margin:0 auto;
+  text-align:left;
+}
+.toolcard form{display:flex; gap:10px; flex-wrap:wrap;}
+.toolcard input[type="email"], .toolcard input[type="text"]{
+  flex:1 1 220px; min-width:0;
+  padding:14px 16px; font-size:15.5px;
+  border:1.5px solid var(--line); border-radius:var(--radius-md);
+  font-family:var(--font);
+}
+.toolcard input:focus, .toolcard textarea:focus{outline:3px solid rgba(26,42,92,.18); border-color:var(--navy-700);}
+.toolcard textarea{
+  width:100%; min-height:150px; resize:vertical;
+  padding:14px 16px; font-size:14.5px; line-height:1.55;
+  border:1.5px solid var(--line); border-radius:var(--radius-md);
+  font-family:var(--font-mono);
+}
+.btn{
+  border:0; cursor:pointer; font-family:var(--font);
+  font-weight:700; font-size:15.5px;
+  padding:14px 22px; border-radius:var(--radius-md);
+  background:var(--amber); color:var(--amber-ink);
+  box-shadow:var(--shadow-soft);
+  transition:transform .15s ease, box-shadow .15s ease;
+  white-space:nowrap;
+}
+.btn:hover{transform:translateY(-1px); box-shadow:0 16px 30px -14px rgba(245,180,0,.6);}
+.btn:disabled{opacity:.6; cursor:wait; transform:none;}
+.btn-ghost{
+  background:var(--bg-soft); color:var(--navy-700);
+  border:1.5px solid var(--line); box-shadow:none;
+  font-size:14px; padding:11px 18px;
+}
+.toolcard-foot{font-size:12.8px; color:var(--muted); margin:14px 0 0;}
+.toolcard-note{font-size:12.8px;color:var(--muted);margin:10px 0 0;line-height:1.55;}
+.tool-error{color:#b3261e;font-size:13px;min-height:16px;margin:8px 0 0;}
+.hero-foot{margin-top:18px; font-size:12.5px; color:#9fabd6;}
+.tool-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;}
+.tool-divider{border:0; border-top:1px solid var(--line-soft); margin:26px 0 20px;}
+.tool-subhead{font-size:14.5px; font-weight:800; margin:0 0 8px;}
+.tool-subnote{font-size:13px; color:var(--muted); margin:0 0 12px;}
+
+/* grouped results */
+.nz-summary{font-size:14.5px; margin:16px 0 4px;}
+.nz-summary strong{font-weight:800;}
+.nz-group{
+  border:1.5px solid var(--amber-dark); background:#fffdf4;
+  border-radius:var(--radius-md); padding:14px 16px; margin:12px 0;
+}
+.nz-group-head{display:flex; flex-wrap:wrap; gap:6px 10px; align-items:baseline;}
+.nz-group-head .nz-norm{font-family:var(--font-mono); font-size:15px; font-weight:700; color:var(--ink); word-break:break-all;}
+.nz-chip{
+  font-size:11.5px; font-weight:700; letter-spacing:.03em;
+  background:var(--navy-800); color:#fff; border-radius:var(--radius-pill);
+  padding:2px 9px; white-space:nowrap;
+}
+.nz-chip.count{background:var(--amber); color:var(--amber-ink);}
+.nz-addr{list-style:none; margin:10px 0 0; padding:0;}
+.nz-addr li{
+  font-family:var(--font-mono); font-size:13.5px; padding:7px 0;
+  border-top:1px solid var(--line-soft); word-break:break-all;
+}
+.nz-addr li:first-child{border-top:0;}
+.nz-rules{display:block; font-family:var(--font); font-size:12px; color:var(--risk); font-weight:600; margin-top:2px;}
+.nz-singles{margin:16px 0 0; opacity:.62;}
+.nz-singles h3{font-size:13.5px; margin:0 0 6px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em;}
+.nz-singles ul{list-style:none; margin:0; padding:0; font-family:var(--font-mono); font-size:13px;}
+.nz-singles li{padding:3px 0; word-break:break-all;}
+.nz-invalid{
+  border:1px solid var(--bad-bg); background:var(--bad-bg);
+  border-radius:var(--radius-md); padding:12px 16px; margin:12px 0; font-size:13.5px;
+}
+.nz-invalid strong{color:var(--bad);}
+.nz-kv{display:grid; grid-template-columns:auto 1fr; gap:5px 14px; font-size:13.5px; margin-top:12px;}
+.nz-kv dt{font-weight:700; color:var(--ink-soft);}
+.nz-kv dd{margin:0; font-family:var(--font-mono); word-break:break-all;}
+.nz-scope{font-size:12.5px; color:var(--muted); margin:12px 0 0; line-height:1.55;}
+
+main{max-width:var(--maxw); margin:0 auto; padding:0 20px 70px;}
+.section{padding:clamp(38px,7vw,56px) 0;}
+.section + .section{border-top:1px solid var(--line-soft);}
+h2{font-size:clamp(21px,4vw,26px); line-height:1.25; margin:0 0 14px; font-weight:800; letter-spacing:-.01em;}
+h2.faq-title{margin-bottom:6px;}
+p{margin:0 0 14px;}
+
+/* checks grid (cards) */
+.checks{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:18px 0 0;
+}
+.card{
+  border:1px solid var(--line); border-radius:var(--radius-md);
+  padding:16px 18px; background:var(--bg);
+}
+.card strong{display:block; margin-bottom:6px; font-size:14.5px;}
+.card{font-size:13.8px; color:var(--ink-soft);}
+.card a{font-weight:700;}
+
+/* numbered steps */
+ol.steps-list{list-style:none; margin:18px 0 0; padding:0; display:grid; gap:12px;}
+ol.steps-list li{
+  display:grid; grid-template-columns:36px 1fr; gap:14px; align-items:start;
+  border:1px solid var(--line-soft); border-radius:var(--radius-md); padding:14px 16px;
+}
+ol.steps-list li::before{
+  counter-increment:steps;
+  content:counter(steps);
+  width:34px; height:34px; border-radius:10px;
+  background:var(--navy-800); color:#fff; font-weight:800; font-size:13.5px;
+  display:flex; align-items:center; justify-content:center;
+}
+ol.steps-list{counter-reset:steps;}
+ol.steps-list li p, ol.steps-list li{font-size:14.5px; color:var(--ink-soft);}
+ol.steps-list strong{color:var(--ink);}
+
+/* note callout */
+.note{
+  border-left:4px solid var(--amber-dark); background:var(--bg-soft);
+  border-radius:0 var(--radius-md) var(--radius-md) 0;
+  padding:16px 18px; margin:22px 0; font-size:14.3px; color:var(--ink-soft);
+}
+.note strong{color:var(--ink); display:block; margin-bottom:4px;}
+
+/* rules table */
+.rules-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px;line-height:1.55;}
+.rules-table th,.rules-table td{border:1px solid #dbe1f5;padding:8px 10px;text-align:left;vertical-align:top;}
+.rules-table th{background:#f4f6fd;font-weight:700;}
+
+/* example wrap */
+.example-wrap{max-width:var(--maxw);margin:0 auto;padding:34px 20px 0;}
+.example-wrap .toolcard{max-width:640px; margin:0; box-shadow:var(--shadow-soft); border:1px solid var(--line-soft);}
+
+/* faq */
+.faq-list{margin-top:8px;}
+details{
+  border:1px solid var(--line-soft); border-radius:var(--radius-md);
+  padding:0; margin:0 0 10px; overflow:hidden;
+}
+details summary{
+  padding:15px 16px; font-weight:700; font-size:14.8px; cursor:pointer;
+  list-style:none; display:flex; justify-content:space-between; align-items:center; gap:12px;
+}
+details summary::-webkit-details-marker{display:none;}
+details summary::after{content:"+"; font-size:19px; font-weight:400; color:var(--muted); flex:none;}
+details[open] summary::after{content:"–";}
+details p{margin:0; padding:0 16px 15px; color:var(--ink-soft); font-size:14px;}
+
+footer{
+  border-top:1px solid var(--line-soft); background:var(--bg-soft);
+}
+.foot-in{
+  max-width:var(--maxw); margin:0 auto; padding:22px 20px;
+  display:flex; flex-wrap:wrap; gap:14px 20px; font-size:13.5px;
+}
+.foot-in a{color:var(--ink-soft); font-weight:700;}
+.foot-in a:hover{color:var(--navy-700);}
+
+.fade-in{opacity:1; transform:none;}
+@media (prefers-reduced-motion:no-preference){
+  .fade-in.js-anim{animation:fadeUp .5s ease-out both;}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+}
+
+@media (max-width:560px){
+  .toolcard form{flex-direction:column;}
+  .toolcard .btn{width:100%;}
+  .nz-kv{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="crumbbar">
+  <div class="crumbbar-in">
+    <a href="https://email.newkwlab.com/">EmailCheck</a> › Trial Abuse Checker
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-in">
+    <span class="crumb">Free Signup Tools</span>
+    <h1>Free Trial Abuse Checker</h1>
+    <p class="lede">One person can look like four different signups. Gmail ignores dots and +tags, and googlemail.com is the same inbox as gmail.com — so one inbox can claim your free trial again and again. Paste a list of addresses below and this checker groups them by the inbox they actually land in.</p>
+
+    <div class="toolcard fade-in js-anim">
+      <p class="tool-subhead">Group a list by inbox</p>
+      <p class="tool-subnote">One address per line, up to 100. Nothing is stored — the list is sent to the EmailCheck API for normalization and nowhere else.</p>
+      <label class="visually-hidden" for="nz-input">Email addresses, one per line</label>
+      <textarea id="nz-input" spellcheck="false" placeholder="johndoe@gmail.com&#10;john.doe@gmail.com&#10;johndoe+promo@gmail.com&#10;johndoe@googlemail.com&#10;someone@company.com"></textarea>
+      <div class="tool-actions">
+        <button class="btn" id="nz-btn" type="button">Group by inbox</button>
+        <button class="btn btn-ghost" id="nz-sample" type="button">Load the example list</button>
+      </div>
+      <div id="nz-result" aria-live="polite"></div>
+      <p id="nz-error" class="tool-error" role="alert"></p>
+
+      <hr class="tool-divider">
+
+      <p class="tool-subhead">Look up one address</p>
+      <p class="tool-subnote">See every field the normalizer returns for a single address, including the identity key you would store.</p>
+      <form action="#" method="get" id="nz-single-form">
+        <label class="visually-hidden" for="nz-single-email">Email address to look up</label>
+        <input type="email" id="nz-single-email" name="email" placeholder="John.Doe+promo@gmail.com" aria-label="Email address to look up" required>
+        <button class="btn" id="nz-single-btn" type="submit">Look up</button>
+      </form>
+      <div id="nz-single-result" aria-live="polite"></div>
+      <p id="nz-single-error" class="tool-error" role="alert"></p>
+
+      <p class="toolcard-foot">Free, no sign-up. Doing this at signup, in code? The same normalization is in the <a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api?utm_source=email-site&amp;utm_medium=referral&amp;utm_campaign=20261208-normalize">EmailCheck API on RapidAPI</a> — batches of up to 100 addresses count as one request.</p>
+      <p class="toolcard-note">What this checker cannot tell you: whether an alias match means abuse. Aliases have honest uses — sorting mail, spotting who leaked an address. Normalization follows each provider's documented delivery rules; it identifies addresses that reach the same inbox, it is not a fraud verdict. Always store and send to the address exactly as typed — the normalized form is an identity key, not a replacement address.</p>
+    </div>
+
+    <p class="hero-foot">No sign-up. No credit card. Results appear in about a second.</p>
+  </div>
+</section>
+
+<div class="example-wrap">
+  <h2>What a group looks like</h2>
+  <p>Real output of this checker, run on 2026-12-08 — four typed addresses, one inbox:</p>
+  <div class="toolcard">
+    <div class="nz-group" style="margin:0;">
+      <div class="nz-group-head">
+        <span class="nz-norm">johndoe@gmail.com</span>
+        <span class="nz-chip">gmail</span>
+        <span class="nz-chip count">3 addresses · 1 inbox</span>
+      </div>
+      <ul class="nz-addr">
+        <li>John.Doe+promo@gmail.com<span class="nz-rules">plus_tag+dots — lowercase · strip_plus_tag · strip_dots</span></li>
+        <li>johndoe@googlemail.com<span class="nz-rules">domain_fold — domain_fold:googlemail.com-&gt;gmail.com</span></li>
+        <li>j.o.h.n.d.o.e@gmail.com<span class="nz-rules">dots — strip_dots</span></li>
+      </ul>
+    </div>
+    <p class="nz-scope">A signup form that keys accounts on the raw address sees three customers here. A form that also stores the identity key sees one inbox that has already had its trial.</p>
+  </div>
+</div>
+
+<main>
+  <section class="section">
+    <h2>The tricks this catches</h2>
+    <div class="checks">
+      <div class="card"><strong>Gmail dots</strong>Gmail delivers john.doe@gmail.com and johndoe@gmail.com to the same inbox. Dots in a Gmail address are decoration.</div>
+      <div class="card"><strong>Plus tags</strong>On providers that support it, everything after a + in the local part is ignored for delivery: johndoe+anything@gmail.com is still johndoe's inbox.</div>
+      <div class="card"><strong>googlemail.com</strong>Google's older domain is the same service. johndoe@googlemail.com and johndoe@gmail.com are one account.</div>
+      <div class="card"><strong>Case differences</strong>DOE@ and doe@ are folded where the provider treats the local part case-insensitively — which, in practice, is the big consumer providers.</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>What gets folded — and what never does</h2>
+    <p>The dangerous version of this tool folds everything and merges strangers. This one only applies a rule where the provider documents it, and leaves unknown domains exactly as typed.</p>
+    <table class="rules-table">
+      <thead><tr><th>Provider</th><th>Dots ignored</th><th>+tag stripped</th><th>Domain folded</th></tr></thead>
+      <tbody>
+        <tr><td>Gmail (gmail.com)</td><td>Yes</td><td>Yes</td><td>googlemail.com → gmail.com</td></tr>
+        <tr><td>Outlook.com / Hotmail</td><td>No — dots are significant</td><td>Yes</td><td>No</td></tr>
+        <tr><td>Yahoo Mail</td><td>Not folded</td><td>Not folded — Yahoo uses a hyphen keyword form instead, which this checker leaves alone</td><td>No</td></tr>
+        <tr><td>Any other domain</td><td>No</td><td>No</td><td>No — returned exactly as typed</td></tr>
+      </tbody>
+    </table>
+    <p>That last row is the point. On an unknown domain, a +tag can be part of a genuinely different address, so the checker does not guess. A missed alias costs you a trial; a wrongly merged pair costs you a real customer.</p>
+  </section>
+
+  <section class="section">
+    <h2>How to use it at signup</h2>
+    <ol class="steps-list">
+      <li><div><strong>Normalize on account creation.</strong> Send the signup address to the normalize endpoint and get back the normalized form and an identity key hash.</div></li>
+      <li><div><strong>Store the hash next to the account.</strong> Not instead of the address — alongside it. The address as typed is where mail goes; the hash is how you recognize the inbox.</div></li>
+      <li><div><strong>Check the hash before granting a trial.</strong> If the hash already has a trial on record, the new alias gets the same answer the first signup got — whatever your policy says that is.</div></li>
+      <li><div><strong>Re-check when an address changes.</strong> A user who edits their email to an alias of an inbox that already used a trial is the same pattern, one step later.</div></li>
+    </ol>
+
+    <div class="note">
+      <strong>Deleted accounts are the quiet hole.</strong>
+      If a user deletes their account and your trial record goes with it, the alias trick works again the next day. Keep the identity key hash (and only the hash) after deletion, and the re-signup matches the trial that was already used.
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Doing this in code</h2>
+    <p>The checker on this page calls the same public endpoints you can call at signup: <strong>POST /normalize</strong> for one address and <strong>POST /normalize/batch</strong> for up to 100 at a time, counted as a single request. Both return the normalized address, the provider, the rules that were applied, and the identity key hash. The packaged version — with the full verification checks alongside — is the <a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api?utm_source=email-site&amp;utm_medium=referral&amp;utm_campaign=20261208-normalize">EmailCheck API on RapidAPI</a>: 100 checks a month free, then $9 per 10,000 requests.</p>
+    <p>Cleaning an existing user list instead of checking at signup? Run it through the <a href="https://email.newkwlab.com/bulk-email-checker/">bulk email verifier</a> first to drop dead domains and typos, then group what is left with this checker to find the inboxes that appear more than once.</p>
+  </section>
+
+  <section class="section">
+    <h2 class="faq-title">Frequently asked questions</h2>
+    <div class="faq-list">
+      <details>
+        <summary>What is an email alias, in the trial-abuse sense?</summary>
+        <p>An alias here is a different-looking address that delivers to the same inbox. Gmail ignores dots in the part before the @ and ignores everything after a + sign, and googlemail.com is the same service as gmail.com. So johndoe@gmail.com, john.doe@gmail.com, johndoe+promo@gmail.com and johndoe@googlemail.com are four addresses but one inbox — and, without a check like this, four free trials.</p>
+      </details>
+      <details>
+        <summary>Does a +tag always mean the same inbox?</summary>
+        <p>No. Plus addressing is a per-provider feature. Gmail and Outlook.com support it; many other providers do not, and on an unknown provider a +tag can be part of a genuinely different address. This checker only strips a +tag where the provider is known to support it, and never folds dots or tags on unknown domains.</p>
+      </details>
+      <details>
+        <summary>Is a match a fraud verdict?</summary>
+        <p>No. Normalization follows each provider's documented delivery rules and identifies addresses that reach the same inbox. People use aliases for legitimate reasons — sorting mail, tracking who leaked an address. What you do with a match (ask, limit, or block a second trial) is a policy decision for your product, not a verdict from this tool.</p>
+      </details>
+      <details>
+        <summary>How do I use this at signup, in code?</summary>
+        <p>Call the normalize endpoint when an account is created, store the returned identity key hash next to the account, and check for an existing hash before granting a free trial. The same normalization is available in the <a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api?utm_source=email-site&amp;utm_medium=referral&amp;utm_campaign=20261208-normalize">EmailCheck API on RapidAPI</a>, as a single call or in batches of up to 100 addresses counted as one request. Always store and send to the address exactly as the user typed it — the normalized form is an identity key, not a replacement address.</p>
+      </details>
+      <details>
+        <summary>What should I store — the normalized address or the hash?</summary>
+        <p>Store the identity key hash. It lets you detect that a new signup matches an existing inbox without keeping a second copy of the address, and it stays comparable even if the person deletes their account and signs up again with another alias.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <a href="https://email.newkwlab.com/bulk-email-checker/">Bulk Email Verifier</a>
+    <a href="https://email.newkwlab.com/free-email-checker/">Free Email Checker</a>
+    <a href="https://email.newkwlab.com/pricing/">Pricing</a>
+    <a href="https://email.newkwlab.com/catch-all-email-checker/">Catch-All Checker</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var API = 'https://emailcheck-api.pages.dev';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function ecCount(ev) {
+    try {
+      var body = JSON.stringify({ page: 'normalize', event: ev, internal: location.hash.indexOf('selftest') >= 0 });
+      if (navigator.sendBeacon) { navigator.sendBeacon('https://sksktools.com/trends/ec-count', new Blob([body], { type: 'text/plain' })); }
+    } catch (e) {}
+  }
+  document.querySelectorAll('a[href*="rapidapi.com"]').forEach(function (a) { a.addEventListener('click', function () { ecCount('rapidapi_click'); }); });
+
+  function fetchJson(url, opts, timeoutMs) {
+    var ctl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function(){ ctl.abort(); }, timeoutMs) : null;
+    var o = opts || {};
+    if (ctl) o.signal = ctl.signal;
+    return fetch(url, o)
+      .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .finally(function(){ if (timer) clearTimeout(timer); });
+  }
+
+  function shortHash(h) {
+    if (!h) return '—';
+    var s = String(h);
+    return s.length > 23 ? s.slice(0, 23) + '…' : s;
+  }
+
+  /* ---------- batch grouping ---------- */
+  var input = document.getElementById('nz-input');
+  var btn = document.getElementById('nz-btn');
+  var sampleBtn = document.getElementById('nz-sample');
+  var resultEl = document.getElementById('nz-result');
+  var errEl = document.getElementById('nz-error');
+
+  var SAMPLE = [
+    'John.Doe+promo@gmail.com',
+    'johndoe@googlemail.com',
+    'j.o.h.n.d.o.e@gmail.com',
+    'alice@example.com',
+    'Alice+news@outlook.com',
+    'bob.smith@outlook.com',
+    'bobsmith@outlook.com'
+  ].join('\n');
+
+  if (sampleBtn) {
+    sampleBtn.addEventListener('click', function(){ input.value = SAMPLE; input.focus(); });
+  }
+
+  function renderBatch(data) {
+    var results = (data && data.results) || [];
+    var groups = {};
+    var order = [];
+    var invalid = [];
+    results.forEach(function(r){
+      if (!r.valid_syntax) { invalid.push(r); return; }
+      var key = r.identity_key_hash || r.normalized_email;
+      if (!groups[key]) { groups[key] = { norm: r.normalized_email, provider: r.provider, hash: r.identity_key_hash, items: [] }; order.push(key); }
+      groups[key].items.push(r);
+    });
+    var multi = order.filter(function(k){ return groups[k].items.length > 1; });
+    var single = order.filter(function(k){ return groups[k].items.length === 1; });
+    var variantCount = results.filter(function(r){ return r.is_alias_variant; }).length;
+
+    var html = '<p class="nz-summary"><strong>' + results.length + '</strong> addresses → <strong>' + order.length + '</strong> distinct inboxes' +
+      (multi.length ? ' · <strong>' + multi.length + '</strong> inbox' + (multi.length > 1 ? 'es' : '') + ' reached by more than one address' : '') +
+      (variantCount ? ' · <strong>' + variantCount + '</strong> alias variant' + (variantCount > 1 ? 's' : '') : '') + '</p>';
+
+    multi.forEach(function(k){
+      var g = groups[k];
+      html += '<div class="nz-group"><div class="nz-group-head">' +
+        '<span class="nz-norm">' + esc(g.norm) + '</span>' +
+        (g.provider && g.provider !== 'unknown' ? '<span class="nz-chip">' + esc(g.provider) + '</span>' : '') +
+        '<span class="nz-chip count">' + g.items.length + ' addresses · 1 inbox</span></div>' +
+        '<ul class="nz-addr">' +
+        g.items.map(function(r){
+          return '<li>' + esc(r.email) +
+            (r.alias_kind || (r.rules_applied && r.rules_applied.length) ?
+              '<span class="nz-rules">' + esc(r.alias_kind || '') + ((r.alias_kind && r.rules_applied && r.rules_applied.length) ? ' — ' : '') + esc((r.rules_applied || []).join(' · ')) + '</span>' : '') +
+            '</li>';
+        }).join('') +
+        '</ul></div>';
+    });
+
+    if (single.length) {
+      html += '<div class="nz-singles"><h3>No aliases — one address, one inbox</h3><ul>' +
+        single.map(function(k){ var g = groups[k]; return '<li>' + esc(g.items[0].email) + ' → ' + esc(g.norm) + '</li>'; }).join('') +
+        '</ul></div>';
+    }
+
+    if (invalid.length) {
+      html += '<div class="nz-invalid"><strong>Not valid addresses</strong> — these were not grouped: ' +
+        invalid.map(function(r){ return esc(r.email); }).join(', ') + '</div>';
+    }
+
+    if (data && data.scope_note) {
+      html += '<p class="nz-scope">' + esc(data.scope_note) + '</p>';
+    }
+    resultEl.innerHTML = html;
+  }
+
+  if (btn) {
+    btn.addEventListener('click', function(){
+      errEl.textContent = '';
+      resultEl.innerHTML = '';
+      var emails = input.value.split(/[\s,;]+/).map(function(s){ return s.trim(); }).filter(Boolean);
+      if (!emails.length) { errEl.textContent = 'Paste at least one email address.'; return; }
+      if (emails.length > 100) { errEl.textContent = 'Only the first 100 addresses were checked.'; emails = emails.slice(0, 100); }
+      btn.disabled = true;
+      var originalText = btn.textContent;
+      btn.textContent = 'Checking…';
+      ecCount('check');
+      fetchJson(API + '/normalize/batch', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ emails: emails })
+      }, 15000)
+        .then(function(data){ renderBatch(data); })
+        .catch(function(err){
+          if (err && err.name === 'AbortError') { errEl.textContent = 'The check timed out after 15 seconds — try a shorter list.'; }
+          else { errEl.textContent = 'Could not reach the checker right now — please try again in a moment.'; }
+        })
+        .finally(function(){ btn.disabled = false; btn.textContent = originalText; });
+    });
+  }
+
+  /* ---------- single lookup ---------- */
+  var sForm = document.getElementById('nz-single-form');
+  var sBtn = document.getElementById('nz-single-btn');
+  var sResult = document.getElementById('nz-single-result');
+  var sErr = document.getElementById('nz-single-error');
+
+  function renderSingle(d) {
+    var rows = [
+      ['Address as typed', d.email],
+      ['Valid syntax', d.valid_syntax ? 'yes' : 'no'],
+      ['Normalized', d.normalized_email],
+      ['Identity key', shortHash(d.identity_key_hash)],
+      ['Provider', d.provider],
+      ['Alias variant', d.is_alias_variant ? 'yes' : 'no'],
+      ['Alias kind', d.alias_kind || '—'],
+      ['Rules applied', (d.rules_applied && d.rules_applied.length) ? d.rules_applied.join(' · ') : 'none']
+    ];
+    var html = '<dl class="nz-kv">' + rows.map(function(r){
+      return '<dt>' + esc(r[0]) + '</dt><dd' + (r[0] === 'Identity key' ? ' title="' + esc(d.identity_key_hash || '') + '"' : '') + '>' + esc(r[1]) + '</dd>';
+    }).join('') + '</dl>';
+    if (d.scope_note) html += '<p class="nz-scope">' + esc(d.scope_note) + '</p>';
+    sResult.innerHTML = html;
+  }
+
+  if (sForm) {
+    sForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      sErr.textContent = '';
+      sResult.innerHTML = '';
+      var email = document.getElementById('nz-single-email').value.trim();
+      if (!email) { sErr.textContent = 'Enter an email address.'; return; }
+      sBtn.disabled = true;
+      var originalText = sBtn.textContent;
+      sBtn.textContent = 'Checking…';
+      ecCount('single');
+      fetchJson(API + '/normalize', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email })
+      }, 10000)
+        .then(function(data){ renderSingle(data); })
+        .catch(function(err){
+          if (err && err.name === 'AbortError') { sErr.textContent = 'The lookup timed out after 10 seconds — please try again.'; }
+          else { sErr.textContent = 'Could not reach the checker right now — please try again in a moment.'; }
+        })
+        .finally(function(){ sBtn.disabled = false; sBtn.textContent = originalText; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
