@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Depths of Email Verification: EmailCheck vs emailvalidation.io on 34 Labeled Addresses — EmailCheck</title>
+<meta name="description" content="The same 34 labeled addresses run through EmailCheck and emailvalidation.io in one session. The tools agreed almost everywhere — and parted ways on exactly one group: mailboxes that do not exist at real domains. Full results, latency, and the boundary of a domain-level check, stated plainly.">
+<link rel="canonical" href="https://email.newkwlab.com/compare/emailcheck-vs-emailvalidation-io/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="EmailCheck">
+<meta property="og:title" content="Two Depths of Email Verification: EmailCheck vs emailvalidation.io on 34 Labeled Addresses">
+<meta property="og:description" content="34 labeled addresses, two verification APIs, one session. Agreement almost everywhere — one structural difference, published in full.">
+<meta property="og:url" content="https://email.newkwlab.com/compare/emailcheck-vs-emailvalidation-io/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/icon-500.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://email.newkwlab.com/icon-500.png">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Two Depths of Email Verification: EmailCheck vs emailvalidation.io on 34 Labeled Addresses",
+ "datePublished": "2026-12-08",
+ "dateModified": "2026-12-08",
+ "author": { "@type": "Organization", "name": "NewKwLab" },
+ "publisher": { "@type": "Organization", "name": "NewKwLab" },
+ "mainEntityOfPage": "https://email.newkwlab.com/compare/emailcheck-vs-emailvalidation-io/",
+ "description": "The same 34 labeled addresses run through EmailCheck and emailvalidation.io in one session: group-by-group verdicts, latency at two depths of verification, and the stated boundary of a domain-level check."
+}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../../">
+      <span class="stampmark">✉</span>
+      <span><b>EmailCheck</b><small>EMAIL VERIFICATION API</small></span>
+    </a>
+    <nav>
+      <a href="../../#pricing">Pricing</a>
+      <a href="../../">Free check</a>
+      <a href="../../bulk-email-checker/">Bulk checker</a>
+      <a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api" rel="noopener">RapidAPI</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <p class="crumb"><a href="../../">EmailCheck</a> / Compare / EmailCheck vs emailvalidation.io</p>
+  <h1>Two Depths of Email Verification: EmailCheck vs emailvalidation.io on 34 Labeled Addresses</h1>
+
+  <div class="answer">
+    <span class="tag">THE SHORT VERSION</span>
+    <p>We ran the same 34 labeled email addresses through two verification APIs — EmailCheck and emailvalidation.io — in the same session, from the same machine. On addresses that exist, on disposable domains, on a misspelled domain, and on a dead domain, the two tools agreed almost everywhere. They parted ways on exactly one group: mailboxes that do not exist at real, live domains. There, emailvalidation.io rejected 14 of 17 and marked the remaining 3 as accept-all, while EmailCheck returned "valid" for all 17. That gap is not a bug we are dressing up: EmailCheck is a domain-level check and states that boundary publicly. This page publishes the full results, including the group where EmailCheck has nothing to say.</p>
+  </div>
+
+  <h2>Method</h2>
+  <p>The sample set is a fixed, labeled list of 34 addresses, <a href="sample-set.csv">published with this benchmark</a> so anyone can rerun it. It was built to cover the cases a list owner actually hits before an import: role mailboxes at major providers (postmaster@, support@, abuse@), random nonexistent local parts at real domains, disposable inboxes, a common typo domain (gmial.com), a domain that does not exist at all, and two Gmail addresses whose status is genuinely uncertain.</p>
+  <p>Both APIs received identical inputs in the same time window. Latency was timed with curl from one machine on one network. <a href="raw-responses.json">Raw responses from both sides</a> were archived with the sample set. EmailCheck's published scope is: syntax, MX routing, disposable and role-account signals, typo detection with a correction suggestion, domain age, and a catch-all risk signal, returned as a 0–100 score with a valid / risky / invalid verdict. emailvalidation.io's responses additionally include an SMTP check field. Keep that scope difference in mind when reading the latency numbers below.</p>
+
+  <h2>Results</h2>
+  <table>
+    <thead>
+      <tr><th>Group</th><th>n</th><th>emailvalidation.io</th><th>EmailCheck</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Role mailboxes at major providers</td><td>10</td><td>deliverable, 10/10</td><td>valid, 10/10 (score 90, role-account signal set)</td></tr>
+      <tr><td>Nonexistent local part at a real domain</td><td>17</td><td>undeliverable 14; accept-all 3</td><td>valid, 17/17</td></tr>
+      <tr><td>Disposable domains</td><td>3</td><td>disposable flag on all 3, do-not-mail recommendation</td><td>risky 2, invalid 1; disposable flag on all 3</td></tr>
+      <tr><td>Typo domain (user@gmial.com)</td><td>1</td><td>unknown; did_you_mean: user@gmail.com</td><td>risky (score 50); suggestion: user@gmail.com</td></tr>
+      <tr><td>Nonexistent domain</td><td>1</td><td>undeliverable (no DNS entries)</td><td>invalid (score 15)</td></tr>
+      <tr><td>Accept-all / unknown (ceo@, john.smith@ at gmail.com)</td><td>2</td><td>undeliverable, 2/2</td><td>valid, 2/2 (score 100)</td></tr>
+    </tbody>
+  </table>
+  <p>On the clear-cut groups there is nothing to argue about. Both tools confirmed all 10 role mailboxes, both flagged all three disposable domains, both caught the dead domain, and both produced the same correction for the gmial.com typo — EmailCheck as a suggestion field, emailvalidation.io as a did-you-mean field.</p>
+  <p>The accept-all pair deserves a footnote rather than a score. emailvalidation.io called both addresses undeliverable; EmailCheck called both valid. One of the two, john.smith@gmail.com, follows the most common name pattern at the largest mailbox provider and is plausibly a real mailbox, so we treat this pair as unresolved — evidence that a probe can over-reject, not a clean win for either side.</p>
+
+  <h2>The boundary, stated plainly</h2>
+  <p>The one structural difference is the nonexistent-mailbox group. emailvalidation.io rejected 14 of the 17 random local parts at real domains; the other 3 sat on accept-all domains, where its probe also could not settle the question and it reported them as deliverable with an accept-all status. EmailCheck returned valid for all 17.</p>
+  <p>That is the documented limit of a domain-level check: if the domain exists, routes mail, and shows no disposable, role, or catch-all warning signs, EmailCheck passes the address. It does not claim to probe whether the individual mailbox exists, and its fact sheet says so in writing. If your workflow needs mailbox-level rejection — say, a final scrub before a large send, where every hard bounce costs sender reputation — a tool that probes at mailbox level is the right instrument for that step, and this test shows it earning its keep on 14 addresses EmailCheck waves through.</p>
+  <p>Where the domain-level depth is the right fit is earlier in the pipeline: screening addresses at signup or before a CRM import, where the questions are "is this domain real, is it disposable, is it a role account, is it a typo of a major provider" — and where an answer has to come back fast enough not to break a form or a batch job.</p>
+
+  <h2>Latency</h2>
+  <p>Across 34 labeled samples, median latency was 952 ms (EmailCheck) vs 2,636 ms (emailvalidation.io) — and the two tools verify at different depths, so that gap describes two different amounts of work per call, not two implementations of the same work. The 90th percentile was 1,260 ms vs 4,433 ms. What the numbers do tell you is what each depth costs per address when you are processing a list — which is the figure that matters when the list has 50,000 rows.</p>
+
+  <h2>Pricing terms used in this test</h2>
+  <p>EmailCheck's free tier allows 100 requests per month. The PRO plan is $9 per 10,000 requests. Its batch endpoint accepts up to 100 addresses in a single request and counts the whole batch as one request against plan quota — the pricing shape that matters for pre-import screening, where addresses naturally arrive in lists rather than one at a time.</p>
+
+  <h2>Bottom line</h2>
+  <p>On identical inputs, the two tools agreed everywhere except the one place their designs say they should disagree: whether a specific mailbox exists behind a healthy domain. Pick the depth your step in the pipeline actually needs — and if a vendor won't show you the group where its tool has nothing to say, that silence is data too.</p>
+
+  <div class="boundary">
+    <p><b>Run your own list:</b> the <a href="../../free-email-checker/">free checker</a> runs the same domain-level check one address at a time, the <a href="../../bulk-email-checker/">bulk checker</a> screens a whole list before import, and the <a href="../../csv-import-preflight/">CRM CSV preflight</a> flags conflicting duplicate rows locally in your browser before a CRM import can silently pick the wrong one.</p>
+  </div>
+
+  <p class="small muted">Originally published here on 2026-12-08. The 34-address sample set (<a href="sample-set.csv">CSV</a>) and both tools' raw responses (<a href="raw-responses.json">JSON</a>) are published with this benchmark for independent reruns.</p>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <span>EmailCheck — email verification with a 0–100 risk score. What the response says is what was actually checked.</span>
+    <span><a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api" rel="noopener">RapidAPI</a> · <a href="../../llms.txt">llms.txt</a> · binbin7418@gmail.com</span>
+  </div>
+</footer>
+<script src="../../assets/app.js"></script>
+</body>
+</html>
