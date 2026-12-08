@@ -970,7 +970,7 @@ footer{
     try {
       var internal = (location.hash || '').indexOf('selftest') > -1;
       var body = JSON.stringify({ event: ev, page: 'free', internal: internal });
-      if (navigator.sendBeacon) { navigator.sendBeacon('https://sksktools.com/trends/ec-count', new Blob([body], { type: 'text/plain' })); }
+      if (navigator.sendBeacon) { navigator.sendBeacon('https://eccount.pages.dev/count', new Blob([body], { type: 'text/plain' })); }
     } catch (e) {}
   }
   document.querySelectorAll('a[href*="bulk-email-checker"]').forEach(function (a) { a.addEventListener('click', function () { ecCount('bulk_click'); }); });
