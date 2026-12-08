@@ -460,7 +460,7 @@ footer{
   function ecCount(ev) {
     try {
       var body = JSON.stringify({ page: 'normalize', event: ev, internal: location.hash.indexOf('selftest') >= 0 });
-      if (navigator.sendBeacon) { navigator.sendBeacon('https://sksktools.com/trends/ec-count', new Blob([body], { type: 'text/plain' })); }
+      if (navigator.sendBeacon) { navigator.sendBeacon('https://eccount.pages.dev/count', new Blob([body], { type: 'text/plain' })); }
     } catch (e) {}
   }
   document.querySelectorAll('a[href*="rapidapi.com"]').forEach(function (a) { a.addEventListener('click', function () { ecCount('rapidapi_click'); }); });
