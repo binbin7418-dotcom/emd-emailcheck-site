@@ -368,6 +368,22 @@ footer{
   </section>
 
   <section class="section">
+  <!-- ============ NEXT STEP ============ -->
+  <section class="section" id="next-step">
+    <h2>Take the next step</h2>
+    <p>Use these checks in your own signup form or pipeline — get a free API key: 100 checks a month, no card required. <a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api?utm_source=email-site&amp;utm_medium=referral&amp;utm_campaign=20261209-cta" rel="noopener">Get a free API key on RapidAPI →</a></p>
+    <p>Prefer the terminal? Run the same checks from your command line with the free EmailCheck skill — the local checks need no key. <a href="https://github.com/binbin7418-dotcom/emailcheck-diagnose" rel="noopener">Install the free skill →</a></p>
+    <p>Want new free tools first? Leave your email and we will send them.</p>
+    <form class="ec-lead" data-source="free-catch-all-email-checker" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 0">
+      <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="padding:8px 10px;border:1px solid #bbb;border-radius:6px;min-width:230px">
+      <button type="submit" style="padding:8px 14px;border:0;border-radius:6px;background:#111;color:#fff;cursor:pointer">Get free tools first</button>
+      <span class="ec-lead-msg" role="status" style="font-size:14px"></span>
+    </form>
+    <script>
+    (function(){var f=document.querySelector('form.ec-lead[data-source="free-catch-all-email-checker"]');if(!f||f.dataset.bound)return;f.dataset.bound="1";f.addEventListener("submit",function(e){e.preventDefault();var m=f.querySelector(".ec-lead-msg");fetch("https://eccount.pages.dev/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:f.email.value.trim(),source:f.dataset.source})}).then(function(r){if(!r.ok)throw new Error("bad");m.textContent="Thanks \u2014 you are on the list.";f.email.value="";}).catch(function(){m.textContent="That email does not look right \u2014 please check it and try again.";});});})();
+    </script>
+  </section>
+
     <h2 class="faq-title">Frequently asked questions</h2>
     <div class="faq-list">
       <details>
