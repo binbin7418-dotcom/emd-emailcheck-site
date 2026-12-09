@@ -113,7 +113,23 @@
     <p>一次 DMARC 检查是照片、不是守卫。改 DNS、换邮件服务商、周五下午接了个营销工具——每一次都可能把记录改弱或删掉，而且坏掉时没有任何报错，冒用漏洞就这么悄悄重开。EmailCheck 的监控档每天重查订阅域名、解析汇总报告，防护一有变化或降级就发邮件提醒。监控开放前，同样的重查可通过 <a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api" rel="noopener">EmailCheck API</a> 程序化完成——本页始终免费。</p>
   </div>
 
-  <p class="le"><strong>Monitoring is planned, not yet open.</strong> Want an email when it launches? Write to wbin7419@gmail.com with the subject "DMARC monitoring" and we will notify you first. This checker is a free tool: it does not use your EmailCheck API credits.</p> <p class="lz"><strong>监控功能还在计划中、尚未上线。</strong>想在上线时第一时间收到通知？发邮件到 wbin7419@gmail.com、标题写「DMARC monitoring」，上线时优先通知你。本检查器是免费工具，不消耗你的 EmailCheck API 额度。</p> <h2><span class="no">03</span><span class="le">Questions</span><span class="lz">常见问题</span></h2>
+  <p class="le"><strong>Monitoring is planned, not yet open.</strong> Want an email when it launches? Write to wbin7419@gmail.com with the subject "DMARC monitoring" and we will notify you first. This checker is a free tool: it does not use your EmailCheck API credits.</p> <p class="lz"><strong>监控功能还在计划中、尚未上线。</strong>想在上线时第一时间收到通知？发邮件到 wbin7419@gmail.com、标题写「DMARC monitoring」，上线时优先通知你。本检查器是免费工具，不消耗你的 EmailCheck API 额度。</p>   <!-- ============ NEXT STEP ============ -->
+  <section class="section" id="next-step">
+    <h2>Take the next step</h2>
+    <p>Use these checks in your own signup form or pipeline — get a free API key: 100 checks a month, no card required. <a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api?utm_source=email-site&amp;utm_medium=referral&amp;utm_campaign=20261209-cta" rel="noopener">Get a free API key on RapidAPI →</a></p>
+    <p>Prefer the terminal? Run the same checks from your command line with the free EmailCheck skill — the local checks need no key. <a href="https://github.com/binbin7418-dotcom/emailcheck-diagnose" rel="noopener">Install the free skill →</a></p>
+    <p>Want new free tools first? Leave your email and we will send them.</p>
+    <form class="ec-lead" data-source="dmarc-checker" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 0">
+      <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="padding:8px 10px;border:1px solid #bbb;border-radius:6px;min-width:230px">
+      <button type="submit" style="padding:8px 14px;border:0;border-radius:6px;background:#111;color:#fff;cursor:pointer">Get free tools first</button>
+      <span class="ec-lead-msg" role="status" style="font-size:14px"></span>
+    </form>
+    <script>
+    (function(){var f=document.querySelector('form.ec-lead[data-source="dmarc-checker"]');if(!f||f.dataset.bound)return;f.dataset.bound="1";f.addEventListener("submit",function(e){e.preventDefault();var m=f.querySelector(".ec-lead-msg");fetch("https://eccount.pages.dev/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:f.email.value.trim(),source:f.dataset.source})}).then(function(r){if(!r.ok)throw new Error("bad");m.textContent="Thanks \u2014 you are on the list.";f.email.value="";}).catch(function(){m.textContent="That email does not look right \u2014 please check it and try again.";});});})();
+    </script>
+  </section>
+
+<h2><span class="no">03</span><span class="le">Questions</span><span class="lz">常见问题</span></h2>
   <details>
     <summary><span class="le">What is DMARC?</span><span class="lz">DMARC 是什么？</span></summary>
     <p class="le">DMARC is a DNS record that tells receiving mail servers what to do with email that claims to be from your domain but fails authentication: deliver it anyway (p=none), quarantine it (p=quarantine), or reject it (p=reject). Without DMARC, anyone can send email pretending to be your domain.</p>
