@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EmailCheck vs ZeroBounce — Email Verification APIs Compared (Depth, Price, Billing)</title>
+<meta name="description" content="EmailCheck vs ZeroBounce, side by side: ZeroBounce probes mailboxes over SMTP — $129 for 10,000 verifications, unknown results not charged. EmailCheck screens at domain level — $9 for 10,000 checks, 100 free a month — and states plainly that it does not confirm a mailbox exists. ZeroBounce prices checked October–November 2026.">
+<link rel="canonical" href="https://email.newkwlab.com/compare/emailcheck-vs-zerobounce/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="EmailCheck">
+<meta property="og:title" content="EmailCheck vs ZeroBounce — email verification compared">
+<meta property="og:description" content="Mailbox-level probing vs domain-level screening: depth, billing and price, side by side. ZeroBounce prices checked October–November 2026.">
+<meta property="og:url" content="https://email.newkwlab.com/compare/emailcheck-vs-zerobounce/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/icon-500.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://email.newkwlab.com/icon-500.png">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "EmailCheck vs ZeroBounce — email verification APIs compared",
+ "datePublished": "2026-12-10",
+ "dateModified": "2026-12-10",
+ "author": { "@type": "Organization", "name": "EmailCheck" },
+ "publisher": { "@type": "Organization", "name": "EmailCheck" },
+ "mainEntityOfPage": "https://email.newkwlab.com/compare/emailcheck-vs-zerobounce/"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How much does ZeroBounce cost for 10,000 verifications?",
+   "acceptedAnswer": { "@type": "Answer", "text": "10,000 verifications cost $129 pay-as-you-go, from ZeroBounce's pricing page, checked October–November 2026. Its ZeroBounce ONE subscription includes 10,000 verifications a month at $99 per month, or $79 per month billed annually. EmailCheck's PRO plan includes 10,000 domain-level checks for $9 per month — a different depth of check, which is the real difference behind the price gap." }
+  },
+  {
+   "@type": "Question",
+   "name": "Does EmailCheck probe mailboxes over SMTP, like ZeroBounce?",
+   "acceptedAnswer": { "@type": "Answer", "text": "No. EmailCheck checks the address and its domain — format, DNS and MX records, disposable and role-account signals, typo correction, domain age and catch-all risk — and states in every result that it does not confirm a mailbox exists. ZeroBounce's SMTP probe can reject a mailbox that does not exist at a real domain; EmailCheck cannot, and does not claim to." }
+  },
+  {
+   "@type": "Question",
+   "name": "Does ZeroBounce charge for unknown results?",
+   "acceptedAnswer": { "@type": "Answer", "text": "No. ZeroBounce does not charge for results that come back unknown (pricing page, checked October–November 2026). EmailCheck returns unknown as an explicit verdict rather than dressing it up as valid; the check itself counts as one request either way." }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I use ZeroBounce or EmailCheck?",
+   "acceptedAnswer": { "@type": "Answer", "text": "They sit at different steps of the pipeline. Use a domain-level screen where addresses arrive — signup forms, CRM imports, list intake — where the questions are whether the domain is real, disposable, a role account or a typo. Use a mailbox-level probe before a large send, where a hard bounce costs sender reputation. Many lists justify both: screen everything cheaply first, then probe the survivors." }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../../">
+      <span class="stampmark">✉</span>
+      <span><b>EmailCheck</b><small>EMAIL VERIFICATION API</small></span>
+    </a>
+    <nav>
+      <a href="../../#pricing"><span class="le">Pricing</span><span class="lz">价格</span></a>
+      <a href="../../"><span class="le">Free check</span><span class="lz">免费检查</span></a>
+      <a href="../../bulk-email-checker/"><span class="le">Bulk checker</span><span class="lz">批量检查</span></a>
+      <a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api" rel="noopener">RapidAPI</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <p class="kicker"><span class="le">Comparison · ZeroBounce prices checked October–November 2026</span><span class="lz">对比 · ZeroBounce 价格于 2026 年 10–11 月核对</span></p>
+  <h1><span class="le">EmailCheck vs ZeroBounce</span><span class="lz">EmailCheck 对比 ZeroBounce</span></h1>
+
+  <div class="answer">
+    <p class="le">ZeroBounce verifies at the mailbox level — it probes the receiving server over SMTP — and charges probing prices: $129 for 10,000 verifications. EmailCheck verifies at the domain level, does not probe mailboxes, and charges $9 for 10,000 checks. Neither is the other one done cheaper; they answer different questions. If the question is whether a specific mailbox exists, that is ZeroBounce's depth. If the question is whether an address is safe to accept at signup or import — real domain, not disposable, not a role account, not a typo — that is EmailCheck's depth, at screening prices.</p>
+    <p class="lz">ZeroBounce 做的是邮箱级验证——通过 SMTP 向收件服务器探测——价格也是探测的价格：10,000 次 $129。EmailCheck 做的是域名级验证，不探测邮箱，10,000 次 $9。两家不是同一件事谁更便宜，而是回答不同的问题。要问某个具体邮箱存不存在，那是 ZeroBounce 的深度。要问一个地址在注册或导入时能不能收——域名是真的、不是一次性的、不是角色账号、不是拼写错误——那是 EmailCheck 的深度，价格是筛查的价格。</p>
+  </div>
+
+  <h2><span class="le">The prices, in plain sentences</span><span class="lz">价格，写成明白话</span></h2>
+  <div class="le">
+    <p>ZeroBounce pay-as-you-go starts at 2,000 verifications for $39 ($0.0195 per verification). 10,000 verifications cost $129, 100,000 cost $649, and 1,000,000 cost $3,199. Signing up includes 100 free verifications a month, limited to business-domain email addresses. The ZeroBounce ONE subscription costs $99 per month ($79 per month billed annually) and includes 10,000 verifications a month. Results that come back unknown are not charged.</p>
+    <p>EmailCheck's free tier includes 100 checks per month. EmailCheck PRO costs $9 per month and includes 10,000 checks ($0.90 per 1,000). EmailCheck ULTRA costs $29 per month and includes 50,000 checks ($0.58 per 1,000). Its batch endpoint takes up to 100 addresses per call, counted as one request.</p>
+    <p class="small muted">ZeroBounce figures from zerobounce.net's official pricing page, read in October–November 2026. EmailCheck figures are its current published plans on RapidAPI; the same API is also listed on api.market.</p>
+  </div>
+  <div class="lz">
+    <p>ZeroBounce 按量付费从 2,000 次 $39 起（$0.0195/次）。10,000 次 $129，100,000 次 $649，1,000,000 次 $3,199。注册送每月 100 次免费，限企业邮箱域名。ZeroBounce ONE 订阅 $99/月（年付 $79/月），含每月 10,000 次。返回 unknown 的结果不收费。</p>
+    <p>EmailCheck 免费档每月含 100 次检查。EmailCheck PRO $9/月、含 10,000 次（$0.90/千次）。EmailCheck ULTRA $29/月、含 50,000 次（$0.58/千次）。批量端点单次最多 100 条，按一个请求计。</p>
+    <p class="small muted">ZeroBounce 数字来自其官网定价页，2026 年 10–11 月读取。EmailCheck 数字为 RapidAPI 上现行公开套餐；同一 API 也在 api.market 上架。</p>
+  </div>
+
+  <h2><span class="le">Side by side</span><span class="lz">逐项对照</span></h2>
+  <div class="le">
+  <table>
+    <tr><th></th><th>ZeroBounce</th><th>EmailCheck</th></tr>
+    <tr><td>Verification depth</td><td>Mailbox level — SMTP probe of the individual mailbox, plus a deliverability toolkit</td><td>Domain level — format, DNS/MX, disposable and role signals, typo correction, domain age, catch-all risk</td></tr>
+    <tr><td>Confirms a mailbox exists</td><td>Yes, where the server allows a probe; on catch-all servers every address is accepted, so there the question stays open</td><td>No — and every result says so</td></tr>
+    <tr><td>10,000 verifications</td><td>$129 pay-as-you-go</td><td>$9 (PRO, monthly)</td></tr>
+    <tr><td>100,000 verifications</td><td>$649 pay-as-you-go</td><td>$29 (ULTRA) includes 50,000 requests — and a batch call carries 100 addresses as one request</td></tr>
+    <tr><td>Entry pack</td><td>2,000 for $39 ($0.0195 per verification)</td><td>PRO $9 for 10,000 checks ($0.90 per 1,000)</td></tr>
+    <tr><td>Free tier</td><td>100 verifications/month at signup, business-domain email only</td><td>100 checks/month (RapidAPI BASIC)</td></tr>
+    <tr><td>Subscription</td><td>ZeroBounce ONE $99/month ($79/month billed annually), 10,000/month included</td><td>PRO $9/month · ULTRA $29/month</td></tr>
+    <tr><td>Unknown results</td><td>Not charged</td><td>Returned as an explicit unknown verdict; the check counts as one request</td></tr>
+    <tr><td>Batch billing</td><td>Per verification</td><td>Up to 100 addresses per call, counted as one request</td></tr>
+    <tr><td>Catch-all domains</td><td>Probe-based handling inside the verification suite</td><td>Catch-all risk signal (low / possible / unknown); no mailbox claim</td></tr>
+    <tr><td>Beyond verification</td><td>Deliverability toolkit around the verifier</td><td>Free CSV import preflight page; API on RapidAPI and api.market</td></tr>
+  </table>
+  </div>
+  <div class="lz">
+  <table>
+    <tr><th></th><th>ZeroBounce</th><th>EmailCheck</th></tr>
+    <tr><td>验证深度</td><td>邮箱级——对单个邮箱做 SMTP 探测，另带送达工具套件</td><td>域名级——格式、DNS/MX、一次性与角色信号、拼写纠正、域名年龄、catch-all 风险</td></tr>
+    <tr><td>确认邮箱存在</td><td>服务器允许探测时可以；catch-all 服务器对任何地址都接受，那种情况下问题仍然悬而未决</td><td>不确认——每个结果都明说</td></tr>
+    <tr><td>10,000 次</td><td>$129 按量付费</td><td>$9（PRO，月付）</td></tr>
+    <tr><td>100,000 次</td><td>$649 按量付费</td><td>$29（ULTRA）含 50,000 个请求——且批量调用一次带 100 条、按一个请求计</td></tr>
+    <tr><td>入门包</td><td>2,000 次 $39（$0.0195/次）</td><td>PRO $9 含 10,000 次（$0.90/千次）</td></tr>
+    <tr><td>免费档</td><td>注册每月 100 次，限企业邮箱域名</td><td>每月 100 次（RapidAPI BASIC）</td></tr>
+    <tr><td>订阅</td><td>ZeroBounce ONE $99/月（年付 $79/月），含 10,000 次/月</td><td>PRO $9/月 · ULTRA $29/月</td></tr>
+    <tr><td>unknown 结果</td><td>不收费</td><td>返回明确的 unknown 裁决；这次检查按一个请求计</td></tr>
+    <tr><td>批量计费</td><td>按条计</td><td>单次最多 100 条，按一个请求计</td></tr>
+    <tr><td>catch-all 域名</td><td>验证套件内按探测处理</td><td>catch-all 风险信号（low / possible / unknown）；不声称邮箱存在</td></tr>
+    <tr><td>验证之外</td><td>验证器之外的送达工具套件</td><td>免费 CSV 导入预检页；API 在 RapidAPI 与 api.market 上架</td></tr>
+  </table>
+  </div>
+
+  <h2><span class="le">Where ZeroBounce is stronger</span><span class="lz">ZeroBounce 更强的地方</span></h2>
+  <div class="le"><ul>
+    <li><strong>Mailbox-level answers.</strong> Its SMTP probe can reject a mailbox that does not exist at a real, healthy domain — exactly the group a domain-level screen passes. Before a large send, where every hard bounce costs sender reputation, that rejection is what the price buys.</li>
+    <li><strong>Unknown results are free.</strong> Probing often cannot settle an address; ZeroBounce does not charge when it cannot.</li>
+    <li><strong>More than a verifier.</strong> The deliverability toolkit around the core check covers work after verification — placement and sending health — that EmailCheck does not attempt.</li>
+    <li><strong>One-off packs.</strong> Pay-as-you-go packs starting at 2,000 verifications fit a single purchased list better than a subscription you have to remember to cancel.</li>
+  </ul></div>
+  <div class="lz"><ul>
+    <li><strong>邮箱级的答案。</strong>它的 SMTP 探测能拒掉真实健康域名下不存在的邮箱——正是域名级筛查会放过去的那一组。大发送之前，每个硬退都伤发件人信誉，买的就是这个拒。</li>
+    <li><strong>unknown 不收费。</strong>探测经常定不了一个地址；定不了，ZeroBounce 就不收钱。</li>
+    <li><strong>不止是验证器。</strong>核心检查之外的送达工具套件管验证之后的事——落箱与发送健康——EmailCheck 不做这一块。</li>
+    <li><strong>一次性买包。</strong>按量包从 2,000 次起，对单次买来的名单，比需要记得取消的订阅更顺手。</li>
+  </ul></div>
+
+  <h2><span class="le">Where EmailCheck is stronger</span><span class="lz">EmailCheck 更强的地方</span></h2>
+  <div class="le"><ul>
+    <li><strong>Screening price.</strong> $9 against $129 per 10,000. Where the question is whether the domain is real, disposable, a role account or a typo, the probe's extra depth is work you do not need yet.</li>
+    <li><strong>Batch economics.</strong> A batch call carries up to 100 addresses as one request, so list-shaped work — imports, intake queues — is priced per list, not per address.</li>
+    <li><strong>A decision in every response.</strong> A 0–100 score, a valid / risky / invalid / unknown verdict, catch-all risk and domain age, computed for you on every tier.</li>
+    <li><strong>A free preflight before the API.</strong> The <a href="../../csv-import-preflight/">CSV import preflight</a> flags conflicting duplicates and format errors locally in the browser, before any check is billed.</li>
+  </ul>
+  <p>The honest stack combines both depths: screen everything at intake with the domain-level check, then probe the survivors with a mailbox-level tool before a send that matters. Paying probe prices for addresses a $0.0009 screen would have rejected is waste; sending to a list that was only ever screened is the opposite waste.</p></div>
+  <div class="lz"><ul>
+    <li><strong>筛查的价格。</strong>10,000 次 $9 对 $129。问题只是域名真不真、是不是一次性、角色账号、拼写错误时，探测的额外深度是你暂时不需要的活。</li>
+    <li><strong>批量的账。</strong>批量调用一次带 100 条、按一个请求计，名单形态的活——导入、接入队列——按名单计价，不按条计价。</li>
+    <li><strong>每个响应都有结论。</strong>0–100 分、valid / risky / invalid / unknown 裁决、catch-all 风险和域名年龄，每一档都替你算好。</li>
+    <li><strong>API 之前有免费预检。</strong><a href="../../csv-import-preflight/">CSV 导入预检</a>在浏览器本地标出冲突重复和格式错误，在任何检查计费之前。</li>
+  </ul>
+  <p>诚实的组合是两种深度都用：入口处用域名级检查把所有地址筛一遍，重要发送之前再用邮箱级工具探测筛剩下的。为 $0.0009 的筛查就能拒掉的地址付探测价是浪费；只筛过就拿去发送，是反过来的浪费。</p></div>
+
+  <p class="small muted"><span class="le">Disclosure: EmailCheck is our product. We have not run ZeroBounce on our labeled address set, so this page claims nothing about its accuracy — it compares depth, billing and price, from ZeroBounce's public pricing page (checked October–November 2026) and our own published plans.</span><span class="lz">声明：EmailCheck 是我们的产品。我们没有拿标注地址集跑过 ZeroBounce，所以本页对它的准确率不做任何声称——只比深度、计费和价格，依据是 ZeroBounce 的公开定价页（2026 年 10–11 月核对）和我方公开套餐。</span></p>
+
+  <h2><span class="le">Questions</span><span class="lz">常见问题</span></h2>
+  <details>
+    <summary><span class="le">How much does ZeroBounce cost for 10,000 verifications?</span><span class="lz">ZeroBounce 查 10,000 次多少钱？</span></summary>
+    <p class="le">10,000 verifications cost $129 pay-as-you-go, from ZeroBounce's pricing page, checked October–November 2026. Its ZeroBounce ONE subscription includes 10,000 verifications a month at $99 per month, or $79 per month billed annually. EmailCheck's PRO plan includes 10,000 domain-level checks for $9 per month — a different depth of check, which is the real difference behind the price gap.</p>
+    <p class="lz">按量付费 10,000 次 $129，来自 ZeroBounce 定价页，2026 年 10–11 月核对。ZeroBounce ONE 订阅 $99/月（年付 $79/月），含每月 10,000 次。EmailCheck PRO $9/月含 10,000 次域名级检查——检查深度不同，这才是价差背后的真实原因。</p>
+  </details>
+  <details>
+    <summary><span class="le">Does EmailCheck probe mailboxes over SMTP, like ZeroBounce?</span><span class="lz">EmailCheck 像 ZeroBounce 一样做 SMTP 邮箱探测吗？</span></summary>
+    <p class="le">No. EmailCheck checks the address and its domain — format, DNS and MX records, disposable and role-account signals, typo correction, domain age and catch-all risk — and states in every result that it does not confirm a mailbox exists. ZeroBounce's SMTP probe can reject a mailbox that does not exist at a real domain; EmailCheck cannot, and does not claim to.</p>
+    <p class="lz">不做。EmailCheck 查地址和它的域名——格式、DNS 与 MX 记录、一次性与角色账号信号、拼写纠正、域名年龄和 catch-all 风险——并在每个结果里明说它不确认邮箱存在。ZeroBounce 的 SMTP 探测能拒掉真实域名下不存在的邮箱；EmailCheck 做不到，也不声称能做到。</p>
+  </details>
+  <details>
+    <summary><span class="le">Does ZeroBounce charge for unknown results?</span><span class="lz">ZeroBounce 对 unknown 结果收费吗？</span></summary>
+    <p class="le">No. ZeroBounce does not charge for results that come back unknown (pricing page, checked October–November 2026). EmailCheck returns unknown as an explicit verdict rather than dressing it up as valid; the check itself counts as one request either way.</p>
+    <p class="lz">不收。ZeroBounce 对返回 unknown 的结果不收费（定价页，2026 年 10–11 月核对）。EmailCheck 把 unknown 作为明确裁决返回，而不是包装成 valid；这次检查本身按一个请求计。</p>
+  </details>
+  <details>
+    <summary><span class="le">Should I use ZeroBounce or EmailCheck?</span><span class="lz">该用 ZeroBounce 还是 EmailCheck？</span></summary>
+    <p class="le">They sit at different steps of the pipeline. Use a domain-level screen where addresses arrive — signup forms, CRM imports, list intake — where the questions are whether the domain is real, disposable, a role account or a typo. Use a mailbox-level probe before a large send, where a hard bounce costs sender reputation. Many lists justify both: screen everything cheaply first, then probe the survivors.</p>
+    <p class="lz">两家在流水线的不同环节。地址进入的地方——注册表单、CRM 导入、名单接入——用域名级筛查，问题在域名真不真、是不是一次性、角色账号、拼写错误。大发送之前用邮箱级探测，那里每个硬退都伤发件人信誉。很多名单两个都值得用：先便宜地全筛一遍，再探测筛剩下的。</p>
+  </details>
+
+  <section class="tool" aria-label="Try EmailCheck">
+    <h2><span class="le">Try it on a real address</span><span class="lz">拿真实地址试一下</span></h2>
+    <p class="small muted le">Live call to the production API — the same check described on this page.</p>
+    <p class="small muted lz">实时调生产 API——就是本页说的这个检查。</p>
+    <form id="ec-form">
+      <input type="email" id="ec-email" value="newuser@gmial.com" autocomplete="off" required>
+      <button class="btn" id="ec-btn" type="submit"><span class="le">Check this address</span><span class="lz">检查这个地址</span></button>
+    </form>
+    <p class="err" id="ec-error" role="alert"></p>
+    <div class="result" id="ec-result" aria-live="polite"></div>
+  </section>
+
+  <div class="boundary">
+    <p class="le"><b>What gets checked:</b> address format, domain and MX health, disposable and role-account signals, likely typos with a correction, domain age from registration records, and catch-all risk — combined into a 0–100 score and a valid / risky / invalid / unknown verdict. No SMTP mailbox probe: whether the individual mailbox exists is outside this check, and the result says so.</p>
+    <p class="lz"><b>查什么：</b>地址格式、域名与 MX 健康、一次性与角色账号信号、疑似拼写错误及纠正建议、来自注册记录的域名年龄、catch-all 风险——合成 0–100 分与 valid / risky / invalid / unknown 裁决。不做 SMTP 邮箱探测：单个邮箱是否存在不在这个检查范围内，结果里会明说。</p>
+  </div>
+
+  <h2><span class="le">More comparisons</span><span class="lz">更多对比</span></h2>
+  <ul class="qlist">
+    <li><a href="../"><span class="le">All EmailCheck comparisons</span><span class="lz">全部对比页</span></a></li>
+    <li><a href="../emailcheck-vs-neverbounce/"><span class="le">EmailCheck vs NeverBounce</span><span class="lz">EmailCheck 对比 NeverBounce</span></a></li>
+    <li><a href="../emailcheck-vs-emailvalidation-io/"><span class="le">EmailCheck vs emailvalidation.io — 34 labeled addresses, both APIs</span><span class="lz">EmailCheck 对比 emailvalidation.io——34 个标注地址双跑</span></a></li>
+    <li><a href="../emailcheck-vs-disify/"><span class="le">EmailCheck vs Disify</span><span class="lz">EmailCheck 对比 Disify</span></a></li>
+    <li><a href="../../emailcheck-vs-reoon/"><span class="le">EmailCheck vs Reoon</span><span class="lz">EmailCheck 对比 Reoon</span></a></li>
+    <li><a href="../../zerobounce-alternatives/"><span class="le">ZeroBounce alternatives, compared on price</span><span class="lz">ZeroBounce 替代品价格对比</span></a></li>
+  </ul>
+
+  <h2><span class="le">Related questions</span><span class="lz">相关问题</span></h2>
+  <ul class="qlist">
+    <li><a href="../../questions/zerobounce-alternative/">What is a cheaper ZeroBounce alternative for email verification?</a></li>
+    <li><a href="../../questions/how-much-does-it-cost-to-verify-10000-emails/">How much should it cost to verify 10,000 emails?</a></li>
+    <li><a href="../../questions/does-email-verification-check-if-a-mailbox-exists/">What does an email verification API actually check?</a></li>
+    <li><a href="../../questions/why-do-verifiers-charge-full-price-for-unknown-results/">Why do verifiers charge full price for unknown results?</a></li>
+  </ul>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <span>EmailCheck — email verification with a 0–100 risk score. <span class="le">What the response says is what was actually checked.</span><span class="lz">响应里写的，就是实际查过的。</span></span>
+    <span><a href="../"><span class="le">Comparisons</span><span class="lz">对比</span></a> · <a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api" rel="noopener">RapidAPI</a> · <a href="../../llms.txt">llms.txt</a> · support@newkwlab.com</span>
+  </div>
+</footer>
+<script src="../../assets/app.js"></script>
+</body>
+</html>
