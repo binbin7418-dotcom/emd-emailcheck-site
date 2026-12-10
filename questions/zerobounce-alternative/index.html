@@ -63,13 +63,13 @@
   <div class="le"><p>“Email verification” covers two different operations, and comparison pages that blur them waste your money:</p>
 <ul>
 <li><strong>SMTP probing (ZeroBounce, NeverBounce, MillionVerifier, Bouncer).</strong> The verifier opens a conversation with the receiving mail server and asks about the specific address. That is why these services cost more per check — and why catch-all domains still come back “unknown”: a catch-all server accepts everything, so every address gets the same answer.</li>
-<li><strong>EmailCheck's checks.</strong> Syntax, whether the domain exists and publishes MX records, SPF/DMARC/DKIM posture, disposable-domain and role-account signals, likely typos with a concrete correction (gmial.com → gmail.com), domain age from registration records, and a graded catch-all risk signal. It is fast and cheap, and a “valid” verdict means the hard checks passed: the address is well-formed and the domain is real and routable — light signals (like a role account) only lower the score, they do not change the verdict.</li>
+<li><strong>EmailCheck's checks.</strong> Syntax, whether the domain exists and publishes MX records, SPF/<a href="../../dmarc-checker/">DMARC</a>/DKIM posture, disposable-domain and role-account signals, likely typos with a concrete correction (gmial.com → gmail.com), domain age from registration records, and a graded catch-all risk signal. It is fast and cheap, and a “valid” verdict means the hard checks passed: the address is well-formed and the domain is real and routable — light signals (like a role account) only lower the score, they do not change the verdict.</li>
 </ul>
 <p>Neither is “better” in the abstract. The question is which conclusion your workflow acts on: a signup form acts on typos, disposable addresses and dead domains — all answerable in one fast call, needed in milliseconds — while list cleaning before a big send acts on per-mailbox signals.</p></div>
   <div class="lz"><p>「邮箱验证」这个名字底下其实是两种活，把两者混为一谈的对比页只会让你多花钱：</p>
 <ul>
 <li><strong>SMTP 探测（ZeroBounce、NeverBounce、MillionVerifier、Bouncer）。</strong>验证方与收件服务器对话，逐个地址询问。代价是单价更高，而且 catch-all 域名照样只能返回「unknown」：catch-all 服务器什么都收，每个地址得到的都是同一个回答。</li>
-<li><strong>EmailCheck 的检查。</strong>格式、域名是否存在并公布 MX 记录、SPF/DMARC/DKIM 配置、一次性域名与角色账号信号、带具体纠正的拼写提示（gmial.com → gmail.com）、来自注册记录的域名年龄，以及分级的 catch-all 风险信号。它快、便宜，「valid」表示硬性检查全部通过：地址格式正确、域名真实可投递——轻微信号（如角色账号）只扣分、不改裁决。</li>
+<li><strong>EmailCheck 的检查。</strong>格式、域名是否存在并公布 MX 记录、SPF/<a href="../../dmarc-checker/">DMARC</a>/DKIM 配置、一次性域名与角色账号信号、带具体纠正的拼写提示（gmial.com → gmail.com）、来自注册记录的域名年龄，以及分级的 catch-all 风险信号。它快、便宜，「valid」表示硬性检查全部通过：地址格式正确、域名真实可投递——轻微信号（如角色账号）只扣分、不改裁决。</li>
 </ul>
 <p>抽象地说没有谁更好。关键看你的流程依据哪种结论行动：注册表单要拦的是拼写错误、一次性地址和死域名——一次快速调用就能答，还得在毫秒内给出；大发送前的名单清洗靠的则是另一类逐邮箱信号。</p></div>
   <h2><span class="le">What 10,000 checks cost (checked 2026-11-10)</span><span class="lz">10,000 次检查各要多少钱（2026-11-10 核对）</span></h2>
@@ -109,14 +109,14 @@
 <ul>
 <li><strong>Signup and checkout forms.</strong> The expensive mistakes there are typos (a suggestion rescues the signup), disposable addresses and dead domains — all answerable in one fast call, at $9 per 10,000 signups.</li>
 <li><strong>Domain risk screening.</strong> Domain age in days, authentication posture (SPF/DMARC/DKIM) and disposable/role signals are in every response — the fields a fraud or lead-quality filter actually consumes.</li>
-<li><strong>Predictable billing.</strong> A flat $9 or $29 a month with a stated quota, instead of credit packs with minimum buys and expiry clocks. The free tier (1,000/month) is enough to wire and test the integration before paying anything.</li>
+<li><strong>Predictable billing.</strong> A flat $9 or $29 a month with a stated quota, instead of credit packs with minimum buys and expiry clocks. The free tier (100/month) is enough to wire and test the integration before paying anything.</li>
 </ul>
 <p>Every EmailCheck response carries the 0–100 score and the signals behind the verdict. The two tools compose: screen with EmailCheck at input time, and run a probing verifier over the list before a big send. This page's prices are dated so you can re-check them before you decide.</p></div>
   <div class="lz"><p>当检查跑在产品内部、发生在输入当下时，买 EmailCheck：</p>
 <ul>
 <li><strong>注册与结账表单。</strong>那里最贵的错误是拼写（一条建议就救回一个注册）、一次性地址和死域名——一次快速调用全答，$9 查 10,000 个注册。</li>
 <li><strong>域名风险筛查。</strong>域名年龄（天）、认证配置（SPF/DMARC/DKIM）、一次性/角色信号都在每个响应里——正是风控和线索质量过滤器真正要吃的字段。</li>
-<li><strong>账算得清。</strong>$9 或 $29 一月的固定订阅、额度写明，不用面对起购门槛和过期时钟的 credits 包。免费档（1,000 次/月）够先把集成接好、测完再付钱。</li>
+<li><strong>账算得清。</strong>$9 或 $29 一月的固定订阅、额度写明，不用面对起购门槛和过期时钟的 credits 包。免费档（100 次/月）够先把集成接好、测完再付钱。</li>
 </ul>
 <p>EmailCheck 的每个响应都带 0–100 分和裁决背后的信号。两个工具是接力：输入当下用 EmailCheck 筛，大发送前再拿探测型工具跑一遍名单。本页价格都标了核对日期，决定前你可以自己再核一遍。</p></div>
 
@@ -143,6 +143,8 @@
     <li><a href="../how-much-does-it-cost-to-verify-10000-emails/">How much should it cost to verify 10,000 emails?</a></li>
     <li><a href="../does-email-verification-check-if-a-mailbox-exists/">What does an email verification API actually check?</a></li>
     <li><a href="../../compare/emailcheck-vs-disify/">EmailCheck vs Disify — email verification APIs compared</a></li>
+    <li><a href="../../compare/emailcheck-vs-zerobounce/">EmailCheck vs ZeroBounce — price and depth compared</a></li>
+    <li><a href="../../zerobounce-alternatives/">ZeroBounce alternatives, compared on price</a></li>
   </ul>
 </main>
 
