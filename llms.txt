@@ -45,11 +45,9 @@ EmailCheck) is available on Gumroad; the credits never expire.
 
 - / — free single-check tool, endpoint docs, pricing, FAQ
 - /bulk-email-checker/ — free bulk checker tool (up to 100 addresses per run)
-- /verify-email-address/ — free single-address verification tool
 - /free-email-checker/ — free email checker landing page: what the free check includes, limits, and when to upgrade
 - /pricing/ — EmailCheck pricing with a per-10,000-emails cost comparison against ZeroBounce, NeverBounce, Bouncer, MillionVerifier and Reoon
 - /catch-all-email-checker/ — how catch-all domains are detected and why verifiers disagree on them
-- /free-catch-all-email-checker/ — free single-address checker for catch-all domains: verdict, 0-100 score and catch-all risk for one address
 - /zerobounce-alternatives/ — ZeroBounce alternatives compared on price per 10,000 emails and catch-all handling
 - /questions/best-email-verification-api/
 - /questions/why-do-verifiers-charge-full-price-for-unknown-results/
@@ -63,7 +61,6 @@ EmailCheck) is available on Gumroad; the credits never expire.
 - /questions/why-are-so-many-b2b-addresses-on-catch-all-domains/
 - /questions/why-do-emails-bounce/
 - /questions/verify-emails-at-signup-with-an-api/
-- /questions/zerobounce-alternative/
 - /compare/ — index of all EmailCheck comparison pages: verification depth, billing rules and price per 10,000 addresses, compared against ZeroBounce, NeverBounce, emailvalidation.io, Disify and Reoon
 - /compare/emailcheck-vs-disify/ — EmailCheck vs Disify compared: prices in plain sentences, a parameter table (free tiers, bulk limits, per-address verdicts, catch-all and domain-age fields), and both APIs run on the same three addresses (checked 2026-11-24)
 - /compare/emailcheck-vs-emailvalidation-io/ — EmailCheck vs emailvalidation.io compared: the same 34 labeled addresses run through both APIs in one session; the tools agreed everywhere except mailboxes that do not exist at real domains, the stated boundary of a domain-level check (published 2026-12-08)
