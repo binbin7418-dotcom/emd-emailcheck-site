@@ -991,8 +991,8 @@ noscript .js-only{display:none;}
         /div>
     </div>
 
-    <p class="hero-foot le">Free tier: 100 checks a month on RapidAPI, no card required.</p>
-    <p class="hero-foot lz">免费档：RapidAPI 每月 100 次，不需要信用卡。</p>
+    <p class="hero-foot le">Free tier: 100 checks a month on RapidAPI, no card required. Failed checks don't count against your quota.</p>
+    <p class="hero-foot lz">免费档：RapidAPI 每月 100 次，不需要信用卡。检查失败不扣额度。</p>
   </div>
 </section>
 
@@ -1240,7 +1240,21 @@ noscript .js-only{display:none;}
   var errEl = document.getElementById('ec-error');
   var resultEl = document.getElementById('ec-result');
 
-  function renderResult(data){
+  function buildReport(email, data){
+    var lines = ['## Email check: ' + email, '',
+      '- Verdict: **' + ((data && data.verdict) || 'unknown') + '**',
+      '- Score: ' + (data && data.score != null ? data.score + ' / 100' : '—')];
+    if (data && data.suggestion) lines.push('- Suggestion: ' + data.suggestion);
+    if (data && data.checks && data.checks.nullMx) lines.push('- Null MX: this domain declares that it accepts no mail');
+    if (data && data.checks && data.checks.implicitMx) lines.push('- No MX records: delivery falls back to the domain address records (implicit MX)');
+    if (data && data.catchAllRisk) lines.push('- Catch-all risk: ' + data.catchAllRisk);
+    if (data && data.domainAgeDays != null) lines.push('- Domain age: ' + data.domainAgeDays + ' days (RDAP)');
+    lines.push('- Checked: ' + new Date().toISOString(), '',
+      'Checked with EmailCheck — https://email.newkwlab.com/?utm_source=report&utm_medium=referral&utm_campaign=copy-report');
+    return lines.join('\n');
+  }
+
+  function renderResult(data, email){
     var verdict = (data && data.verdict) || 'unknown';
     var cls = verdict === 'valid' ? 'valid' : (verdict === 'invalid' ? 'invalid' : 'risky');
     var html = '<div class="result-card ' + cls + '">' +
@@ -1252,8 +1266,28 @@ noscript .js-only{display:none;}
       (data.checks && data.checks.implicitMx ? '<li>no MX records: delivery falls back to the domain\u2019s address records (implicit MX)</li>' : '') +
       (data.catchAllRisk ? '<li>catch-all risk: ' + data.catchAllRisk + '</li>' : '') +
       (data.domainAgeDays != null ? '<li>domain age: ' + data.domainAgeDays + ' days (RDAP)</li>' : '') +
-      '</ul></div>';
+      '</ul>' +
+      '<button class="btn btn-secondary" type="button" id="ec-copy-report" style="margin-top:10px;">Copy report (Markdown)</button>' +
+      '</div>';
     resultEl.innerHTML = html;
+    var copyBtn = document.getElementById('ec-copy-report');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function(){
+        var report = buildReport(email || '', data);
+        function done(){ copyBtn.textContent = 'Copied \u2713'; setTimeout(function(){ copyBtn.textContent = 'Copy report (Markdown)'; }, 2000); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(report).then(done).catch(function(){ fallbackCopy(report); done(); });
+        } else { fallbackCopy(report); done(); }
+      });
+    }
+  }
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
   }
 
   if (form) {
@@ -1276,7 +1310,7 @@ noscript .js-only{display:none;}
       var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 5000) : null;
       fetch(ENDPOINT, ctl ? { signal: ctl.signal } : undefined)
         .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-        .then(function(data){ renderResult(data); if (data && data.verdict && !data.error) { ecCount('check'); if (data.rdapStatus === 'timeout' || data.rdapStatus === 'unavailable') ecCount('timeout'); } })
+        .then(function(data){ renderResult(data, email); if (data && data.verdict && !data.error) { ecCount('check'); if (data.rdapStatus === 'timeout' || data.rdapStatus === 'unavailable') ecCount('timeout'); } })
         .catch(function(err){
           if (err && err.name === 'AbortError') { errEl.textContent = 'The check timed out after 5 seconds — treat this address as unknown, not invalid, and let the signup continue.'; }
           else { errEl.textContent = 'Could not reach the checker right now — please try again.'; }
