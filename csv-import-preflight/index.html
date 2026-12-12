@@ -498,9 +498,31 @@ function preflight(text) {
   if (data.length > PREFLIGHT_LIMITS.maxRows) {
     return { error: 'too_many_rows', message: 'The file has ' + data.length + ' data rows; the limit is ' + PREFLIGHT_LIMITS.maxRows + '.' };
   }
-  var emailIdx = -1;
+  // Pick the email column by header quality, not by first match: exports often
+  // carry "Email Status" (or "Email Verification Status") BEFORE "Email", and
+  // keying by the status column flags every row malformed and empties the
+  // cleaned export. Exact names win; status-like headers never qualify on
+  // their own; ties break toward the column whose values look like addresses.
+  function emailHeaderScore(h) {
+    var norm = h.toLowerCase().replace(/[\s_-]+/g, '');
+    if (norm === 'email' || norm === 'emailaddress') { return 100; }
+    if (norm === 'mail' || norm === 'e-mail') { return 90; }
+    if (!/e-?mail/i.test(h)) { return -1; }
+    if (/(status|state|valid|verif|opt-?in|opt-?out|subscri|confirm|bounce|deliverab|score|result)/i.test(h)) { return -1; }
+    if (/address/i.test(h)) { return 80; }
+    return 50; // e.g. "Work Email", "Contact Email"
+  }
+  var emailIdx = -1, emailScore = -1, emailMatches = -1;
   header.forEach(function (h, idx) {
-    if (emailIdx < 0 && /e-?mail/i.test(h)) { emailIdx = idx; }
+    var score = emailHeaderScore(h);
+    if (score < 0) { return; }
+    var matches = 0;
+    data.forEach(function (r) {
+      if (idx < r.length && EMAIL_RE.test(String(r[idx]).trim())) { matches++; }
+    });
+    if (score > emailScore || (score === emailScore && matches > emailMatches)) {
+      emailIdx = idx; emailScore = score; emailMatches = matches;
+    }
   });
   if (emailIdx < 0) {
     return { error: 'no_email_column', message: 'No email column found. The preflight keys records by the email column — rename the header to "Email" and try again.' };
@@ -605,6 +627,7 @@ function preflight(text) {
     // Raw material for the cleaned export: header + parsed data rows as-is,
     // plus per-group member detail for the winner picker.
     header: header,
+    emailIdx: emailIdx,
     data: data,
     groupDetails: groupDetails
   };
@@ -725,9 +748,10 @@ if (typeof module !== 'undefined' && module.exports) {
 
   var currentResult = null;
   var picks = {}; // conflict group id -> winning dataIndex, chosen by the user
+  var runSeq = 0; // bumped on every new list; stale async reads check it
 
   function showError(msg) { errorBox.textContent = msg; errorBox.style.display = 'block'; }
-  function clearAll() { errorBox.style.display = 'none'; errorBox.textContent = ''; warnBox.style.display = 'none'; warnBox.textContent = ''; result.innerHTML = ''; currentResult = null; picks = {}; }
+  function clearAll() { runSeq++; errorBox.style.display = 'none'; errorBox.textContent = ''; warnBox.style.display = 'none'; warnBox.textContent = ''; result.innerHTML = ''; currentResult = null; picks = {}; }
 
   function updatePickStatus() {
     var el = document.getElementById('pf-pick-status');
@@ -794,6 +818,7 @@ if (typeof module !== 'undefined' && module.exports) {
     var dl = document.getElementById('pf-download');
     if (dl) {
       dl.addEventListener('click', function () {
+        if (currentResult !== r) { return; } // superseded by a newer list
         var blob = new Blob([buildReport(r)], { type: 'text/csv;charset=utf-8' });
         var a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
@@ -812,6 +837,7 @@ if (typeof module !== 'undefined' && module.exports) {
     var cleanBtn = document.getElementById('pf-clean-download');
     if (cleanBtn) {
       cleanBtn.addEventListener('click', function () {
+        if (!currentResult || currentResult !== r) { return; }
         var out = buildCleanedCsv(currentResult, picks);
         var blob = new Blob([out.csv], { type: 'text/csv;charset=utf-8' });
         var a = document.createElement('a');
@@ -848,11 +874,13 @@ if (typeof module !== 'undefined' && module.exports) {
       showError('That file is ' + (file.size / 1048576).toFixed(1) + ' MB — the preflight limit is 3 MB. Split the export and run each part.');
       return;
     }
+    var seq = runSeq;
     file.arrayBuffer().then(function (buf) {
+      if (seq !== runSeq) { return; } // a newer list superseded this file
       var dec = decodeBytes(buf);
       if (dec.error === 'too_big') { showError('That file is over the 3 MB limit. Split the export and run each part.'); return; }
       runText(dec.text, dec.fellBack, file.name);
-    }).catch(function () { showError('Could not read that file. Try exporting the list as CSV again.'); });
+    }).catch(function () { if (seq === runSeq) { showError('Could not read that file. Try exporting the list as CSV again.'); } });
   }
 
   input.addEventListener('change', function () { runFile(input.files[0]); });
