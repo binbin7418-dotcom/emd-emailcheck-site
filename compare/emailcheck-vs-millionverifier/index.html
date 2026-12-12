@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EmailCheck vs MillionVerifier — Email Verification Compared (Price, Billing, Depth)</title>
+<meta name="description" content="EmailCheck vs MillionVerifier, side by side: MillionVerifier probes mailboxes over SMTP and sells credit packs — $39 for 10,000 credits that never expire, risky results not charged. EmailCheck screens at domain level — $9 for 10,000 checks, 100 free a month, batch calls of 100 counted as one request — and states plainly that it does not confirm a mailbox exists. MillionVerifier prices checked December 2026.">
+<link rel="canonical" href="https://email.newkwlab.com/compare/emailcheck-vs-millionverifier/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="EmailCheck">
+<meta property="og:title" content="EmailCheck vs MillionVerifier — email verification compared">
+<meta property="og:description" content="Mailbox-level credit packs vs domain-level screening: depth, billing and price, side by side. MillionVerifier prices checked December 2026.">
+<meta property="og:url" content="https://email.newkwlab.com/compare/emailcheck-vs-millionverifier/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/icon-500.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://email.newkwlab.com/icon-500.png">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "EmailCheck vs MillionVerifier — email verification compared",
+ "datePublished": "2026-12-12",
+ "dateModified": "2026-12-12",
+ "author": { "@type": "Organization", "name": "EmailCheck" },
+ "publisher": { "@type": "Organization", "name": "EmailCheck" },
+ "mainEntityOfPage": "https://email.newkwlab.com/compare/emailcheck-vs-millionverifier/"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How much does MillionVerifier cost for 10,000 verifications?",
+   "acceptedAnswer": { "@type": "Answer", "text": "MillionVerifier's smallest pack is 10,000 credits for $39 ($0.0039 per credit), from millionverifier.com, checked December 2026. Credits never expire, and new accounts get 100 free credits. EmailCheck's PRO plan includes 10,000 domain-level checks for $9 per month — a shallower check at a lower price, which is the real difference behind the gap." }
+  },
+  {
+   "@type": "Question",
+   "name": "Does MillionVerifier charge for unknown or catch-all results?",
+   "acceptedAnswer": { "@type": "Answer", "text": "No. MillionVerifier states that you pay only for good and bad emails, not for risky ones — unknown and unresolved catch-all results are not charged. EmailCheck returns unknown as an explicit verdict rather than dressing it up as valid; the check itself counts as one request either way, and a batch call carries up to 100 addresses as one request." }
+  },
+  {
+   "@type": "Question",
+   "name": "Does EmailCheck probe mailboxes over SMTP, like MillionVerifier?",
+   "acceptedAnswer": { "@type": "Answer", "text": "No. EmailCheck checks the address and its domain — format, DNS and MX records, disposable and role-account signals, typo correction, domain age and catch-all risk, combined into a 0-100 score — and states in every result that it does not confirm a mailbox exists. MillionVerifier's SMTP test can reject a mailbox that does not exist at a real domain; EmailCheck cannot, and does not claim to." }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I use MillionVerifier or EmailCheck?",
+   "acceptedAnswer": { "@type": "Answer", "text": "They sit at different steps of the pipeline. Use a domain-level screen where addresses arrive — signup forms, CRM imports, list intake — where the questions are whether the domain is real, disposable, a role account or a typo. Use a mailbox-level probe before a large send, where a hard bounce costs sender reputation; MillionVerifier's never-expiring packs suit occasional large cleans. Many lists justify both: screen everything cheaply first, then probe the survivors." }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../../">
+      <span class="stampmark">✉</span>
+      <span><b>EmailCheck</b><small>EMAIL VERIFICATION API</small></span>
+    </a>
+    <nav>
+      <a href="../../#pricing"><span class="le">Pricing</span><span class="lz">价格</span></a>
+      <a href="../../"><span class="le">Free check</span><span class="lz">免费检查</span></a>
+      <a href="../../bulk-email-checker/"><span class="le">Bulk checker</span><span class="lz">批量检查</span></a>
+      <a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api" rel="noopener">RapidAPI</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <p class="kicker"><span class="le">Comparison · MillionVerifier prices checked December 2026</span><span class="lz">对比 · MillionVerifier 价格于 2026 年 12 月核对</span></p>
+  <h1><span class="le">EmailCheck vs MillionVerifier</span><span class="lz">EmailCheck 对比 MillionVerifier</span></h1>
+
+  <div class="answer">
+    <p class="le">MillionVerifier verifies at the mailbox level — its documented chain ends in an SMTP test of the individual mailbox — and sells that depth as credit packs: $39 for 10,000 credits, credits that never expire, and no charge for risky results it cannot settle. EmailCheck verifies at the domain level, does not probe mailboxes, and charges $9 for 10,000 checks. MillionVerifier is one of the cheapest ways to probe a large list; EmailCheck is cheaper still because it answers a shallower question. If the question is whether a specific mailbox exists, that is MillionVerifier's depth. If the question is whether an address is safe to accept at signup or import — real domain, not disposable, not a role account, not a typo — that is EmailCheck's depth, at screening prices.</p>
+    <p class="lz">MillionVerifier 做的是邮箱级验证——其公开的检查链最后一步是对单个邮箱做 SMTP 测试——这种深度以积分包出售：10,000 积分 $39，积分永不过期，定不了的 risky 结果不收费。EmailCheck 做的是域名级验证，不探测邮箱，10,000 次 $9。MillionVerifier 是探测大名单最便宜的方式之一；EmailCheck 更便宜，是因为它回答的问题更浅。要问某个具体邮箱存不存在，那是 MillionVerifier 的深度。要问一个地址在注册或导入时能不能收——域名是真的、不是一次性的、不是角色账号、不是拼写错误——那是 EmailCheck 的深度，价格是筛查的价格。</p>
+  </div>
+
+  <h2><span class="le">The prices, in plain sentences</span><span class="lz">价格，写成明白话</span></h2>
+  <div class="le">
+    <p>MillionVerifier sells one-time credit packs, not a subscription. The smallest pack is 10,000 credits for $39 ($0.0039 per credit); larger published packs run 50,000 credits for $89, 100,000 for $149 and 1,000,000 for $449. Credits never expire. New accounts get 100 free credits. You pay only for good and bad results — risky results, meaning unknown and unresolved catch-all addresses, are not charged. MillionVerifier also states a refund guarantee: a hard bounce rate above 4% after cleaning earns a refund of the last payment.</p>
+    <p>EmailCheck's free tier includes 100 checks per month. EmailCheck PRO costs $9 per month and includes 10,000 checks ($0.90 per 1,000). EmailCheck ULTRA costs $29 per month and includes 50,000 checks ($0.58 per 1,000). Its batch endpoint takes up to 100 addresses per call, counted as one request — so a 10,000-address list screened in batches is 100 requests, not 10,000.</p>
+    <p class="small muted">MillionVerifier figures from millionverifier.com, read in December 2026 (pack ladder as published October–November 2026). EmailCheck figures are its current published plans on RapidAPI; the same API is also listed on api.market.</p>
+  </div>
+  <div class="lz">
+    <p>MillionVerifier 卖的是一次性积分包，不是订阅。最小的包是 10,000 积分 $39（$0.0039/积分）；更大的公开包有 50,000 积分 $89、100,000 积分 $149、1,000,000 积分 $449。积分永不过期。新账号送 100 免费积分。只为 good 和 bad 结果付费——risky 结果，也就是 unknown 和未解决的 catch-all 地址，不收费。MillionVerifier 还公开了退款保证：清洗后硬退率高于 4%，退最后一笔付款。</p>
+    <p>EmailCheck 免费档每月含 100 次检查。EmailCheck PRO $9/月、含 10,000 次（$0.90/千次）。EmailCheck ULTRA $29/月、含 50,000 次（$0.58/千次）。批量端点单次最多 100 条，按一个请求计——所以一份 10,000 条的名单用批量筛，是 100 个请求，不是 10,000 个。</p>
+    <p class="small muted">MillionVerifier 数字来自其官网，2026 年 12 月读取（积分包阶梯为 2026 年 10–11 月公开口径）。EmailCheck 数字为 RapidAPI 上现行公开套餐；同一 API 也在 api.market 上架。</p>
+  </div>
+
+  <h2><span class="le">Side by side</span><span class="lz">逐项对照</span></h2>
+  <div class="le">
+  <table>
+    <tr><th></th><th>MillionVerifier</th><th>EmailCheck</th></tr>
+    <tr><td>Verification depth</td><td>Mailbox level — syntax, domain and MX checks, then an SMTP test of the individual mailbox</td><td>Domain level — format, DNS/MX, disposable and role signals, typo correction, domain age, catch-all risk</td></tr>
+    <tr><td>Confirms a mailbox exists</td><td>Yes, where the server allows a probe; on catch-all servers every address is accepted, so there the question stays open</td><td>No — and every result says so</td></tr>
+    <tr><td>10,000 verifications</td><td>$39 (smallest pack, one-time)</td><td>$9 (PRO, monthly)</td></tr>
+    <tr><td>50,000 verifications</td><td>$89 credit pack</td><td>$29 (ULTRA, monthly) includes 50,000 requests — and a batch call carries 100 addresses as one request</td></tr>
+    <tr><td>Smallest purchase</td><td>10,000 credits for $39 — nothing smaller is sold</td><td>PRO $9 for 10,000 checks; free tier below that</td></tr>
+    <tr><td>Free tier</td><td>100 free credits for a new account</td><td>100 checks/month, every month (RapidAPI BASIC)</td></tr>
+    <tr><td>Billing model</td><td>One-time credit packs; credits never expire</td><td>Monthly subscription; unused requests do not roll over</td></tr>
+    <tr><td>Unknown / risky results</td><td>Not charged — only good and bad results consume credits</td><td>Returned as an explicit unknown verdict; the check counts as one request</td></tr>
+    <tr><td>Batch billing</td><td>Per address verified</td><td>Up to 100 addresses per call, counted as one request</td></tr>
+    <tr><td>Catch-all domains</td><td>Reported as risky when unresolved, and not charged</td><td>Catch-all risk signal (low / possible / unknown); no mailbox claim</td></tr>
+    <tr><td>Beyond verification</td><td>Bulk list cleaning, real-time API, daily re-cleaning (EverClean)</td><td>Free CSV import preflight page; API on RapidAPI and api.market</td></tr>
+  </table>
+  </div>
+  <div class="lz">
+  <table>
+    <tr><th></th><th>MillionVerifier</th><th>EmailCheck</th></tr>
+    <tr><td>验证深度</td><td>邮箱级——格式、域名与 MX 检查之后，对单个邮箱做 SMTP 测试</td><td>域名级——格式、DNS/MX、一次性与角色信号、拼写纠正、域名年龄、catch-all 风险</td></tr>
+    <tr><td>确认邮箱存在</td><td>服务器允许探测时可以；catch-all 服务器对任何地址都接受，那种情况下问题仍然悬而未决</td><td>不确认——每个结果都明说</td></tr>
+    <tr><td>10,000 次</td><td>$39（最小积分包，一次性）</td><td>$9（PRO，月付）</td></tr>
+    <tr><td>50,000 次</td><td>$89 积分包</td><td>$29（ULTRA，月付）含 50,000 个请求——且批量调用一次带 100 条、按一个请求计</td></tr>
+    <tr><td>最小购买</td><td>10,000 积分 $39——没有更小的包</td><td>PRO $9 含 10,000 次；之下有免费档</td></tr>
+    <tr><td>免费档</td><td>新账号 100 免费积分</td><td>每月 100 次，每月都有（RapidAPI BASIC）</td></tr>
+    <tr><td>计费模式</td><td>一次性积分包；积分永不过期</td><td>月订阅；未用完的请求不结转</td></tr>
+    <tr><td>unknown / risky 结果</td><td>不收费——只有 good 和 bad 结果消耗积分</td><td>返回明确的 unknown 裁决；这次检查按一个请求计</td></tr>
+    <tr><td>批量计费</td><td>按条计</td><td>单次最多 100 条，按一个请求计</td></tr>
+    <tr><td>catch-all 域名</td><td>未解决时报 risky，且不收费</td><td>catch-all 风险信号（low / possible / unknown）；不声称邮箱存在</td></tr>
+    <tr><td>验证之外</td><td>批量名单清洗、实时 API、每日自动复洗（EverClean）</td><td>免费 CSV 导入预检页；API 在 RapidAPI 与 api.market 上架</td></tr>
+  </table>
+  </div>
+
+  <h2><span class="le">Where MillionVerifier is stronger</span><span class="lz">MillionVerifier 更强的地方</span></h2>
+  <div class="le"><ul>
+    <li><strong>Mailbox-level answers at bulk prices.</strong> Its SMTP test can reject a mailbox that does not exist at a real, healthy domain — exactly the group a domain-level screen passes — and $0.0039 per credit is cheap for that depth. Before a large send, where every hard bounce costs sender reputation, that rejection is what the price buys.</li>
+    <li><strong>Risky results are free.</strong> Probing often cannot settle an address, especially on catch-all domains; MillionVerifier charges only for the addresses it settles.</li>
+    <li><strong>Credits never expire.</strong> A pack bought for one campaign is still there for the next, which suits occasional large cleans better than a subscription.</li>
+    <li><strong>A stated bounce guarantee.</strong> A hard bounce rate above 4% after cleaning earns a refund of the last payment, in writing on its own site.</li>
+  </ul></div>
+  <div class="lz"><ul>
+    <li><strong>批量价格的邮箱级答案。</strong>它的 SMTP 测试能拒掉真实健康域名下不存在的邮箱——正是域名级筛查会放过去的那一组——而 $0.0039/积分对这种深度很便宜。大发送之前，每个硬退都伤发件人信誉，买的就是这个拒。</li>
+    <li><strong>risky 结果免费。</strong>探测经常定不了一个地址，catch-all 域名上尤其如此；MillionVerifier 只为定下来的地址收费。</li>
+    <li><strong>积分永不过期。</strong>为一次活动买的包，下次还在，比订阅更适合偶发的大清洗。</li>
+    <li><strong>写明的退信保证。</strong>清洗后硬退率高于 4% 就退最后一笔付款，白纸黑字写在它自己站上。</li>
+  </ul></div>
+
+  <h2><span class="le">Where EmailCheck is stronger</span><span class="lz">EmailCheck 更强的地方</span></h2>
+  <div class="le"><ul>
+    <li><strong>Screening price.</strong> $9 against $39 per 10,000 — and the batch endpoint counts 100 addresses as one request, so list-shaped screening costs a fraction of per-address pricing. Where the question is whether the domain is real, disposable, a role account or a typo, the probe's extra depth is work you do not need yet.</li>
+    <li><strong>No minimum pack.</strong> MillionVerifier sells nothing below 10,000 credits. A signup form or a few hundred imports a month fits EmailCheck's free 100 checks a month, then PRO at $9 — no $39 pack to buy up front.</li>
+    <li><strong>A decision in every response.</strong> A 0–100 score, a valid / risky / invalid / unknown verdict, catch-all risk and domain age, computed for you on every tier.</li>
+    <li><strong>A free preflight before the API.</strong> The <a href="../../csv-import-preflight/">CSV import preflight</a> flags conflicting duplicates and format errors locally in the browser, before any check is billed.</li>
+  </ul>
+  <p>The honest stack combines both depths: screen everything at intake with the domain-level check, then probe the survivors with a mailbox-level tool before a send that matters. Paying probe prices for addresses a screening pass would have rejected is waste; sending to a list that was only ever screened is the opposite waste.</p></div>
+  <div class="lz"><ul>
+    <li><strong>筛查的价格。</strong>10,000 次 $9 对 $39——且批量端点 100 条按一个请求计，名单形态的筛查只是按条计价的一个零头。问题只是域名真不真、是不是一次性、角色账号、拼写错误时，探测的额外深度是你暂时不需要的活。</li>
+    <li><strong>没有最小包。</strong>MillionVerifier 不卖 10,000 积分以下的包。注册表单或每月几百条导入，用 EmailCheck 每月免费 100 次就够，再往上 PRO $9——不用先掏 $39 买包。</li>
+    <li><strong>每个响应都有结论。</strong>0–100 分、valid / risky / invalid / unknown 裁决、catch-all 风险和域名年龄，每一档都替你算好。</li>
+    <li><strong>API 之前有免费预检。</strong><a href="../../csv-import-preflight/">CSV 导入预检</a>在浏览器本地标出冲突重复和格式错误，在任何检查计费之前。</li>
+  </ul>
+  <p>诚实的组合是两种深度都用：入口处用域名级检查把所有地址筛一遍，重要发送之前再用邮箱级工具探测筛剩下的。为筛查就能拒掉的地址付探测价是浪费；只筛过就拿去发送，是反过来的浪费。</p></div>
+
+  <p class="small muted"><span class="le">Disclosure: EmailCheck is our product. We have not run MillionVerifier on our labeled address set, so this page claims nothing about its accuracy — it compares depth, billing and price, from MillionVerifier's public site (checked December 2026) and our own published plans.</span><span class="lz">声明：EmailCheck 是我们的产品。我们没有拿标注地址集跑过 MillionVerifier，所以本页对它的准确率不做任何声称——只比深度、计费和价格，依据是 MillionVerifier 的公开站点（2026 年 12 月核对）和我方公开套餐。</span></p>
+
+  <h2><span class="le">Questions</span><span class="lz">常见问题</span></h2>
+  <details>
+    <summary><span class="le">How much does MillionVerifier cost for 10,000 verifications?</span><span class="lz">MillionVerifier 查 10,000 次多少钱？</span></summary>
+    <p class="le">MillionVerifier's smallest pack is 10,000 credits for $39 ($0.0039 per credit), from millionverifier.com, checked December 2026. Credits never expire, and new accounts get 100 free credits. EmailCheck's PRO plan includes 10,000 domain-level checks for $9 per month — a shallower check at a lower price, which is the real difference behind the gap.</p>
+    <p class="lz">MillionVerifier 最小的包是 10,000 积分 $39（$0.0039/积分），来自其官网，2026 年 12 月核对。积分永不过期，新账号送 100 免费积分。EmailCheck PRO $9/月含 10,000 次域名级检查——检查更浅、价格更低，这才是价差背后的真实原因。</p>
+  </details>
+  <details>
+    <summary><span class="le">Does MillionVerifier charge for unknown or catch-all results?</span><span class="lz">MillionVerifier 对 unknown 或 catch-all 结果收费吗？</span></summary>
+    <p class="le">No. MillionVerifier states that you pay only for good and bad emails, not for risky ones — unknown and unresolved catch-all results are not charged. EmailCheck returns unknown as an explicit verdict rather than dressing it up as valid; the check itself counts as one request either way, and a batch call carries up to 100 addresses as one request.</p>
+    <p class="lz">不收。MillionVerifier 明说只为 good 和 bad 邮件付费，不为 risky 付费——unknown 和未解决的 catch-all 结果不收费。EmailCheck 把 unknown 作为明确裁决返回，而不是包装成 valid；这次检查本身按一个请求计，且批量调用一次带 100 条、按一个请求计。</p>
+  </details>
+  <details>
+    <summary><span class="le">Does EmailCheck probe mailboxes over SMTP, like MillionVerifier?</span><span class="lz">EmailCheck 像 MillionVerifier 一样做 SMTP 邮箱探测吗？</span></summary>
+    <p class="le">No. EmailCheck checks the address and its domain — format, DNS and MX records, disposable and role-account signals, typo correction, domain age and catch-all risk, combined into a 0–100 score — and states in every result that it does not confirm a mailbox exists. MillionVerifier's SMTP test can reject a mailbox that does not exist at a real domain; EmailCheck cannot, and does not claim to.</p>
+    <p class="lz">不做。EmailCheck 查地址和它的域名——格式、DNS 与 MX 记录、一次性与角色账号信号、拼写纠正、域名年龄和 catch-all 风险，合成 0–100 分——并在每个结果里明说它不确认邮箱存在。MillionVerifier 的 SMTP 测试能拒掉真实域名下不存在的邮箱；EmailCheck 做不到，也不声称能做到。</p>
+  </details>
+  <details>
+    <summary><span class="le">Should I use MillionVerifier or EmailCheck?</span><span class="lz">该用 MillionVerifier 还是 EmailCheck？</span></summary>
+    <p class="le">They sit at different steps of the pipeline. Use a domain-level screen where addresses arrive — signup forms, CRM imports, list intake — where the questions are whether the domain is real, disposable, a role account or a typo. Use a mailbox-level probe before a large send, where a hard bounce costs sender reputation; MillionVerifier's never-expiring packs suit occasional large cleans. Many lists justify both: screen everything cheaply first, then probe the survivors.</p>
+    <p class="lz">两家在流水线的不同环节。地址进入的地方——注册表单、CRM 导入、名单接入——用域名级筛查，问题在域名真不真、是不是一次性、角色账号、拼写错误。大发送之前用邮箱级探测，那里每个硬退都伤发件人信誉；MillionVerifier 永不过期的积分包适合偶发的大清洗。很多名单两个都值得用：先便宜地全筛一遍，再探测筛剩下的。</p>
+  </details>
+
+  <section class="tool" aria-label="Try EmailCheck">
+    <h2><span class="le">Try it on a real address</span><span class="lz">拿真实地址试一下</span></h2>
+    <p class="small muted le">Live call to the production API — the same check described on this page.</p>
+    <p class="small muted lz">实时调生产 API——就是本页说的这个检查。</p>
+    <form id="ec-form">
+      <input type="email" id="ec-email" value="newuser@gmial.com" autocomplete="off" required>
+      <button class="btn" id="ec-btn" type="submit"><span class="le">Check this address</span><span class="lz">检查这个地址</span></button>
+    </form>
+    <p class="err" id="ec-error" role="alert"></p>
+    <div class="result" id="ec-result" aria-live="polite"></div>
+  </section>
+
+  <div class="boundary">
+    <p class="le"><b>What gets checked:</b> address format, domain and MX health, disposable and role-account signals, likely typos with a correction, domain age from registration records, and catch-all risk — combined into a 0–100 score and a valid / risky / invalid / unknown verdict. No SMTP mailbox probe: whether the individual mailbox exists is outside this check, and the result says so.</p>
+    <p class="lz"><b>查什么：</b>地址格式、域名与 MX 健康、一次性与角色账号信号、疑似拼写错误及纠正建议、来自注册记录的域名年龄、catch-all 风险——合成 0–100 分与 valid / risky / invalid / unknown 裁决。不做 SMTP 邮箱探测：单个邮箱是否存在不在这个检查范围内，结果里会明说。</p>
+  </div>
+
+  <h2><span class="le">More comparisons</span><span class="lz">更多对比</span></h2>
+  <ul class="qlist">
+    <li><a href="../"><span class="le">All EmailCheck comparisons</span><span class="lz">全部对比页</span></a></li>
+    <li><a href="../emailcheck-vs-zerobounce/"><span class="le">EmailCheck vs ZeroBounce</span><span class="lz">EmailCheck 对比 ZeroBounce</span></a></li>
+    <li><a href="../emailcheck-vs-neverbounce/"><span class="le">EmailCheck vs NeverBounce</span><span class="lz">EmailCheck 对比 NeverBounce</span></a></li>
+    <li><a href="../emailcheck-vs-emailvalidation-io/"><span class="le">EmailCheck vs emailvalidation.io — 34 labeled addresses, both APIs</span><span class="lz">EmailCheck 对比 emailvalidation.io——34 个标注地址双跑</span></a></li>
+    <li><a href="../emailcheck-vs-disify/"><span class="le">EmailCheck vs Disify</span><span class="lz">EmailCheck 对比 Disify</span></a></li>
+    <li><a href="../../emailcheck-vs-reoon/"><span class="le">EmailCheck vs Reoon</span><span class="lz">EmailCheck 对比 Reoon</span></a></li>
+  </ul>
+
+  <h2><span class="le">Related questions</span><span class="lz">相关问题</span></h2>
+  <ul class="qlist">
+    <li><a href="../../questions/how-much-does-it-cost-to-verify-10000-emails/">How much should it cost to verify 10,000 emails?</a></li>
+    <li><a href="../../questions/does-email-verification-check-if-a-mailbox-exists/">What does an email verification API actually check?</a></li>
+    <li><a href="../../questions/why-do-verifiers-charge-full-price-for-unknown-results/">Why do verifiers charge full price for unknown results?</a></li>
+    <li><a href="../../questions/how-to-verify-catch-all-email-addresses/">How do you verify catch-all email addresses?</a></li>
+  </ul>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <span>EmailCheck — email verification with a 0–100 risk score. <span class="le">What the response says is what was actually checked.</span><span class="lz">响应里写的，就是实际查过的。</span></span>
+    <span><a href="../"><span class="le">Comparisons</span><span class="lz">对比</span></a> · <a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api" rel="noopener">RapidAPI</a> · <a href="../../llms.txt">llms.txt</a> · support@newkwlab.com</span>
+  </div>
+</footer>
+<script src="../../assets/app.js"></script>
+</body>
+</html>
