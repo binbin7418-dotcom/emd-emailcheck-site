@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Email Bounce Checker — Will This Address Bounce? Free Check | EmailCheck</title>
+<meta name="description" content="Check whether an email address is likely to bounce before you send: syntax, MX records, disposable and role accounts, typos and catch-all risk, scored 0–100. Free single checks, no signup.">
+<link rel="canonical" href="https://email.newkwlab.com/email-bounce-checker/">
+<style>
+  :root { --ink:#1a1d21; --muted:#5a6068; --line:#e3e6e9; --accent:#0b62d6; --bg:#ffffff; --soft:#f6f8fa; --ok:#1f8a4c; --risk:#b3791d; --bad:#c23b3b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.65; font-size:17px; }
+  main { max-width:760px; margin:0 auto; padding:24px 18px 56px; }
+  h1 { font-size:2rem; line-height:1.25; margin:.4em 0 .3em; }
+  h2 { font-size:1.35rem; margin:1.8em 0 .5em; }
+  h3 { font-size:1.05rem; margin:1.4em 0 .3em; }
+  .muted { color:var(--muted); }
+  .tool { border:1px solid var(--line); border-radius:12px; padding:20px; background:var(--soft); margin:20px 0; }
+  .tool form { display:flex; gap:10px; flex-wrap:wrap; }
+  .tool input[type="text"] { flex:1 1 260px; padding:12px 14px; font-size:1rem; border:1px solid var(--line); border-radius:8px; }
+  .tool button { padding:12px 22px; font-size:1rem; border:0; border-radius:8px; background:var(--accent); color:#fff; cursor:pointer; }
+  .tool button:disabled { opacity:.55; cursor:wait; }
+  #result { margin-top:16px; }
+  .verdict { border-radius:10px; padding:14px 16px; border:1px solid var(--line); background:#fff; }
+  .verdict .big { font-size:1.25rem; font-weight:700; }
+  .verdict.valid .big { color:var(--ok); } .verdict.risky .big { color:var(--risk); }
+  .verdict.invalid .big { color:var(--bad); } .verdict.unknown .big { color:var(--muted); }
+  .checks { margin:10px 0 0; padding-left:20px; }
+  .states { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin:16px 0; }
+  .card { border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .card strong { display:block; margin-bottom:4px; }
+  .note { border-left:4px solid var(--accent); background:var(--soft); padding:12px 16px; margin:20px 0; }
+  table { border-collapse:collapse; width:100%; margin:14px 0; font-size:.96rem; }
+  th, td { border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top; }
+  th { background:var(--soft); }
+  .faq h3 { margin-bottom:.15em; } .faq p { margin-top:.15em; }
+  footer { border-top:1px solid var(--line); margin-top:48px; padding-top:18px; font-size:.95rem; }
+  footer a { color:var(--accent); text-decoration:none; margin-right:14px; }
+  a { color:var(--accent); }
+  ol li, ul li { margin:.3em 0; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type":"WebApplication","name":"Email Bounce Checker","url":"https://email.newkwlab.com/email-bounce-checker/","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-13"},
+    {"@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"What is an email bounce checker?","acceptedAnswer":{"@type":"Answer","text":"An email bounce checker predicts whether an address is likely to bounce before you send to it. It checks the address format, whether the domain exists and accepts mail (MX records), and risk signals such as disposable domains, role accounts, likely typos and catch-all domains, then combines them into a verdict. It cannot guarantee delivery — only sending proves a mailbox exists — but it removes the addresses that are certain or likely to fail."}},
+      {"@type":"Question","name":"What is the difference between a hard bounce and a soft bounce?","acceptedAnswer":{"@type":"Answer","text":"A hard bounce is a permanent failure: the address or domain does not exist, or the server rejects mail for that domain outright. Hard bounces should be removed from your list immediately. A soft bounce is temporary — a full inbox, a server outage, or a message that was too large — and the address may accept mail later. Pre-send checking mainly prevents hard bounces, which are the ones that damage sender reputation."}},
+      {"@type":"Question","name":"What bounce rate is acceptable?","acceptedAnswer":{"@type":"Answer","text":"As a rule of thumb, keep your overall bounce rate under 2%, and hard bounces well under that. Sustained rates above roughly 5% are where mailbox providers and sending platforms start throttling, suspending accounts, or routing your mail to spam. The cheapest way to stay under the line is to remove invalid and disposable addresses before the send, not after."}},
+      {"@type":"Question","name":"Can a bounce checker tell me if a specific mailbox exists?","acceptedAnswer":{"@type":"Answer","text":"Not with certainty, and any tool claiming otherwise is overselling. EmailCheck works at the domain level: syntax, domain and MX health, disposable and role signals, typo detection and catch-all risk. It does not probe mailboxes over SMTP, so a valid verdict means the address is well-formed on a domain set up to receive mail with no risk flags — not a guarantee that the individual inbox exists. On catch-all domains, no checker can confirm a mailbox without sending."}},
+      {"@type":"Question","name":"Why do emails bounce even when the address looks correct?","acceptedAnswer":{"@type":"Answer","text":"Common causes: a typo in the domain (gmial.com instead of gmail.com), a domain that has expired or stopped accepting mail (no MX records), a disposable address that was abandoned, a catch-all domain that accepts then drops mail for nonexistent users, or a role account that was never monitored. Most of these are detectable before sending from domain-level signals."}},
+      {"@type":"Question","name":"How do I check a whole list for bounces?","acceptedAnswer":{"@type":"Answer","text":"Use the bulk checker: paste up to 100 addresses free with no signup, and every row gets the same verdict, score and per-check breakdown as the single checker. For larger lists or signup-form integration, the EmailCheck API does 10,000 checks for $9 on RapidAPI, with a free tier of 100 checks a month."}}
+    ]}
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+  <p class="muted"><a href="https://email.newkwlab.com/">EmailCheck</a> · Email Bounce Checker</p>
+  <h1>Email Bounce Checker: will this address bounce?</h1>
+  <p><strong>Short answer:</strong> paste the address below. You get a bounce-risk verdict in seconds — <em>valid</em> (low bounce risk), <em>risky</em> (send with care), <em>invalid</em> (will almost certainly hard-bounce), or <em>unknown</em> — with a 0–100 score and the individual checks behind it. Free, no signup, and the address is checked in real time, never stored.</p>
+  <p class="muted">Last updated December 13, 2026.</p>
+
+  <div class="tool">
+    <form id="bounce-form">
+      <input type="text" id="bounce-email" placeholder="name@example.com" aria-label="Email address to check for bounce risk" required autocomplete="off">
+      <button type="submit" id="bounce-btn">Check bounce risk</button>
+    </form>
+    <div id="result" aria-live="polite"></div>
+    <p class="muted" style="margin-bottom:0">Got a list? <a href="https://email.newkwlab.com/bulk-email-checker/">Check up to 100 addresses at once, free →</a></p>
+  </div>
+  <script>
+  (function(){
+    var form=document.getElementById('bounce-form'), input=document.getElementById('bounce-email'),
+        btn=document.getElementById('bounce-btn'), out=document.getElementById('result');
+    function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+    var LABEL={valid:'Low bounce risk',risky:'Bounce risk — send with care',invalid:'Will very likely bounce',unknown:'Could not determine'};
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var email=input.value.trim(); if(!email)return;
+      btn.disabled=true; btn.textContent='Checking…'; out.innerHTML='';
+      fetch('https://emailcheck-api.pages.dev/validate?email='+encodeURIComponent(email))
+        .then(function(r){return r.json();})
+        .then(function(d){
+          var c=d.checks||{}, items=[];
+          items.push('Format: '+(c.syntax?'looks correct':'<strong>invalid format</strong> — this will bounce'));
+          if(c.syntax){
+            items.push('Domain: '+(c.domainExists?'exists':'<strong>does not exist</strong> — hard bounce'));
+            items.push('Accepts mail (MX): '+(c.mxFound?'yes':(c.implicitMx?'no MX record, falls back to the domain itself — risky':'<strong>no</strong> — mail cannot be delivered')));
+            if(c.disposable)items.push('<strong>Disposable domain</strong> — likely abandoned, high bounce risk');
+            if(c.roleAccount)items.push('Role account (info@, support@…) — often unmonitored');
+            if(d.typoLikely&&d.suggestion)items.push('<strong>Likely typo</strong> — did you mean '+esc(d.suggestion)+'?');
+            if(d.catchAllRisk==='possible')items.push('<strong>Catch-all domain</strong> — accepts mail for any address, so this mailbox is unconfirmed');
+            if(d.domainAgeDays!=null)items.push('Domain age: '+Math.round(d.domainAgeDays/365*10)/10+' years');
+          }
+          out.innerHTML='<div class="verdict '+esc(d.verdict)+'"><span class="big">'+esc(LABEL[d.verdict]||d.verdict)+'</span> · score '+esc(d.score)+'/100 for '+esc(d.email)
+            +'<ul class="checks"><li>'+items.join('</li><li>')+'</li></ul>'
+            +'<p class="muted" style="margin:10px 0 0">Domain-level check: a valid verdict means well-formed on a domain set up to receive mail, with no risk flags. Mailbox existence is not probed, so no checker can promise delivery.</p></div>';
+        })
+        .catch(function(){ out.innerHTML='<div class="verdict unknown"><span class="big">Check failed</span> — the checker could not be reached. Please try again in a moment.</div>'; })
+        .then(function(){ btn.disabled=false; btn.textContent='Check bounce risk'; });
+    });
+  })();
+  </script>
+
+  <h2>Hard bounce vs soft bounce</h2>
+  <p>Not all bounces cost you the same. A <strong>hard bounce</strong> is permanent — the address or domain does not exist, or the domain refuses mail entirely. Every hard bounce tells mailbox providers your list is stale, and enough of them get your sending domain throttled or your account suspended by your email platform. A <strong>soft bounce</strong> is temporary — full inbox, server down, message too large — and usually resolves on retry.</p>
+  <p>Pre-send checking exists to kill hard bounces before they happen. As a working rule, keep your overall bounce rate under 2%; sustained rates around 5% and up are where providers start treating you as a problem sender. If a campaign just bounced hard, the fix is not a better subject line — it is removing the invalid addresses before the next send.</p>
+
+  <h2>Why addresses bounce — and which causes you can catch first</h2>
+  <table>
+    <tr><th>Cause</th><th>What happens</th><th>Caught before sending?</th></tr>
+    <tr><td>Typo in the domain (gmial.com)</td><td>Mail goes to a domain that cannot receive it, or to a stranger's lookalike domain</td><td>Yes — typo detection with a suggested correction</td></tr>
+    <tr><td>Domain expired / no MX records</td><td>Nowhere to deliver; permanent hard bounce</td><td>Yes — domain and MX health check</td></tr>
+    <tr><td>Malformed address</td><td>Rejected outright by the receiving server</td><td>Yes — syntax check, including over-long local parts</td></tr>
+    <tr><td>Disposable address</td><td>Inbox abandoned after signup; bounces or silently dies</td><td>Yes — disposable-domain detection</td></tr>
+    <tr><td>Catch-all domain</td><td>Server accepts everything, then bounces or drops mail for mailboxes that don't exist</td><td>Flagged as risky — nobody can confirm the mailbox without sending</td></tr>
+    <tr><td>Role account (info@, sales@)</td><td>Often unmonitored or filtered; complaints instead of engagement</td><td>Yes — role-account signal</td></tr>
+    <tr><td>Full inbox / server outage</td><td>Soft bounce; may succeed later</td><td>No — temporary by nature, retry instead</td></tr>
+    <tr><td>Mailbox deleted since signup</td><td>Hard bounce on a domain that still accepts mail</td><td>Not reliably — this is the honest limit of every checker</td></tr>
+  </table>
+
+  <h2>What the verdicts mean</h2>
+  <div class="states">
+    <div class="card"><strong>Valid — low bounce risk</strong>Well-formed address on a domain set up to receive mail, no risk flags. Send.</div>
+    <div class="card"><strong>Risky</strong>Something is off — catch-all domain, likely typo, role account. Segment it, fix the typo if one is suggested, or confirm before mailing.</div>
+    <div class="card"><strong>Invalid — will bounce</strong>Bad format, dead domain, no way to deliver, or disposable. Remove it; sending only hurts your reputation.</div>
+    <div class="card"><strong>Unknown</strong>The domain's records could not be read reliably. We say so instead of guessing — retry later or treat as risky.</div>
+  </div>
+
+  <div class="note">
+    <strong>The honest limit:</strong> EmailCheck validates at the domain level — syntax, domain and MX health, disposable and role signals, typos, domain age and catch-all risk. It does not probe individual mailboxes over SMTP, so "valid" means <em>no reason to expect a bounce</em>, not a guarantee the inbox exists. That limit applies to every checker; on <a href="https://email.newkwlab.com/catch-all-email-checker/">catch-all domains</a> even SMTP probing returns "accepted" for invented addresses. Tools that promise certainty are selling a confident label on a guess.
+  </div>
+
+  <h2>Before your next send</h2>
+  <ol>
+    <li><strong>Run the list.</strong> Paste up to 100 addresses into the <a href="https://email.newkwlab.com/bulk-email-checker/">free bulk checker</a> — every row gets a verdict, score and the checks behind it.</li>
+    <li><strong>Delete the invalids.</strong> They are certain hard bounces; there is no upside to mailing them.</li>
+    <li><strong>Fix suggested typos, segment the risky.</strong> Mail catch-all and role addresses separately, in smaller batches, and watch their bounce rate on its own.</li>
+    <li><strong>Stop bad addresses at the door.</strong> Checking at signup — one API call per registration — is cheaper than cleaning a list later. The <a href="https://email.newkwlab.com/questions/verify-emails-at-signup-with-an-api/">signup verification guide</a> shows the pattern.</li>
+  </ol>
+  <p>Pricing, plainly: single and bulk checks on this site are free (100 a month, no card). The API is $9 per 10,000 checks on RapidAPI — see the <a href="https://email.newkwlab.com/pricing/">pricing page</a> and how that compares in our <a href="https://email.newkwlab.com/compare/">verifier comparisons</a>. Background reading: <a href="https://email.newkwlab.com/questions/why-do-emails-bounce/">why do emails bounce?</a></p>
+
+  <section id="next-step">
+    <h2>Take the next step</h2>
+    <p>Use these checks in your own signup form or pipeline — get a free API key: 100 checks a month, no card required. <a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api?utm_source=email-site&amp;utm_medium=referral&amp;utm_campaign=20261213-bounce-checker" rel="noopener">Get a free API key on RapidAPI →</a></p>
+    <p>Prefer the terminal? Run the same checks from your command line with the free EmailCheck skill — the local checks need no key. <a href="https://github.com/binbin7418-dotcom/emailcheck-diagnose" rel="noopener">Install the free skill →</a></p>
+    <p>Want new free tools first? Leave your email and we will send them.</p>
+    <form class="ec-lead" data-source="email-bounce-checker" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 0">
+      <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="padding:8px 10px;border:1px solid #bbb;border-radius:6px;min-width:230px">
+      <button type="submit" style="padding:8px 14px;border:0;border-radius:6px;background:#111;color:#fff;cursor:pointer">Get free tools first</button>
+      <span class="ec-lead-msg" role="status" style="font-size:14px"></span>
+    </form>
+    <script>
+    (function(){var f=document.querySelector('form.ec-lead[data-source="email-bounce-checker"]');if(!f||f.dataset.bound)return;f.dataset.bound="1";f.addEventListener("submit",function(e){e.preventDefault();var m=f.querySelector(".ec-lead-msg");fetch("https://eccount.pages.dev/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:f.email.value.trim(),source:f.dataset.source})}).then(function(r){if(!r.ok)throw new Error("bad");m.textContent="Thanks \u2014 you are on the list.";f.email.value="";}).catch(function(){m.textContent="That email does not look right \u2014 please check it and try again.";});});})();
+    </script>
+  </section>
+
+  <h2>Frequently asked questions</h2>
+  <div class="faq">
+    <h3>What is an email bounce checker?</h3>
+    <p>An email bounce checker predicts whether an address is likely to bounce before you send to it. It checks the address format, whether the domain exists and accepts mail (MX records), and risk signals such as disposable domains, role accounts, likely typos and catch-all domains, then combines them into a verdict. It cannot guarantee delivery — only sending proves a mailbox exists — but it removes the addresses that are certain or likely to fail.</p>
+    <h3>What is the difference between a hard bounce and a soft bounce?</h3>
+    <p>A hard bounce is a permanent failure: the address or domain does not exist, or the server rejects mail for that domain outright. Hard bounces should be removed from your list immediately. A soft bounce is temporary — a full inbox, a server outage, or a message that was too large — and the address may accept mail later. Pre-send checking mainly prevents hard bounces, which are the ones that damage sender reputation.</p>
+    <h3>What bounce rate is acceptable?</h3>
+    <p>As a rule of thumb, keep your overall bounce rate under 2%, and hard bounces well under that. Sustained rates above roughly 5% are where mailbox providers and sending platforms start throttling, suspending accounts, or routing your mail to spam. The cheapest way to stay under the line is to remove invalid and disposable addresses before the send, not after.</p>
+    <h3>Can a bounce checker tell me if a specific mailbox exists?</h3>
+    <p>Not with certainty, and any tool claiming otherwise is overselling. EmailCheck works at the domain level: syntax, domain and MX health, disposable and role signals, typo detection and catch-all risk. It does not probe mailboxes over SMTP, so a valid verdict means the address is well-formed on a domain set up to receive mail with no risk flags — not a guarantee that the individual inbox exists. On catch-all domains, no checker can confirm a mailbox without sending.</p>
+    <h3>Why do emails bounce even when the address looks correct?</h3>
+    <p>Common causes: a typo in the domain (gmial.com instead of gmail.com), a domain that has expired or stopped accepting mail (no MX records), a disposable address that was abandoned, a catch-all domain that accepts then drops mail for nonexistent users, or a role account that was never monitored. Most of these are detectable before sending from domain-level signals.</p>
+    <h3>How do I check a whole list for bounces?</h3>
+    <p>Use the <a href="https://email.newkwlab.com/bulk-email-checker/">bulk checker</a>: paste up to 100 addresses free with no signup, and every row gets the same verdict, score and per-check breakdown as the single checker. For larger lists or signup-form integration, the EmailCheck API does 10,000 checks for $9 on RapidAPI, with a free tier of 100 checks a month.</p>
+  </div>
+</main>
+<footer>
+  <a href="https://email.newkwlab.com/free-email-checker/">Free Email Checker</a>
+  <a href="https://email.newkwlab.com/bulk-email-checker/">Bulk Email Verifier</a>
+  <a href="https://email.newkwlab.com/catch-all-email-checker/">Catch-All Checker</a>
+  <a href="https://email.newkwlab.com/pricing/">Pricing</a>
+</footer>
+</body>
+</html>
