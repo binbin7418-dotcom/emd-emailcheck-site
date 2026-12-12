@@ -398,6 +398,18 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
   var err = document.getElementById('bk-error');
   var dl = document.getElementById('bk-download');
   var lastResults = null;
+  var runSeq = 0; // bumped whenever the list changes; stale async work checks it
+  // Any list change invalidates the previous run: results on screen and the
+  // downloadable CSV must always belong to the list currently in the box.
+  // (Before this, uploading list B after checking list A left A's download
+  // live — a silent cross-list export.)
+  function invalidateResults() {
+    runSeq++;
+    lastResults = null;
+    box.className = 'result'; box.innerHTML = '';
+    dl.className = 'btn bk-dl';
+  }
+  input.addEventListener('input', invalidateResults);
 
   function lang() { return document.documentElement.getAttribute('data-lang') === 'zh' ? 'zh' : 'en'; }
   var T = {
@@ -479,11 +491,14 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
   fileInput.addEventListener('change', function () {
     var f = fileInput.files && fileInput.files[0];
     if (!f) return;
+    invalidateResults();
+    var seq = runSeq;
     var reader = new FileReader();
     reader.onload = function () {
+      if (seq !== runSeq) return; // a newer list superseded this file
       var parsed = parseUpload(reader.result);
       err.className = 'err';
-      if (parsed.error) { input.value = ''; lastResults = []; box.className = 'result'; box.innerHTML = ''; dl.className = 'btn bk-dl'; err.textContent = parsed.error; err.className = 'err on'; return; }
+      if (parsed.error) { input.value = ''; err.textContent = parsed.error; err.className = 'err on'; return; }
       input.value = parsed.emails.join('\n');
     };
     reader.readAsText(f);
@@ -492,7 +507,9 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
     ev.preventDefault();
     var t = T[lang()];
     var emails = parseList(input.value);
-    err.className = 'err'; box.className = 'result'; dl.className = 'btn bk-dl';
+    err.className = 'err';
+    invalidateResults(); // a failed/empty re-run must not leave the old CSV downloadable
+    var seq = runSeq;
     if (!emails.length) { err.textContent = t.empty; err.className = 'err on'; return; }
     var note = '';
     if (emails.length > 100) { note = t.truncated.replace('{n}', emails.length); emails = emails.slice(0, 100); }
@@ -504,6 +521,7 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
     })
       .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
       .then(function (d) {
+        if (seq !== runSeq) return; // list changed mid-flight; drop this run
         ecCount('check');
         if ((d.results || []).some(function (r) { return r.rdapStatus === 'timeout' || r.rdapStatus === 'unavailable'; })) ecCount('timeout');
         var res = d.results || [];
@@ -528,11 +546,11 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
         box.className = 'result on';
         dl.className = 'btn bk-dl on';
       })
-      .catch(function () { err.textContent = t.failed; err.className = 'err on'; })
+      .catch(function () { if (seq === runSeq) { err.textContent = t.failed; err.className = 'err on'; } })
       .finally(function () { btn.disabled = false; });
   });
   dl.addEventListener('click', function () {
-    if (!lastResults) return;
+    if (!lastResults || !lastResults.length) return;
     var t = T[lang()];
     var lines = ['email,verdict,score,reasons'];
     lastResults.forEach(function (r) {
