@@ -419,7 +419,10 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
       empty: 'Paste at least one address, or upload a CSV/TXT file.',
       failed: 'The check did not complete. The API may be unreachable from this browser right now — try again in a moment, or run the same check from the RapidAPI listing.',
       rSyntax: 'Not a valid address format', rDomain: 'Domain does not exist', rMx: 'No MX records',
+      rImplicitMx: 'No explicit MX, but address records exist — mail may still arrive via implicit MX fallback (RFC 5321)',
+      rNullMx: 'Null MX — domain explicitly declares it accepts no mail (RFC 7505)',
       rTypo: 'Likely typo — did you mean {s}?', rDisposable: 'Disposable (throwaway) domain', rRole: 'Role account',
+      rFree: 'Free mailbox provider',
       rCatchall: 'Catch-all risk possible', rOk: 'MX found; no risk signals' },
     zh: { checking: '检查中…', check: '验证这批名单', total: '共', valid: '有效', risky: '有风险', invalid: '无效',
       disposable: '一次性', typos: '疑似拼错', address: '地址', verdict: '裁决', score: '分数', why: '原因',
@@ -427,7 +430,10 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
       empty: '请先粘贴至少一个地址，或上传 CSV/TXT 文件。',
       failed: '这次检查没跑完。当前浏览器可能连不上 API——稍后再试，或去 RapidAPI 产品页里跑同样的检查。',
       rSyntax: '地址格式不合法', rDomain: '域名不存在', rMx: '无 MX 记录',
+      rImplicitMx: '无显式 MX，但有地址记录——邮件仍可能经隐式 MX 回落送达（RFC 5321）',
+      rNullMx: 'Null MX——域名明确声明不收邮件（RFC 7505）',
       rTypo: '疑似拼错——你是不是指 {s}？', rDisposable: '一次性域名', rRole: '角色账号',
+      rFree: '免费邮箱服务商',
       rCatchall: 'catch-all 风险为 possible', rOk: '有 MX；无风险信号' }
   };
   function esc(s) {
@@ -439,10 +445,13 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
     var c = r.checks || {}, parts = [];
     if (c.syntax === false) parts.push(t.rSyntax);
     if (c.domainExists === false) parts.push(t.rDomain);
-    if (c.mxFound === false && c.domainExists !== false && c.syntax !== false) parts.push(t.rMx);
+    if (c.nullMx) parts.push(t.rNullMx);
+    else if (c.implicitMx) parts.push(t.rImplicitMx);
+    else if (c.mxFound === false && c.domainExists !== false && c.syntax !== false) parts.push(t.rMx);
     if (r.suggestion) parts.push(t.rTypo.replace('{s}', r.suggestion));
     if (c.disposable) parts.push(t.rDisposable);
     if (c.roleAccount) parts.push(t.rRole);
+    if (c.freeProvider) parts.push(t.rFree);
     if (r.catchAllRisk === 'possible') parts.push(t.rCatchall);
     if (!parts.length) parts.push(t.rOk);
     return parts.join('; ');
