@@ -2,19 +2,19 @@
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Preventing Trial Abuse: Gate Signups by Email Classification | EmailCheck Docs</title>
-<meta name="description" content="A practical signup-gating recipe: classify company vs personal vs disposable emails, detect plus-tag and dot variants with an identity hash, and gate free trials without blocking real users.">
+<meta name="description" content="A practical signup-gating recipe: classify company vs personal vs disposable emails, detect plus-tag and dot variants by normalizing the address, and gate free trials without blocking real users.">
 <link rel="canonical" href="https://email.newkwlab.com/docs/signup-gating/">
 <style>body{font-family:system-ui,-apple-system,sans-serif;max-width:820px;margin:0 auto;padding:24px 20px 64px;line-height:1.65;color:#1a1a2e;background:#faf9fc}h1{font-size:2rem;line-height:1.2}h2{margin-top:2.2em}code,pre{background:#eeeaf6;border-radius:6px}code{padding:1px 6px}pre{padding:16px;overflow-x:auto;font-size:.85rem}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd6f0;padding:8px 10px;text-align:left}a{color:#4200db}.muted{color:#5a5a6e}</style>
 </head><body>
 <p><a href="/">EmailCheck</a> · <a href="/signup-email-classification/">Signup classification</a></p>
 <h1>Preventing trial abuse: gate signups by email classification</h1>
-<p>Free trials get farmed three ways: disposable inboxes, plus-tag variants of one mailbox (<code>you+1@gmail.com</code>, <code>you+2@gmail.com</code>), and dot variants (<code>y.ou@gmail.com</code>). Blocking all personal email kills real users; blocking nothing burns your trial budget. The middle path is classification plus identity: know <em>what kind</em> of address signed up, and whether you have seen this person before.</p>
+<p>Free trials get farmed three ways: disposable inboxes, plus-tag variants of one mailbox (<code>you+1@gmail.com</code>, <code>you+2@gmail.com</code>), and dot variants (<code>y.ou@gmail.com</code>). Blocking all personal email kills real users; blocking nothing burns your trial budget. The middle path is classification plus address normalization: know <em>what kind</em> of address signed up, and whether you have seen this normalized address before.</p>
 
 <h2>Step 1 — Classify at registration</h2>
-<p>Call the API once per signup and derive the class from domain signals:</p>
-<pre>const res = await fetch("https://emailcheck-api.pages.dev/validate/batch", {
+<p>Call the API once per signup through <a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api">RapidAPI</a> — subscribe to EmailCheck there and send your RapidAPI key with each request, so usage is metered against your plan quota — and derive the class from domain signals:</p>
+<pre>const res = await fetch("https://emailcheck-email-validation-api.p.rapidapi.com/validate/batch", {
   method: "POST",
-  headers: { "content-type": "application/json" },
+  headers: { "content-type": "application/json", "x-rapidapi-host": "emailcheck-email-validation-api.p.rapidapi.com", "x-rapidapi-key": process.env.RAPIDAPI_KEY },
   body: JSON.stringify({ emails: [email] })
 });
 const [r] = (await res.json()).results;
@@ -25,7 +25,7 @@ const [r] = (await res.json()).results;
 <table>
 <tr><th>Signal</th><th>Example</th><th>Suggested action</th></tr>
 <tr><td>Disposable domain</td><td>user@mailinator.com</td><td>Block trial, or require a card. <code>trial_abuse_risk: high</code></td></tr>
-<tr><td>Identity hash already seen</td><td>you+promo@gmail.com after you@gmail.com</td><td>Same person: no second trial, offer login instead</td></tr>
+<tr><td>Normalized-address hash already seen</td><td>you+promo@gmail.com after you@gmail.com</td><td>Same normalized address: no second trial, offer login instead</td></tr>
 <tr><td>Personal mailbox, first time</td><td>someone@gmail.com</td><td>Allow. Most real users start here</td></tr>
 <tr><td>Company domain</td><td>founder@stripe.com</td><td>Allow, tag as company for sales routing</td></tr>
 <tr><td>Role account</td><td>admin@company.com</td><td>Allow signup, exclude from marketing sends</td></tr>
@@ -35,15 +35,15 @@ const [r] = (await res.json()).results;
 <p>Note the last two rows: a domain with no explicit MX but address records can still receive mail via implicit MX fallback (RFC 5321), so it is <em>risky</em>, not invalid. A Null MX domain (RFC 7505) explicitly accepts no mail, so it is <em>invalid</em>. Treating both as "no MX, reject" blocks real company signups.</p>
 
 <h2>Step 3 — Store the hash, not the address</h2>
-<p><code>identity_key_hash</code> is a SHA-256 of the normalized address: plus-tags stripped, dots removed where the provider ignores them. Store the hash with the trial record. On each new signup, one indexed lookup tells you if this person already had a trial — without keeping a second copy of raw emails for abuse checks.</p>
+<p><code>identity_key_hash</code> is a SHA-256 of the normalized address: plus-tags stripped, dots removed where the provider ignores them. Store the hash with the trial record. On each new signup, one indexed lookup tells you if this normalized address already had a trial — without keeping a second copy of raw emails for abuse checks.</p>
 
 <h2>Step 4 — Roll out in observe mode first</h2>
 <ol>
 <li>Week 1: log classification + risk on every signup, change nothing. Measure your real disposable/variant rate.</li>
-<li>Week 2: gate only <code>trial_abuse_risk: high</code> and repeat identity hashes. Watch support tickets.</li>
+<li>Week 2: gate only <code>trial_abuse_risk: high</code> and repeat normalized-address hashes. Watch support tickets.</li>
 <li>Then tune: if personal-mailbox trials convert well, keep them open; if company-only is your ICP, route personal signups to a lighter plan instead of rejecting them.</li>
 </ol>
-<h2>Step 5 — Fail open when the check itself fails</h2> <p>Classification is a risk signal, not a dependency your signup should die with. If the API times out, returns a non-200, or your quota is exhausted, <strong>allow the signup</strong> (fail open), tag the account <code>email_classification: unknown</code> for later review, and rely on the confirmation email. Never show the user an error, and never treat “no answer” as “bad address” — that turns an outage on our side into lost customers on yours. Log the failure with a timestamp so you can re-classify those accounts once the API is back; only a positive signal (disposable domain, repeat identity hash, null MX) should ever gate a trial.</p> <pre>let r = null;
+<h2>Step 5 — Fail open when the check itself fails</h2> <p>Classification is a risk signal, not a dependency your signup should die with. If the API times out, returns a non-200, or your quota is exhausted, <strong>allow the signup</strong> (fail open), tag the account <code>email_classification: unknown</code> for later review, and rely on the confirmation email. Never show the user an error, and never treat “no answer” as “bad address” — that turns an outage on our side into lost customers on yours. Log the failure with a timestamp so you can re-classify those accounts once the API is back; only a positive signal (disposable domain, repeat normalized-address hash, null MX) should ever gate a trial.</p> <pre>let r = null;
 try {
   const res = await fetch(url, { ...options, signal: AbortSignal.timeout(2000) });
   if (res.ok) [r] = (await res.json()).results;
