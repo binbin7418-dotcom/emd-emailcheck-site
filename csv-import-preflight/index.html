@@ -731,7 +731,8 @@ if (typeof module !== 'undefined' && module.exports) {
 
   function ecCount(ev) {
     try {
-      var body = JSON.stringify({ page: 'crm', event: ev, internal: location.hash.indexOf('selftest') >= 0 });
+      if (location.hash.indexOf('selftest') >= 0) { try { sessionStorage.setItem('ec_selftest','1'); } catch(e){} }
+      var body = JSON.stringify({ page: 'crm', event: ev, internal: location.hash.indexOf('selftest') >= 0 || (function(){ try { return sessionStorage.getItem('ec_selftest')==='1'; } catch(e){ return false; } })() });
       if (navigator.sendBeacon) { navigator.sendBeacon('https://eccount.pages.dev/count', new Blob([body], { type: 'text/plain' })); }
     } catch (e) {}
   }
