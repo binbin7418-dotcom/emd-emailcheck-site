@@ -161,14 +161,14 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
       <table class="bk-table">
         <tr><th><span class="le">Address</span><span class="lz">地址</span></th><th><span class="le">Verdict</span><span class="lz">裁决</span></th><th><span class="le">Score</span><span class="lz">分数</span></th><th><span class="le">Why</span><span class="lz">原因</span></th></tr>
         <tr><td>support@newkwlab.com</td><td class="v-valid">valid</td><td>90</td><td><span class="le">MX found; role account</span><span class="lz">有 MX；角色账号</span></td></tr>
-        <tr><td>john.doe@gmial.com</td><td class="v-invalid">invalid</td><td>40</td><td><span class="le">No MX records; likely typo — did you mean john.doe@gmail.com?</span><span class="lz">无 MX 记录；疑似拼错——你是不是指 john.doe@gmail.com？</span></td></tr>
+        <tr><td>john.doe@gmial.com</td><td class="v-risky">risky</td><td>50</td><td><span class="le">No MX records; likely typo — did you mean john.doe@gmail.com?</span><span class="lz">无 MX 记录；疑似拼错——你是不是指 john.doe@gmail.com？</span></td></tr>
         <tr><td>someone@mailinator.com</td><td class="v-risky">risky</td><td>50</td><td><span class="le">Disposable (throwaway) domain; catch-all risk possible</span><span class="lz">一次性域名；catch-all 风险为 possible</span></td></tr>
         <tr><td>not-an-email</td><td class="v-invalid">invalid</td><td>0</td><td><span class="le">Not a valid address format</span><span class="lz">地址格式不合法</span></td></tr>
-        <tr><td>admin@stripe.com</td><td class="v-valid">valid</td><td>90</td><td><span class="le">MX found; role account</span><span class="lz">有 MX；角色账号</span></td></tr>
+        <tr><td>admin@stripe.com</td><td class="v-risky">risky</td><td>75</td><td><span class="le">MX found; role account</span><span class="lz">有 MX；角色账号</span></td></tr>
         <tr><td>ceo@this-domain-does-not-exist-zzz123.com</td><td class="v-invalid">invalid</td><td>15</td><td><span class="le">Domain does not exist</span><span class="lz">域名不存在</span></td></tr>
       </table>
-      <p class="small muted le">Summary of that run: 6 checked — 2 valid, 1 risky, 3 invalid; 1 disposable, 1 likely typo. Empty lines are skipped, and a malformed line marks only itself invalid; the rest of the batch is unaffected.</p>
-      <p class="small muted lz">这次运行的汇总：共 6 条——valid 2、risky 1、invalid 3；一次性域名 1、疑似拼错 1。空行会被跳过，格式烂的行只把自己标成 invalid，不连坐整批。</p>
+      <p class="small muted le">Summary of that run: 6 checked — 1 valid, 3 risky, 2 invalid; 1 disposable, 1 likely typo. Empty lines are skipped, and a malformed line marks only itself invalid; the rest of the batch is unaffected.</p>
+      <p class="small muted lz">这次运行的汇总：共 6 条——valid 1、risky 3、invalid 2；一次性域名 1、疑似拼错 1。空行会被跳过，格式烂的行只把自己标成 invalid，不连坐整批。</p>
     </div>
   </section>
 
