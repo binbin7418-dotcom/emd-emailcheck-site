@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signup Email Classification API — Company, Personal, Disposable | EmailCheck</title>
+<meta name="description" content="Classify every signup email as company, personal, disposable, or role account, with trial-abuse risk and a stable identity hash. One API call per registration. Free tier: 100 calls/month.">
+<link rel="canonical" href="https://email.newkwlab.com/signup-email-classification/">
+<style>body{font-family:system-ui,-apple-system,sans-serif;max-width:820px;margin:0 auto;padding:24px 20px 64px;line-height:1.65;color:#1a1a2e;background:#faf9fc}h1{font-size:2rem;line-height:1.2}h2{margin-top:2.2em}code,pre{background:#eeeaf6;border-radius:6px}code{padding:1px 6px}pre{padding:16px;overflow-x:auto;font-size:.85rem}.card{background:#fff;border:1px solid #e3ddf2;border-radius:14px;padding:20px;margin:20px 0}input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #c9c2e0;border-radius:10px;font-size:1rem}button{margin-top:12px;padding:12px 22px;border:0;border-radius:10px;background:#4200db;color:#fff;font-size:1rem;cursor:pointer}.tag{display:inline-block;padding:2px 10px;border-radius:999px;background:#eeeaf6;margin-right:6px;font-size:.85rem}a{color:#4200db}.muted{color:#5a5a6e}</style>
+</head><body>
+<p><a href="/">EmailCheck</a> · <a href="/bulk-email-checker/">Bulk checker</a> · <a href="/docs/signup-gating/">Signup gating guide</a></p>
+<h1>Classify every signup email before you create the account</h1>
+<p>List cleaning is a one-time job. Signup classification runs on <strong>every registration</strong>: is this a company address, a personal mailbox, a disposable throwaway, or a role account? EmailCheck answers in one API call, with a trial-abuse risk level and a stable identity hash so <code>john.doe+promo@gmail.com</code> and <code>johndoe@gmail.com</code> map to the same person.</p>
+
+<div class="card">
+<h2 style="margin-top:0">Try it on a signup address</h2>
+<input id="email" type="email" placeholder="founder@yourcompany.com" value="founder@stripe.com">
+<button id="go">Classify</button>
+<pre id="out">Result appears here. Try a Gmail, a Mailinator, and a company address.</pre>
+</div>
+
+<h2>What you get per registration</h2>
+<p><span class="tag">company / personal / disposable / role</span><span class="tag">trial_abuse_risk</span><span class="tag">identity_key_hash</span><span class="tag">variant detection</span><span class="tag">relay service flag</span></p>
+<ul>
+<li><strong>Classification</strong> from domain signals: free-provider domains are personal, disposable domains are throwaway, role names (admin@, support@) are flagged separately, everything else with healthy MX is company.</li>
+<li><strong>Trial-abuse risk</strong> (<code>none / elevated / high</code>) with reason codes, so you can gate free trials without blocking real users.</li>
+<li><strong>Identity hash</strong> of the normalized address: plus-tags and dot variants collapse to one key for duplicate-trial detection, without storing the raw email.</li>
+<li><strong>Honest boundary:</strong> domain-level checks only, no SMTP probing. A company classification means the domain routes mail like a company domain; it does not prove the mailbox exists. Keep your confirmation email — classification decides <em>what kind</em> of signup this is, confirmation proves <em>ownership</em>.</li>
+</ul>
+
+<h2>One call in your signup handler</h2>
+<pre>const res = await fetch("https://emailcheck-api.pages.dev/validate/batch", {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({ emails: [email] })
+});
+const [r] = (await res.json()).results;
+const kind = r.checks.disposable ? "disposable"
+  : r.checks.freeProvider ? "personal"
+  : r.checks.roleAccount ? "role" : "company";
+if (r.abuse.trial_abuse_risk === "high") requireCardOrReview();
+if (await seenIdentity(r.abuse.identity_key_hash)) flagDuplicateTrial();</pre>
+<p>Full decision table, thresholds, and rollout steps: <a href="/docs/signup-gating/">preventing trial abuse with signup email classification</a>.</p>
+
+<h2>Pricing</h2>
+<p>Free: 100 API calls/month — enough to wire it into staging and watch real signups. PRO $9/month for 10,000 calls, ULTRA $29/month for 50,000 calls. One call per registration, so cost scales with signups, not seats. <a href="/pricing/">See pricing</a>.</p>
+<p class="muted">Addresses are checked in real time and never stored. Domain-level validation only; mailbox existence is not probed.</p>
+<script>
+document.getElementById('go').onclick=async()=>{
+ const email=document.getElementById('email').value.trim(),out=document.getElementById('out');
+ out.textContent='Checking…';
+ try{
+  const res=await fetch('https://emailcheck-api.pages.dev/validate/batch',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({emails:[email]})});
+  const r=(await res.json()).results[0];
+  const kind=r.checks.disposable?'disposable':r.checks.freeProvider?'personal':r.checks.roleAccount?'role':'company';
+  out.textContent=JSON.stringify({email:r.email,classification:kind,verdict:r.verdict,score:r.score,trial_abuse_risk:r.abuse.trial_abuse_risk,reason_codes:r.abuse.reason_codes,identity_key_hash:r.abuse.identity_key_hash,variant_of_base:r.abuse.variant_of_base},null,2);
+ }catch(e){out.textContent='Check failed: '+e.message}
+};
+</script>
+</body></html>
