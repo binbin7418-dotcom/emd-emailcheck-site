@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preventing Trial Abuse: Gate Signups by Email Classification | EmailCheck Docs</title>
+<meta name="description" content="A practical signup-gating recipe: classify company vs personal vs disposable emails, detect plus-tag and dot variants with an identity hash, and gate free trials without blocking real users.">
+<link rel="canonical" href="https://email.newkwlab.com/docs/signup-gating/">
+<style>body{font-family:system-ui,-apple-system,sans-serif;max-width:820px;margin:0 auto;padding:24px 20px 64px;line-height:1.65;color:#1a1a2e;background:#faf9fc}h1{font-size:2rem;line-height:1.2}h2{margin-top:2.2em}code,pre{background:#eeeaf6;border-radius:6px}code{padding:1px 6px}pre{padding:16px;overflow-x:auto;font-size:.85rem}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd6f0;padding:8px 10px;text-align:left}a{color:#4200db}.muted{color:#5a5a6e}</style>
+</head><body>
+<p><a href="/">EmailCheck</a> · <a href="/signup-email-classification/">Signup classification</a></p>
+<h1>Preventing trial abuse: gate signups by email classification</h1>
+<p>Free trials get farmed three ways: disposable inboxes, plus-tag variants of one mailbox (<code>you+1@gmail.com</code>, <code>you+2@gmail.com</code>), and dot variants (<code>y.ou@gmail.com</code>). Blocking all personal email kills real users; blocking nothing burns your trial budget. The middle path is classification plus identity: know <em>what kind</em> of address signed up, and whether you have seen this person before.</p>
+
+<h2>Step 1 — Classify at registration</h2>
+<p>Call the API once per signup and derive the class from domain signals:</p>
+<pre>const res = await fetch("https://emailcheck-api.pages.dev/validate/batch", {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({ emails: [email] })
+});
+const [r] = (await res.json()).results;
+// r.checks: disposable, freeProvider, roleAccount, mxFound, nullMx, implicitMx
+// r.abuse:  trial_abuse_risk, reason_codes, identity_key_hash, variant_of_base</pre>
+
+<h2>Step 2 — Apply a decision table, not a ban list</h2>
+<table>
+<tr><th>Signal</th><th>Example</th><th>Suggested action</th></tr>
+<tr><td>Disposable domain</td><td>user@mailinator.com</td><td>Block trial, or require a card. <code>trial_abuse_risk: high</code></td></tr>
+<tr><td>Identity hash already seen</td><td>you+promo@gmail.com after you@gmail.com</td><td>Same person: no second trial, offer login instead</td></tr>
+<tr><td>Personal mailbox, first time</td><td>someone@gmail.com</td><td>Allow. Most real users start here</td></tr>
+<tr><td>Company domain</td><td>founder@stripe.com</td><td>Allow, tag as company for sales routing</td></tr>
+<tr><td>Role account</td><td>admin@company.com</td><td>Allow signup, exclude from marketing sends</td></tr>
+<tr><td>Null MX / no mail route</td><td>test@example.com</td><td>Reject: domain explicitly accepts no mail</td></tr>
+<tr><td>Risky but routable</td><td>catch-all company domain</td><td>Allow, rely on confirmation email for ownership</td></tr>
+</table>
+<p>Note the last two rows: a domain with no explicit MX but address records can still receive mail via implicit MX fallback (RFC 5321), so it is <em>risky</em>, not invalid. A Null MX domain (RFC 7505) explicitly accepts no mail, so it is <em>invalid</em>. Treating both as "no MX, reject" blocks real company signups.</p>
+
+<h2>Step 3 — Store the hash, not the address</h2>
+<p><code>identity_key_hash</code> is a SHA-256 of the normalized address: plus-tags stripped, dots removed where the provider ignores them. Store the hash with the trial record. On each new signup, one indexed lookup tells you if this person already had a trial — without keeping a second copy of raw emails for abuse checks.</p>
+
+<h2>Step 4 — Roll out in observe mode first</h2>
+<ol>
+<li>Week 1: log classification + risk on every signup, change nothing. Measure your real disposable/variant rate.</li>
+<li>Week 2: gate only <code>trial_abuse_risk: high</code> and repeat identity hashes. Watch support tickets.</li>
+<li>Then tune: if personal-mailbox trials convert well, keep them open; if company-only is your ICP, route personal signups to a lighter plan instead of rejecting them.</li>
+</ol>
+<p>Free tier is 100 calls/month, enough for observe mode on a small signup flow. <a href="/signup-email-classification/">Try the classifier</a> or <a href="/pricing/">see pricing</a>.</p>
+<p class="muted">Honest boundary: domain-level checks only, no SMTP probing. Classification tells you what kind of signup this is; your confirmation email still proves ownership. Addresses are checked in real time and never stored.</p>
+</body></html>
