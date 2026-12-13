@@ -43,12 +43,32 @@ const [r] = (await res.json()).results;
 <li>Week 2: gate only <code>trial_abuse_risk: high</code> and repeat normalized-address hashes. Watch support tickets.</li>
 <li>Then tune: if personal-mailbox trials convert well, keep them open; if company-only is your ICP, route personal signups to a lighter plan instead of rejecting them.</li>
 </ol>
-<h2>Step 5 — Fail open when the check itself fails</h2> <p>Classification is a risk signal, not a dependency your signup should die with. If the API times out, returns a non-200, or your quota is exhausted, <strong>allow the signup</strong> (fail open), tag the account <code>email_classification: unknown</code> for later review, and rely on the confirmation email. Never show the user an error, and never treat “no answer” as “bad address” — that turns an outage on our side into lost customers on yours. Log the failure with a timestamp so you can re-classify those accounts once the API is back; only a positive signal (disposable domain, repeat normalized-address hash, null MX) should ever gate a trial.</p> <pre>let r = null;
-try {
+<h2>Step 5 — Fail open when the check itself fails</h2> <p>Classification is a risk signal, not a dependency your signup should die with. If the API times out, returns a non-200, or your quota is exhausted, <strong>allow the signup</strong> (fail open), tag the account <code>email_classification: unknown</code> for later review, and rely on the confirmation email. Never show the user an error, and never treat “no answer” as “bad address” — that turns an outage on our side into lost customers on yours. Log the failure with a timestamp so you can re-classify those accounts once the API is back; only a positive signal (disposable domain, repeat normalized-address hash, null MX) should ever gate a trial.</p> <p>Here is the complete example — Step 1's request combined with the fail-open fallback, with nothing left undefined. Replace <code>allowSignup</code> and <code>applyDecisionTable</code> with your own handlers:</p><pre>async function checkEmailAtSignup(email) {
+  const url = "https://emailcheck-email-validation-api.p.rapidapi.com/validate/batch";
+  const options = {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-rapidapi-host": "emailcheck-email-validation-api.p.rapidapi.com", "x-rapidapi-key": process.env.RAPIDAPI_KEY },
+    body: JSON.stringify({ emails: [email] }),
+  };
+  let failure = null;
+  let r = null;
+  try {
   const res = await fetch(url, { ...options, signal: AbortSignal.timeout(2000) });
-  if (res.ok) [r] = (await res.json()).results;
-} catch { /* timeout or network error: r stays null */ }
-if (!r) allowSignup({ email_classification: "unknown" }); // fail open
-else applyDecisionTable(r);</pre> <p>On RapidAPI, the BASIC plan is free with 100 calls/month and no overage fee, enough for observe mode on a small signup flow. For higher volume, PRO is $9/month for 10,000 calls/month and ULTRA is $29/month for 50,000 calls/month — upgrade on the marketplace when you outgrow BASIC, with no code changes and the same key. <a href="/signup-email-classification/">Try the classifier</a> or <a href="/pricing/">see pricing</a>.</p>
+  if (res.ok) {
+    const data = await res.json();
+    r = data.results?.[0] ?? null;
+    if (!r) failure = "empty or malformed response";
+  } else {
+    failure = "HTTP " + res.status; // includes 429 when quota is exhausted
+  }
+} catch (err) {
+    failure = err?.name === "TimeoutError" ? "timeout after 2000 ms" : "network error: " + (err?.message ?? err);
+  }
+if (!r) {
+    console.warn("[signup-gating] check failed (" + failure + ") at " + new Date().toISOString() + "; failing open");
+    return allowSignup({ email_classification: "unknown" });
+  }
+return applyDecisionTable(r);
+}</pre> <p>On RapidAPI, the BASIC plan is free with 100 calls/month and no overage fee, enough for observe mode on a small signup flow. For higher volume, PRO is $9/month for 10,000 calls/month and ULTRA is $29/month for 50,000 calls/month — upgrade on the marketplace when you outgrow BASIC, with no code changes and the same key. <a href="/signup-email-classification/">Try the classifier</a> or <a href="/pricing/">see pricing</a>.</p>
 <p class="muted">Honest boundary: domain-level checks only, no SMTP probing. Classification tells you what kind of signup this is; your confirmation email still proves ownership. Addresses are checked in real time and never stored.</p>
 </body></html>
