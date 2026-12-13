@@ -501,15 +501,19 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
     var f = fileInput.files && fileInput.files[0];
     if (!f) return;
     invalidateResults();
+    input.value = ''; // old list must not be submittable while the new file reads
+    btn.disabled = true;
     var seq = runSeq;
     var reader = new FileReader();
     reader.onload = function () {
+      btn.disabled = false;
       if (seq !== runSeq) return; // a newer list superseded this file
       var parsed = parseUpload(reader.result);
       err.className = 'err';
       if (parsed.error) { input.value = ''; err.textContent = parsed.error; err.className = 'err on'; return; }
       input.value = parsed.emails.join('\n');
     };
+    reader.onerror = function () { btn.disabled = false; err.textContent = 'Could not read that file.'; err.className = 'err on'; };
     reader.readAsText(f);
   });
   form.addEventListener('submit', function (ev) {
@@ -574,7 +578,8 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
   });
    function ecCount(ev) {
       try {
-           var internal = (location.hash || '').indexOf('selftest') > -1;
+           if ((location.hash || '').indexOf('selftest') > -1) { try { sessionStorage.setItem('ec_selftest','1'); } catch(e){} }
+           var internal = (location.hash || '').indexOf('selftest') > -1 || (function(){ try { return sessionStorage.getItem('ec_selftest')==='1'; } catch(e){ return false; } })();
          var body = JSON.stringify({ event: ev, page: 'bulk', internal: internal });
        if (navigator.sendBeacon) { navigator.sendBeacon('https://eccount.pages.dev/count', new Blob([body], { type: 'text/plain' })); }
       } catch (e) {}
