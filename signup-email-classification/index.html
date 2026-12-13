@@ -20,7 +20,7 @@
 <h2>What you get per registration</h2>
 <p><span class="tag">company / personal / disposable / role</span><span class="tag">trial_abuse_risk</span><span class="tag">identity_key_hash</span><span class="tag">variant detection</span><span class="tag">relay service flag</span></p>
 <ul>
-<li><strong>Classification</strong> from domain signals: free-provider domains are personal, disposable domains are throwaway, role names (admin@, support@) are flagged separately, everything else with healthy MX is company.</li>
+<li><strong>Classification</strong> from domain signals: free-provider domains are personal, disposable domains are throwaway, role names (admin@, support@) are flagged separately, a custom domain with explicit MX routing is company; insufficient evidence returns unknown.</li>
 <li><strong>Trial-abuse risk</strong> (<code>none / elevated / high</code>) with reason codes, so you can gate free trials without blocking real users.</li>
 <li><strong>Identity hash</strong> of the normalized address: plus-tags and dot variants collapse to one key for duplicate-trial detection, without storing the raw email.</li>
 <li><strong>Honest boundary:</strong> domain-level checks only, no SMTP probing. A company classification means the domain routes mail like a company domain; it does not prove the mailbox exists. Keep your confirmation email — classification decides <em>what kind</em> of signup this is, confirmation proves <em>ownership</em>.</li>
@@ -35,7 +35,8 @@
 const [r] = (await res.json()).results;
 const kind = r.checks.disposable ? "disposable"
   : r.checks.freeProvider ? "personal"
-  : r.checks.roleAccount ? "role" : "company";
+  : (r.checks.domainExists && r.checks.mxFound && !r.checks.nullMx) ? "company" : "unknown";
+// role/disposable are separate labels: r.checks.roleAccount, r.checks.disposable
 if (r.abuse.trial_abuse_risk === "high") requireCardOrReview();
 if (await seenIdentity(r.abuse.identity_key_hash)) flagDuplicateTrial();</pre>
 <p>Full decision table, thresholds, and rollout steps: <a href="/docs/signup-gating/">preventing trial abuse with signup email classification</a>.</p>
@@ -50,7 +51,7 @@ document.getElementById('go').onclick=async()=>{
  try{
   const res=await fetch('https://emailcheck-api.pages.dev/validate/batch',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({emails:[email]})});
   const r=(await res.json()).results[0];
-  const kind=r.checks.disposable?'disposable':r.checks.freeProvider?'personal':r.checks.roleAccount?'role':'company';
+  const kind=r.checks.disposable?'disposable':r.checks.freeProvider?'personal':(r.checks.domainExists&&r.checks.mxFound&&!r.checks.nullMx)?'company':'unknown';
   out.textContent=JSON.stringify({email:r.email,classification:kind,verdict:r.verdict,score:r.score,trial_abuse_risk:r.abuse.trial_abuse_risk,reason_codes:r.abuse.reason_codes,identity_key_hash:r.abuse.identity_key_hash,variant_of_base:r.abuse.variant_of_base},null,2);
  }catch(e){out.textContent='Check failed: '+e.message}
 };
