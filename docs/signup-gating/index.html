@@ -49,6 +49,6 @@ try {
   if (res.ok) [r] = (await res.json()).results;
 } catch { /* timeout or network error: r stays null */ }
 if (!r) allowSignup({ email_classification: "unknown" }); // fail open
-else applyDecisionTable(r);</pre> <p>Free tier is 100 calls/month, enough for observe mode on a small signup flow. <a href="/signup-email-classification/">Try the classifier</a> or <a href="/pricing/">see pricing</a>.</p>
+else applyDecisionTable(r);</pre> <p>On RapidAPI, the BASIC plan is free with 100 calls/month and no overage fee, enough for observe mode on a small signup flow. For higher volume, PRO is $9/month for 10,000 calls/month and ULTRA is $29/month for 50,000 calls/month — upgrade on the marketplace when you outgrow BASIC, with no code changes and the same key. <a href="/signup-email-classification/">Try the classifier</a> or <a href="/pricing/">see pricing</a>.</p>
 <p class="muted">Honest boundary: domain-level checks only, no SMTP probing. Classification tells you what kind of signup this is; your confirmation email still proves ownership. Addresses are checked in real time and never stored.</p>
 </body></html>
