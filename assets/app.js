@@ -135,3 +135,6 @@
     });
   }
 })();
+
+/* Tool Tasting newsletter link in the shared footer. */
+(function () { function add() { var f = document.querySelector('footer'); if (!f || f.querySelector('a[href="https://buttondown.com/tool-tasting"]')) return; var s = document.createElement('span'); s.innerHTML = ' &middot; <a href="https://buttondown.com/tool-tasting">Tool Tasting newsletter</a>'; f.appendChild(s); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add(); })();
