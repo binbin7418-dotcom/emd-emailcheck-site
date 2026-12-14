@@ -75,5 +75,15 @@ EmailCheck) is available on Gumroad; the credits never expire.
 - /questions/how-to-verify-an-email-address-for-free/
 - /questions/can-you-verify-an-email-address-without-sending-an-email/
 - /questions/what-makes-an-email-address-valid/
+- /dmarc-checker/ — free DMARC, SPF and DKIM check for any domain
+- /csv-import-preflight/ — catch CRM import conflicts before you import
+- /trial-abuse-checker/ — find email aliases that are the same inbox
+- /email-bounce-checker/ — check whether an address will bounce
+- /signup-email-classification/ — classify signup emails as company, personal or disposable
+- /docs/signup-gating/ — gate signups by email classification to prevent trial abuse
+- /compare/emailcheck-vs-millionverifier/ — EmailCheck vs MillionVerifier compared on price, billing and depth
+- /questions/how-accurate-is-bulk-email-verification/
+- /questions/how-to-fix-email-address-typos-in-a-mailing-list/
+- /questions/how-to-verify-catch-all-email-addresses/
 
 Contact: binbin7418@gmail.com
