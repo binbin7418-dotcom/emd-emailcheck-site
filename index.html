@@ -513,13 +513,13 @@
   --link-outline: none !important;
 }</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Email Checker — Free, With a 0–100 Risk Score | EmailCheck</title>
-<meta name="description" content="Check any email address free: EmailCheck scores it 0–100 from syntax, MX, disposable, role and typo signals — one address, or batches of up to 100 per call. Free tier: 100 checks a month, no card.">
+<title>EmailCheck — Email Verification API with a 0–100 Risk Score</title>
+<meta name="description" content="EmailCheck is an email verification API with a 0–100 risk score — syntax, MX, disposable, role and typo checks, for one address or batches of up to 100.">
 <link rel="canonical" href="https://email.newkwlab.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EmailCheck">
-<meta property="og:title" content="Email Checker — Free, With a 0–100 Risk Score | EmailCheck">
-<meta property="og:description" content="Check any email address free: EmailCheck scores it 0–100 from syntax, MX, disposable, role and typo signals — one address, or batches of up to 100 per call. Free tier: 100 checks a month, no card.">
+<meta property="og:title" content="EmailCheck — Email Verification API with a 0–100 Risk Score">
+<meta property="og:description" content="Email verification with a 0–100 score, typo suggestions and batch checks up to 100 — syntax, MX routing, disposable and role signals, domain age and catch-all risk on every address.">
 <meta property="og:url" content="https://email.newkwlab.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230C1430'/%3E%3Cpath d='M3 6.5C3 5.67 3.67 5 4.5 5h15c.83 0 1.5.67 1.5 1.5v11c0 .83-.67 1.5-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Z' stroke='%23F5B400' stroke-width='1.6'/%3E%3Cpath d='M4 6.5 12 13l8-6.5' stroke='%23F5B400' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script type="application/ld+json">
@@ -544,7 +544,7 @@
    "@id": "https://email.newkwlab.com/#website",
    "url": "https://email.newkwlab.com/",
    "name": "EmailCheck",
-   "publisher": { "@id": "https://newkwlab.com/#organization" },      "dateModified":"2026-12-12"
+   "publisher": { "@id": "https://newkwlab.com/#organization" }
   },
   {
    "@type": "Product",
@@ -579,8 +579,7 @@
     { "@type": "Question", "name": "Can I check an email address for free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The checkers on this site are free — 100 checks a month, no account and no card. On RapidAPI the BASIC plan is free at 100 checks a month; on api.market there is a 7-day free trial with 100 calls." } },
     { "@type": "Question", "name": "What does EmailCheck return for a catch-all domain?", "acceptedAnswer": { "@type": "Answer", "text": "A catch-all domain accepts mail for any address, so MX alone cannot prove a mailbox exists. EmailCheck returns a catch-all risk signal with the score, and the verdict reflects that risk instead of claiming a hard valid." } },
     { "@type": "Question", "name": "Do you store the addresses I check?", "acceptedAnswer": { "@type": "Answer", "text": "No. Addresses are checked in real time and never stored — closing the tab clears your list." } },
-    { "@type": "Question", "name": "What happens if one address in a batch is malformed?", "acceptedAnswer": { "@type": "Answer", "text": "Only that entry is marked invalid. The batch still succeeds and returns a structured result for every row, with summary counts per verdict — never an empty response in place of an answer." } },
-    { "@type": "Question", "name": "How can I test the email verification API before paying?", "acceptedAnswer": { "@type": "Answer", "text": "Run one address in the free checker on this page (no sign-up), or call the API on the free tier: 100 checks a month on RapidAPI, no card required. Example real result checked 2026-12-13: admin@stripe.com returned mxFound=true, verdict risky, score 75, catchAllRisk=possible — the domain accepts mail, but MX alone does not prove a specific mailbox exists, so EmailCheck reports domain-level deliverability signals and signup-risk flags rather than promising the mailbox is real." } }
+    { "@type": "Question", "name": "What happens if one address in a batch is malformed?", "acceptedAnswer": { "@type": "Answer", "text": "Only that entry is marked invalid. The batch still succeeds and returns a structured result for every row, with summary counts per verdict — never an empty response in place of an answer." } }
    ]
   }
  ]
@@ -943,7 +942,7 @@ noscript .js-only{display:none;}
       <div class="nav-links">
         <a class="hide-mobile" href="#pricing"><span class="le">Pricing</span><span class="lz">价格</span></a>
         <a class="hide-mobile" href="questions/best-email-verification-api/"><span class="le">Questions</span><span class="lz">问题页</span></a>
-        <a class="hide-mobile" href="bulk-email-checker/"><span class="le">Bulk checker</span><span class="lz">批量检查</span></a><a class="hide-mobile" href="docs/signup-gating/"><span class="le">Signup guide</span><span class="lz">注册教程</span></a>
+        <a class="hide-mobile" href="bulk-email-checker/"><span class="le">Bulk checker</span><span class="lz">批量检查</span></a>
         <a class="hide-mobile" href="free-email-checker/"><span class="le">Free email checker</span><span class="lz">免费检查</span></a>
         <a class="hide-mobile" href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api" rel="noopener">RapidAPI</a>
       </div>
@@ -957,12 +956,15 @@ noscript .js-only{display:none;}
   <div class="hero-in">
     <span class="crumb"><span class="le">Email verification API</span><span class="lz">邮箱验证 API</span></span>
     <h1>
-      <span class="le">Check any email address — free, in seconds</span>
+      <span class="le">Email verification that tells you exactly what it checked</span>
       <span class="lz">把「到底查了什么」写清楚的邮箱验证 API</span>
     </h1>
     <h2><span class="le">Validate Addresses Instantly</span><span class="lz">即时验证地址</span></h2>
+    <p class="lede le">EmailCheck is an email verification API that checks an address end to end — syntax, MX routing, disposable and role-account signals, likely typos with a correction, domain age from registration records, and a catch-all risk signal — and returns a 0–100 score with a valid / risky / invalid / unknown verdict, for one address or a batch of up to 100. Free tier: 100 checks a month on RapidAPI; PRO is $9/month for 10,000.</p>
+    <p class="lede lz">EmailCheck 是一个邮箱验证 API，把一个地址从头查到尾——格式、MX 路由、一次性与角色账号信号、疑似拼写错误及纠正建议、来自注册记录的域名年龄、catch-all 风险信号——返回 0–100 分与 valid / risky / invalid / unknown 裁决，支持单条或一次最多 100 条批量。免费档：RapidAPI 上每月 100 次；PRO 为 $9/月、10,000 次。</p>
+
     <div class="toolcard fade-in js-anim" aria-label="Free email check">
-      <p class="hint le">Enter an address to check it free — no sign-up. Got a list? <a href="bulk-email-checker/"><b>Check up to 100 at once →</b></a></p>
+      <p class="hint le">Enter an address below to try our free email check. No sign-up.</p>
       <p class="hint lz">在下面输入地址，免费试一次验证。不用注册。</p>
       <form id="ec-form">
         <label class="visually-hidden" for="ec-email">Email address</label>
@@ -977,6 +979,7 @@ noscript .js-only{display:none;}
       </div>
       <p class="err" id="ec-error" role="alert"></p>
       <div class="result" id="ec-result" aria-live="polite"></div>
+    <p class="le" style="margin-top:14px"><strong>Need more?</strong> One-time pack, no subscription: <a href="https://newkwlab.com/emailcheck-pack/">US$9 / 5,000 checks</a>. Free web batches are up to 100 addresses; RapidAPI free tier is 100 requests/month.</p><p class="lz" style="margin-top:14px"><strong>需要更多？</strong>免订阅一次性包：<a href="https://newkwlab.com/emailcheck-pack/">US$9 / 5,000 条</a>。</p>
 
       <div class="toolcard-upsell">
         <p class="le">Got more than one email address to verify?</p>
@@ -984,19 +987,11 @@ noscript .js-only{display:none;}
         <a class="btn btn-secondary btn-block" href="bulk-email-checker/">
           <span class="le">Upload your list →</span><span class="lz">上传名单 →</span>
         </a>
-                <p class="le">Or in your code: <a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api" rel="noopener">POST /validate/batch</a> — 100 addresses per request, billed as one request.</p>
-                <p class="lz">或者在代码里：<a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api" rel="noopener">POST /validate/batch</a>——一次 100 条、整批只算 1 次请求。</p>
-        </div>
+      </div>
     </div>
 
-    <p class="lede le">EmailCheck is an email verification API that checks an address end to end — syntax, MX routing, disposable and role-account signals, likely typos with a correction, domain age from registration records, and a catch-all risk signal — and returns a 0–100 score with a valid / risky / invalid / unknown verdict, for one address or a batch of up to 100. Free tier: 100 checks a month on RapidAPI; PRO is $9/month for 10,000.</p>
-    <p class="lede lz">EmailCheck 是一个邮箱验证 API，把一个地址从头查到尾——格式、MX 路由、一次性与角色账号信号、疑似拼写错误及纠正建议、来自注册记录的域名年龄、catch-all 风险信号——返回 0–100 分与 valid / risky / invalid / unknown 裁决，支持单条或一次最多 100 条批量。免费档：RapidAPI 上每月 100 次；PRO 为 $9/月、10,000 次。</p>
-
-    <p class="lede le">You can test the email verification API before paying: run one address in the free checker above (no sign-up), or call it from code on the free tier — 100 checks a month on RapidAPI, no card. A real test result, checked 2026-12-13: <code>admin@stripe.com</code> returned <code>mxFound=true</code>, verdict <code>risky</code>, score 75, <code>catchAllRisk=possible</code> — the domain accepts mail, but that alone does not prove a specific mailbox exists, so the score reports domain-level deliverability signals and the verdict flags signup risk instead of promising the mailbox is real.</p>
-    <p class="lede lz">付费前可以先实测这个邮箱验证 API：在上方免费检查器里查一条地址（不用注册），或用免费档在代码里调用——RapidAPI 每月 100 次，不需要信用卡。真实实测结果（2026-12-13）：<code>admin@stripe.com</code> 返回 <code>mxFound=true</code>、裁决 <code>risky</code>、75 分、<code>catchAllRisk=possible</code>——域名能收信，但这本身证明不了某个具体邮箱存在，所以分数报的是域名级收信线索、裁决标的是注册风险，不承诺邮箱真实存在。</p>
-
-    <p class="hero-foot le">Free tier: 100 checks a month on RapidAPI, no card required. Failed checks don't count against your quota.</p>
-    <p class="hero-foot lz">免费档：RapidAPI 每月 100 次，不需要信用卡。检查失败不扣额度。</p>
+    <p class="hero-foot le">Free tier: 100 checks a month on RapidAPI, no card required.</p>
+    <p class="hero-foot lz">免费档：RapidAPI 每月 100 次，不需要信用卡。</p>
   </div>
 </section>
 
@@ -1097,8 +1092,8 @@ noscript .js-only{display:none;}
         <a class="plan-link" href="https://api.market/store/visionwell" rel="noopener"><span class="le">Find EmailCheck on api.market →</span><span class="lz">去 api.market 找 EmailCheck →</span></a>
       </div>
     </div>
-    <p class="le" style="font-size: 13.5px; color: var(--muted); margin-top: 16px;">The free tiers differ on purpose: RapidAPI gives 100 calls every month; api.market gives a 7-day trial with 100 calls. A Zyla listing has also been submitted and is under review.</p>
-    <p class="lz" style="font-size: 13.5px; color: var(--muted); margin-top: 16px;">两处免费口径不一样，别看混：RapidAPI 是每月 100 次；api.market 是 7 天试用共 100 次。Zyla 也已提交，正在审核中。</p>
+    <p class="le" style="font-size: 13.5px; color: var(--muted); margin-top: 16px;">The free tiers differ on purpose: RapidAPI gives 100 calls every month; api.market gives a 7-day trial with 100 calls.</p>
+    <p class="lz" style="font-size: 13.5px; color: var(--muted); margin-top: 16px;">两处免费口径不一样，别看混：RapidAPI 是每月 100 次；api.market 是 7 天试用共 100 次。</p>
   </section>
 
   <!-- ============ QUESTIONS ============ -->
@@ -1109,7 +1104,6 @@ noscript .js-only{display:none;}
     </div>
     <ul class="qlist">
       <li><a href="questions/can-a-catch-all-email-address-be-verified/">Catch all email checker — check if a domain accepts all mail</a></li>
-      <li><a href="catch-all-email-checker/">Free catch-all email checker — test one address against a catch-all domain</a></li>
       <li><a href="questions/best-email-verification-api/">What is the best email verification API?</a></li>
       <li><a href="questions/why-do-verifiers-charge-full-price-for-unknown-results/">Why does my email verifier charge full price for "unknown" and catch-all results?</a></li>
       <li><a href="questions/can-a-catch-all-email-address-be-verified/">Can a catch-all email address actually be verified?</a></li>
@@ -1123,36 +1117,13 @@ noscript .js-only{display:none;}
       <li><a href="questions/why-do-emails-bounce/">Why do emails bounce, and what can I check before I send?</a></li>
       <li><a href="questions/verify-emails-at-signup-with-an-api/">How do I verify emails at signup with an API?</a></li>
       <li><a href="compare/emailcheck-vs-disify/">EmailCheck vs Disify — email verification APIs compared</a></li>
-      <li><a href="emailcheck-vs-reoon/">EmailCheck vs Reoon — price, batch billing and checks compared</a></li>
-      <li><a href="compare/">Compare EmailCheck with ZeroBounce, NeverBounce and more</a></li>
-      <li><a href="dmarc-checker/">DMARC checker — look up a domain's DMARC record, free</a></li>
-      <li><a href="zerobounce-alternatives/">What is a cheaper ZeroBounce alternative for email verification?</a></li>
+      <li><a href="questions/zerobounce-alternative/">What is a cheaper ZeroBounce alternative for email verification?</a></li>
       <li><a href="questions/how-accurate-is-bulk-email-verification/">How accurate is bulk email verification?</a></li>
       <li><a href="questions/how-to-fix-email-address-typos-in-a-mailing-list/">How do I fix email address typos in a mailing list?</a></li>
       <li><a href="questions/how-to-verify-catch-all-email-addresses/">How do you verify a catch-all email address?</a></li>
       <li><a href="questions/how-to-verify-an-email-address/">How do I verify an email address?</a></li>
       <li><a href="questions/what-is-bulk-email-verification/">What is bulk email verification?</a></li>
-      <li><a href="email-bounce-checker/">Email bounce checker - check if an address will bounce</a></li>
-      <li><a href="trial-abuse-checker/">Trial abuse checker - find aliases of the same inbox</a></li>
-      <li><a href="csv-import-preflight/">CSV import preflight - check a list before you import</a></li>
-      <li><a href="signup-email-classification/">Signup email classification - company, personal or disposable</a></li>
     </ul>
-  </section>
-
-  <!-- ============ NEXT STEP ============ -->
-  <section class="section" id="next-step">
-    <h2>Take the next step</h2>
-    <p>Use these checks in your own signup form or pipeline — get a free API key: 100 checks a month, no card required. <a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api?utm_source=email-site&amp;utm_medium=referral&amp;utm_campaign=20261209-cta" rel="noopener">Get a free API key on RapidAPI →</a></p>
-    <p>Prefer the terminal? Run the same checks from your command line with the free EmailCheck skill — the local checks need no key. <a href="https://github.com/binbin7418-dotcom/emailcheck-diagnose" rel="noopener">Install the free skill →</a></p>
-    <p>Want new free tools first? Leave your email and we will send them.</p>
-    <form class="ec-lead" data-source="emailcheck-home" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 0">
-      <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="padding:8px 10px;border:1px solid #bbb;border-radius:6px;min-width:230px">
-      <button type="submit" style="padding:8px 14px;border:0;border-radius:6px;background:#111;color:#fff;cursor:pointer">Get free tools first</button>
-      <span class="ec-lead-msg" role="status" style="font-size:14px"></span>
-    </form>
-    <script>
-    (function(){var f=document.querySelector('form.ec-lead[data-source="emailcheck-home"]');if(!f||f.dataset.bound)return;f.dataset.bound="1";f.addEventListener("submit",function(e){e.preventDefault();var m=f.querySelector(".ec-lead-msg");fetch("https://eccount.pages.dev/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:f.email.value.trim(),source:f.dataset.source})}).then(function(r){if(!r.ok)throw new Error("bad");m.textContent="Thanks \u2014 you are on the list.";f.email.value="";}).catch(function(){m.textContent="That email does not look right \u2014 please check it and try again.";});});})();
-    </script>
   </section>
 
   <!-- ============ FAQ ============ -->
@@ -1201,11 +1172,6 @@ noscript .js-only{display:none;}
       <p class="le">Only that entry is marked invalid. The batch still succeeds and returns a structured result for every row, with summary counts per verdict — never an empty response in place of an answer.</p>
       <p class="lz">只有那一条会被标成 invalid。整批照常成功，每行都返回结构化结果，并给出各裁决的汇总计数——不会拿一个空响应代替答案。</p>
     </details>
-    <details>
-      <summary><span class="le">How can I test the email verification API before paying?</span><span class="lz">付费前怎么实测这个邮箱验证 API？</span></summary>
-      <p class="le">Run one address in the free checker at the top of this page (no sign-up), or call the API on the free tier — 100 checks a month on RapidAPI, no card required. Example real result, checked 2026-12-13: <code>admin@stripe.com</code> returned <code>mxFound=true</code>, verdict <code>risky</code>, score 75, <code>catchAllRisk=possible</code>. The domain accepts mail, but MX alone does not prove a specific mailbox exists, so EmailCheck reports domain-level deliverability signals and signup-risk flags rather than promising the mailbox is real; for signup flows, still send a confirmation email.</p>
-      <p class="lz">在本页顶部的免费检查器里查一条地址（不用注册），或用免费档调用 API——RapidAPI 每月 100 次，不需要信用卡。真实实测例子（2026-12-13）：<code>admin@stripe.com</code> 返回 <code>mxFound=true</code>、裁决 <code>risky</code>、75 分、<code>catchAllRisk=possible</code>。域名能收信，但 MX 本身证明不了某个具体邮箱存在，所以 EmailCheck 报的是域名级收信线索与注册风险标记，不承诺邮箱真实存在；注册场景仍应发确认邮件。</p>
-    </details>
   </section>
 
 </main>
@@ -1213,8 +1179,7 @@ noscript .js-only{display:none;}
 <footer>
   <div class="foot-in">
     <span>EmailCheck — email verification with a 0–100 risk score. <span class="le">What the response says is what was actually checked.</span><span class="lz">响应里写的，就是实际查过的。</span></span>
-    <span><a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api" rel="noopener">RapidAPI</a> · <a href="llms.txt">llms.txt</a> · binbin7418@gmail.com · <a href="https://buttondown.com/tool-tasting">Tool Tasting newsletter</a></span> <span>Last updated: December 15, 2026</span>
-    <span><a href="https://launched.tools/tools/emailcheck" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid #e5e7eb;border-radius:999px;background:#ffffff;color:#111827;font-size:13px;font-weight:600;text-decoration:none">Featured on launched.tools</a></span>
+    <span><a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api" rel="noopener">RapidAPI</a> · <a href="llms.txt">llms.txt</a> · support@newkwlab.com</span>
   </div>
 </footer>
 
@@ -1254,21 +1219,7 @@ noscript .js-only{display:none;}
   var errEl = document.getElementById('ec-error');
   var resultEl = document.getElementById('ec-result');
 
-  function buildReport(email, data){
-    var lines = ['## Email check: ' + email, '',
-      '- Verdict: **' + ((data && data.verdict) || 'unknown') + '**',
-      '- Score: ' + (data && data.score != null ? data.score + ' / 100' : '—')];
-    if (data && data.suggestion) lines.push('- Suggestion: ' + data.suggestion);
-    if (data && data.checks && data.checks.nullMx) lines.push('- Null MX: this domain declares that it accepts no mail');
-    if (data && data.checks && data.checks.implicitMx) lines.push('- No MX records: delivery falls back to the domain address records (implicit MX)');
-    if (data && data.catchAllRisk) lines.push('- Catch-all risk: ' + data.catchAllRisk);
-    if (data && data.domainAgeDays != null) lines.push('- Domain age: ' + data.domainAgeDays + ' days (RDAP)');
-    lines.push('- Checked: ' + new Date().toISOString(), '',
-      'Checked with EmailCheck — https://email.newkwlab.com/?utm_source=report&utm_medium=referral&utm_campaign=copy-report');
-    return lines.join('\n');
-  }
-
-  function renderResult(data, email){
+  function renderResult(data){
     var verdict = (data && data.verdict) || 'unknown';
     var cls = verdict === 'valid' ? 'valid' : (verdict === 'invalid' ? 'invalid' : 'risky');
     var html = '<div class="result-card ' + cls + '">' +
@@ -1276,32 +1227,10 @@ noscript .js-only{display:none;}
       '<div class="result-score">score: ' + (data.score != null ? data.score : '—') + '</div>' +
       '<ul class="result-list">' +
       (data.suggestion ? '<li>suggestion: ' + data.suggestion + '</li>' : '') +
-      (data.checks && data.checks.nullMx ? '<li>null MX: this domain declares that it accepts no mail</li>' : '') +
-      (data.checks && data.checks.implicitMx ? '<li>no MX records: delivery falls back to the domain\u2019s address records (implicit MX)</li>' : '') +
       (data.catchAllRisk ? '<li>catch-all risk: ' + data.catchAllRisk + '</li>' : '') +
       (data.domainAgeDays != null ? '<li>domain age: ' + data.domainAgeDays + ' days (RDAP)</li>' : '') +
-      '</ul>' +
-      '<button class="btn btn-secondary" type="button" id="ec-copy-report" style="margin-top:10px;">Copy report (Markdown)</button>' +
-      '</div>';
+      '</ul></div>';
     resultEl.innerHTML = html;
-    var copyBtn = document.getElementById('ec-copy-report');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', function(){
-        var report = buildReport(email || '', data);
-        function done(){ copyBtn.textContent = 'Copied \u2713'; setTimeout(function(){ copyBtn.textContent = 'Copy report (Markdown)'; }, 2000); }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(report).then(done).catch(function(){ fallbackCopy(report); done(); });
-        } else { fallbackCopy(report); done(); }
-      });
-    }
-  }
-
-  function fallbackCopy(text){
-    var ta = document.createElement('textarea');
-    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); } catch (e) {}
-    document.body.removeChild(ta);
   }
 
   if (form) {
@@ -1318,34 +1247,19 @@ noscript .js-only{display:none;}
       // Same endpoint/contract as the production homepage checker (/validate).
       // Replace ENDPOINT with the real production base URL at deploy time — unchanged from current site.
       var ENDPOINT = 'https://emailcheck-api.pages.dev/validate?email=' + encodeURIComponent(email);
-      // Fail-open timeout (2026-12-07): give up at 5s; the address is then
-      // treated as unknown, never as invalid.
-      var ctl = ('AbortController' in window) ? new AbortController() : null;
-      var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 5000) : null;
-      fetch(ENDPOINT, ctl ? { signal: ctl.signal } : undefined)
-        .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-        .then(function(data){ renderResult(data, email); if (data && data.verdict && !data.error) { ecCount('check'); if (data.rdapStatus === 'timeout' || data.rdapStatus === 'unavailable') ecCount('timeout'); } })
-        .catch(function(err){
-          if (err && err.name === 'AbortError') { errEl.textContent = 'The check timed out after 5 seconds — treat this address as unknown, not invalid, and let the signup continue.'; }
-          else { errEl.textContent = 'Could not reach the checker right now — please try again.'; }
+      fetch(ENDPOINT)
+        .then(function(r){ return r.json(); })
+        .then(function(data){ renderResult(data); })
+        .catch(function(){
+          errEl.textContent = 'Could not reach the checker right now — please try again.';
         })
         .finally(function(){
-          if (timer) clearTimeout(timer);
           btn.disabled = false;
           btn.innerHTML = originalText;
         });
     });
   }
 
-  function ecCount(ev) {
-    try {
-      var internal = (location.hash || '').indexOf('selftest') > -1;
-      var body = JSON.stringify({ event: ev, page: 'home', internal: internal });
-      if (navigator.sendBeacon) { navigator.sendBeacon('https://eccount.pages.dev/count', new Blob([body], { type: 'text/plain' })); }
-    } catch (e) {}
-  }
-  document.querySelectorAll('a[href*="bulk-email-checker"]').forEach(function (a) { a.addEventListener('click', function () { ecCount('bulk_click'); }); });
-  document.querySelectorAll('a[href*="rapidapi.com/binbin7418/api/emailcheck"]').forEach(function (a) { a.addEventListener('click', function () { ecCount('rapidapi_click'); }); });
   // ---- play entrance animation once, after full render (per html_design guidance) ----
   document.querySelectorAll('.fade-in').forEach(function(el){ el.classList.add('js-anim'); });
 })();
