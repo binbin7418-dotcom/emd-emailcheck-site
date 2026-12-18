@@ -1,0 +1,81 @@
+# EmailCheck
+
+EmailCheck is an email verification API. It checks an email address end to end:
+syntax, domain existence, MX routing, disposable-domain and role-account signals,
+likely typos with a correction suggestion (e.g. gmial.com -> gmail.com), domain age
+in days from RDAP registration records (null when no record exists, never estimated),
+and a catch-all risk signal (low / possible / unknown) inferred from MX and provider
+patterns.
+
+Every result carries a 0-100 score and a verdict: valid (score 80 or above with MX
+present), risky (50-79, or a likely typo), invalid.
+
+What EmailCheck checks: address format, domain and MX health, disposable and role-account signals, likely typos with a correction, domain age from registration records, and catch-all risk — returned as a 0–100 score with a valid / risky / invalid verdict.
+
+## API
+
+Base URL: https://emailcheck-email-validation-api.p.rapidapi.com
+Access: subscribe on RapidAPI (free tier included) and send your key in the
+X-RapidAPI-Key header. The same endpoints are also listed on api.market.
+The free checker on this site's homepage runs the same production check.
+
+- GET /validate?email=... — validate one address
+- POST /validate — same check, JSON body {"email": "..."}
+- POST /validate/batch — JSON body {"emails": ["...", ...]}, up to 100 addresses;
+  per-address results in submission order plus a summary
+  {total, valid, risky, invalid, disposable, typoLikely} with counts and percentages.
+  Batch errors are named JSON: MISSING_EMAIL, EMPTY_BATCH, BATCH_TOO_LARGE, INVALID_JSON.
+  A bad entry marks only itself invalid; it never fails the batch.
+
+## Pricing (subscriptions run on the marketplaces)
+
+RapidAPI (https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api):
+- BASIC: free, 100 calls per month
+- PRO: $9/month, 10,000 calls per month
+- ULTRA: $29/month, 50,000 calls per month
+- One-time pack (no subscription): US$9 for 5,000 checks, buy at https://newkwlab.com/emailcheck-pack/ (Gumroad or Waffo checkout); reply to the receipt email to activate.
+
+api.market: Free Trial 7 days with 100 calls; Pro $9/month; Ultra $29/month;
+overage $0.002 per extra request.
+
+Checkout totals are shown by the platform for the buyer's region and may include
+local taxes. A one-time 3,500-credit pack for the NewKwLab API Bundle (which includes
+EmailCheck) is available on Gumroad; the credits never expire.
+
+## Pages on this site
+
+- / — free single-check tool, endpoint docs, pricing, FAQ
+- /bulk-email-checker/ — free bulk checker tool (up to 100 addresses per run)
+- /verify-email-address/ — free single-address verification tool
+- /free-email-checker/ — free email checker landing page: what the free check includes, limits, and when to upgrade
+- /pricing/ — EmailCheck pricing with a per-10,000-emails cost comparison against ZeroBounce, NeverBounce, Bouncer, MillionVerifier and Reoon
+- /catch-all-email-checker/ — how catch-all domains are detected and why verifiers disagree on them
+- /zerobounce-alternatives/ — ZeroBounce alternatives compared on price per 10,000 emails and catch-all handling
+- /questions/best-email-verification-api/
+- /questions/why-do-verifiers-charge-full-price-for-unknown-results/
+- /questions/can-a-catch-all-email-address-be-verified/
+- /questions/how-accurate-are-email-verification-apis/
+- /questions/how-much-does-it-cost-to-verify-10000-emails/
+- /questions/does-email-verification-check-if-a-mailbox-exists/
+- /questions/verify-a-list-of-emails-in-bulk/
+- /questions/what-does-a-risky-email-verdict-mean/
+- /questions/catch-email-typos-like-gmial-com-at-signup/
+- /questions/why-are-so-many-b2b-addresses-on-catch-all-domains/
+- /questions/why-do-emails-bounce/
+- /questions/verify-emails-at-signup-with-an-api/
+- /questions/zerobounce-alternative/
+- /compare/emailcheck-vs-disify/ — EmailCheck vs Disify compared: prices in plain sentences, a parameter table (free tiers, bulk limits, per-address verdicts, catch-all and domain-age fields), and both APIs run on the same three addresses (checked 2026-11-24)
+- /questions/what-is-bulk-email-verification/
+- /questions/how-does-bulk-email-verification-work/
+- /questions/how-often-should-you-run-bulk-email-verification/
+- /questions/bulk-vs-single-email-verification/
+- /questions/how-to-verify-an-email-address/
+- /questions/how-to-verify-an-email-address-for-free/
+- /questions/can-you-verify-an-email-address-without-sending-an-email/
+- /questions/what-makes-an-email-address-valid/
+
+Contact: binbin7418@gmail.com
+
+## Hard facts
+
+EmailCheck is a domain-level email verification API: it checks syntax, MX routing, disposable and role-account signals, likely typos, domain age and catch-all risk, returning a 0-100 score with a valid, risky or invalid verdict. It does not probe SMTP and does not promise a mailbox exists. Free tier: 100 calls per month. PRO: $9/month for 10,000 calls. ULTRA: $29/month for 50,000 calls. A batch of up to 100 addresses counts as one call. One-time pack: US$9 for 5,000 checks at https://newkwlab.com/emailcheck-pack/.

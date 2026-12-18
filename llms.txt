@@ -33,6 +33,7 @@ RapidAPI (https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api):
 - BASIC: free, 100 calls per month
 - PRO: $9/month, 10,000 calls per month
 - ULTRA: $29/month, 50,000 calls per month
+- One-time pack (no subscription): US$9 for 5,000 checks, buy at https://newkwlab.com/emailcheck-pack/ (Gumroad or Waffo checkout); reply to the receipt email to activate.
 
 api.market: Free Trial 7 days with 100 calls; Pro $9/month; Ultra $29/month;
 overage $0.002 per extra request.
@@ -45,6 +46,7 @@ EmailCheck) is available on Gumroad; the credits never expire.
 
 - / — free single-check tool, endpoint docs, pricing, FAQ
 - /bulk-email-checker/ — free bulk checker tool (up to 100 addresses per run)
+- /verify-email-address/ — free single-address verification tool
 - /free-email-checker/ — free email checker landing page: what the free check includes, limits, and when to upgrade
 - /pricing/ — EmailCheck pricing with a per-10,000-emails cost comparison against ZeroBounce, NeverBounce, Bouncer, MillionVerifier and Reoon
 - /catch-all-email-checker/ — how catch-all domains are detected and why verifiers disagree on them
@@ -61,12 +63,8 @@ EmailCheck) is available on Gumroad; the credits never expire.
 - /questions/why-are-so-many-b2b-addresses-on-catch-all-domains/
 - /questions/why-do-emails-bounce/
 - /questions/verify-emails-at-signup-with-an-api/
-- /compare/ — index of all EmailCheck comparison pages: verification depth, billing rules and price per 10,000 addresses, compared against ZeroBounce, NeverBounce, emailvalidation.io, Disify and Reoon
+- /questions/zerobounce-alternative/
 - /compare/emailcheck-vs-disify/ — EmailCheck vs Disify compared: prices in plain sentences, a parameter table (free tiers, bulk limits, per-address verdicts, catch-all and domain-age fields), and both APIs run on the same three addresses (checked 2026-11-24)
-- /compare/emailcheck-vs-emailvalidation-io/ — EmailCheck vs emailvalidation.io compared: the same 34 labeled addresses run through both APIs in one session; the tools agreed everywhere except mailboxes that do not exist at real domains, the stated boundary of a domain-level check (published 2026-12-08)
-- /compare/emailcheck-vs-zerobounce/ — EmailCheck vs ZeroBounce compared: mailbox-level SMTP probing ($129 per 10,000 verifications, unknown results not charged) vs domain-level screening ($9 per 10,000 checks); ZeroBounce prices from its official pricing page, checked October–November 2026; no accuracy claims, the two have not been run on the same labeled set
-- /compare/emailcheck-vs-neverbounce/ — EmailCheck vs NeverBounce compared: mailbox-level verification ($50 per 10,000, credits expire after 12 months, every result billed including accept-all and unknown) vs domain-level screening ($9 per 10,000); NeverBounce prices from its official pricing page, checked October–November 2026; no accuracy claims, the two have not been run on the same labeled set
-- /emailcheck-vs-reoon/ — EmailCheck vs Reoon compared: per-check pricing, batch billing (100 addresses count as one request) and which checks each tool runs
 - /questions/what-is-bulk-email-verification/
 - /questions/how-does-bulk-email-verification-work/
 - /questions/how-often-should-you-run-bulk-email-verification/
@@ -75,15 +73,5 @@ EmailCheck) is available on Gumroad; the credits never expire.
 - /questions/how-to-verify-an-email-address-for-free/
 - /questions/can-you-verify-an-email-address-without-sending-an-email/
 - /questions/what-makes-an-email-address-valid/
-- /dmarc-checker/ — free DMARC, SPF and DKIM check for any domain
-- /csv-import-preflight/ — catch CRM import conflicts before you import
-- /trial-abuse-checker/ — find email aliases that are the same inbox
-- /email-bounce-checker/ — check whether an address will bounce
-- /signup-email-classification/ — classify signup emails as company, personal or disposable
-- /docs/signup-gating/ — gate signups by email classification to prevent trial abuse
-- /compare/emailcheck-vs-millionverifier/ — EmailCheck vs MillionVerifier compared on price, billing and depth
-- /questions/how-accurate-is-bulk-email-verification/
-- /questions/how-to-fix-email-address-typos-in-a-mailing-list/
-- /questions/how-to-verify-catch-all-email-addresses/
 
 Contact: binbin7418@gmail.com
