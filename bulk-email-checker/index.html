@@ -396,7 +396,8 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
       failed: 'The check did not complete. The API may be unreachable from this browser right now — try again in a moment, or run the same check from the RapidAPI listing.',
       rSyntax: 'Not a valid address format', rDomain: 'Domain does not exist', rMx: 'No MX records',
       rTypo: 'Likely typo — did you mean {s}?', rDisposable: 'Disposable (throwaway) domain', rRole: 'Role account',
-      rCatchall: 'Catch-all risk possible', rOk: 'MX found; no risk signals' },
+      rCatchall: 'Catch-all risk possible', rOk: 'MX found; no risk signals',
+      guide: 'What to do next: Valid = keep and send. Risky = review first (fix typos, segment role/disposable, keep out of a first cold send). Invalid = cannot confirm this address can receive mail — remove it before sending.' },
     zh: { checking: '检查中…', check: '验证这批名单', total: '共', valid: '有效', risky: '有风险', invalid: '无效',
       disposable: '一次性', typos: '疑似拼错', address: '地址', verdict: '裁决', score: '分数', why: '原因',
       truncated: '你的名单有 {n} 条——只验了前 100 条（每轮上限）。其余请按每 100 条分片。',
@@ -404,7 +405,8 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
       failed: '这次检查没跑完。当前浏览器可能连不上 API——稍后再试，或去 RapidAPI 产品页里跑同样的检查。',
       rSyntax: '地址格式不合法', rDomain: '域名不存在', rMx: '无 MX 记录',
       rTypo: '疑似拼错——你是不是指 {s}？', rDisposable: '一次性域名', rRole: '角色账号',
-      rCatchall: 'catch-all 风险为 possible', rOk: '有 MX；无风险信号' }
+      rCatchall: 'catch-all 风险为 possible', rOk: '有 MX；无风险信号',
+      guide: '下一步：有效＝保留可发；有风险＝先复核（改拼错、角色/一次性地址分段、别放进首次冷发）；无效＝无法确认能收信，发送前移除。' }
   };
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -475,7 +477,7 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
           return '<tr><td>' + esc(r.email) + '</td><td class="v-' + esc(r.verdict) + '">' +
             esc(r.verdict) + '</td><td>' + esc(r.score) + '</td><td>' + esc(reasons(r, t)) + '</td></tr>';
         }).join('');
-        box.innerHTML = (note ? '<p class="note">' + esc(note) + '</p>' : '') + head +
+        box.innerHTML = (note ? '<p class="note">' + esc(note) + '</p>' : '') + head + '<p class="note">' + esc(t.guide) + '</p>' +
           '<table class="bk-table"><tr><th>' + t.address + '</th><th>' + t.verdict + '</th><th>' +
           t.score + '</th><th>' + t.why + '</th></tr>' + rows + '</table>' +
           '<p class="note">' + esc(d.note || '') + '</p>';
