@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email Bounce Cost Calculator — What Bounces Cost Your ESP Bill | EmailCheck</title>
+<meta name="description" content="Free bounce cost calculator: enter your list size and expected bounce rate (default 8%) to see wasted ESP spend per campaign, per month and per year, plus your sender-reputation risk level.">
+<link rel="canonical" href="https://email.newkwlab.com/bounce-cost-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EmailCheck">
+<meta property="og:title" content="Email Bounce Cost Calculator">
+<meta property="og:description" content="Enter list size and expected bounce rate to see wasted ESP spend and sender-reputation risk, live.">
+<meta property="og:url" content="https://email.newkwlab.com/bounce-cost-calculator/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/icon-500.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://email.newkwlab.com/icon-500.png">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.bc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;position:relative}
+@media(max-width:720px){.bc-grid{grid-template-columns:1fr}}
+.bc-field label{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
+.bc-field input[type=number]{width:100%;font-size:17px;padding:11px 13px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;font-family:var(--mono)}
+.bc-field input[type=range]{width:100%;margin-top:10px;accent-color:var(--red)}
+.bc-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:20px;position:relative}
+.bc-card{border:1px solid var(--line);background:#fff;border-radius:4px;padding:14px 16px}
+.bc-card .k{font-size:13px;color:var(--muted)}
+.bc-card .v{font-family:var(--mono);font-size:26px;font-weight:700;line-height:1.3}
+.bc-risk{margin-top:16px;position:relative}
+.bc-risk .stamp{transform:rotate(-2deg)}
+.bc-risk p{margin:4px 0 0}
+.bc-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px;position:relative}
+.bc-cta .btn{text-decoration:none;display:inline-block}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "EmailCheck Bounce Cost Calculator",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "url": "https://email.newkwlab.com/bounce-cost-calculator/",
+   "description": "Estimate wasted ESP spend from email bounces: list size and expected bounce rate in, wasted cost per campaign, month and year plus a sender-reputation risk level out.",
+   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "EmailCheck", "item": "https://email.newkwlab.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Bounce Cost Calculator", "item": "https://email.newkwlab.com/bounce-cost-calculator/" }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How is the wasted ESP cost calculated?",
+     "acceptedAnswer": { "@type": "Answer", "text": "Estimated bounces = list size x bounce rate. Wasted spend per campaign = estimated bounces / 1,000 x your ESP cost per 1,000 sends. Monthly and yearly figures multiply that by your campaigns per month. Every input is editable, so replace the example ESP price with the rate on your own invoice." }
+    },
+    {
+     "@type": "Question",
+     "name": "What bounce rate is dangerous for sender reputation?",
+     "acceptedAnswer": { "@type": "Answer", "text": "As a rule of thumb used by this calculator: up to 2% is low risk, 2-5% is elevated, 5-8% is high, and above 8% is severe — the range where ESPs commonly warn, throttle or suspend senders. Your ESP's own thresholds are the ones that count; check its acceptable-use policy." }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I lower the bounce rate before sending?",
+     "acceptedAnswer": { "@type": "Answer", "text": "Verify the list before the send and remove or segment invalid and risky addresses. You can check up to 100 addresses free per run in the bulk email checker, or clean 5,000 checks for a one-time $9 pack with no subscription. EmailCheck is domain-level verification with no SMTP probing, so it flags undeliverable domains, disposable and role accounts, likely typos and catch-all risk; it does not promise a mailbox exists." }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zo5aswgyjw");
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../">
+      <span class="stampmark">✉</span>
+      <span><b>EmailCheck</b><small>EMAIL VERIFICATION API</small></span>
+    </a>
+    <nav>
+      <a href="../bulk-email-checker/"><span class="le">Bulk checker</span><span class="lz">批量检查</span></a>
+      <a href="../"><span class="le">Free check</span><span class="lz">免费检查</span></a>
+      <a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api" rel="noopener">RapidAPI</a>
+      <button class="langbtn" data-setlang type="button">中文 / EN</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <p class="crumb"><a href="../">EmailCheck</a> / <span class="le">Bounce Cost Calculator</span><span class="lz">退信成本计算器</span></p>
+  <h1><span class="le">Email Bounce Cost Calculator</span><span class="lz">邮件退信成本计算器</span></h1>
+  <p class="lede le">Every bounce is a send your ESP still bills you for — and a mark against your sending domain. Enter your list size and expected bounce rate; the wasted spend and reputation risk update as you type.</p>
+  <p class="lede lz">每封退信，都是 ESP 照样向你收费的一次发送，也是记在你发信域名上的一笔。填入名单条数和预估退信率，浪费的费用与信誉风险实时算出。</p>
+
+  <section class="tool" aria-label="Bounce cost calculator">
+    <div class="bc-grid">
+      <div class="bc-field">
+        <label for="bc-list"><span class="le">List size (addresses)</span><span class="lz">名单条数</span></label>
+        <input type="number" id="bc-list" value="5000" min="0" step="100" inputmode="numeric">
+      </div>
+      <div class="bc-field">
+        <label for="bc-rate"><span class="le">Expected bounce rate (%)</span><span class="lz">预估退信率（%）</span></label>
+        <input type="number" id="bc-rate" value="8" min="0" max="100" step="0.1" inputmode="decimal">
+        <input type="range" id="bc-rate-range" value="8" min="0" max="30" step="0.1" aria-label="Bounce rate slider">
+      </div>
+      <div class="bc-field">
+        <label for="bc-cost"><span class="le">Your ESP cost per 1,000 sends (USD)</span><span class="lz">你的 ESP 每千封费用（美元）</span></label>
+        <input type="number" id="bc-cost" value="10" min="0" step="0.5" inputmode="decimal">
+      </div>
+      <div class="bc-field">
+        <label for="bc-campaigns"><span class="le">Campaigns per month</span><span class="lz">每月发送次数</span></label>
+        <input type="number" id="bc-campaigns" value="4" min="0" step="1" inputmode="numeric">
+      </div>
+    </div>
+
+    <div class="bc-out" aria-live="polite">
+      <div class="bc-card"><div class="k"><span class="le">Estimated bounces per campaign</span><span class="lz">每次发送预估退信</span></div><div class="v" id="bc-bounces">400</div></div>
+      <div class="bc-card"><div class="k"><span class="le">Wasted ESP spend per campaign</span><span class="lz">每次发送浪费的 ESP 费用</span></div><div class="v" id="bc-waste-campaign">$4.00</div></div>
+      <div class="bc-card"><div class="k"><span class="le">Wasted per month</span><span class="lz">每月浪费</span></div><div class="v" id="bc-waste-month">$16.00</div></div>
+      <div class="bc-card"><div class="k"><span class="le">Wasted per year</span><span class="lz">每年浪费</span></div><div class="v" id="bc-waste-year">$192.00</div></div>
+    </div>
+
+    <div class="bc-risk" aria-live="polite">
+      <span class="stamp invalid" id="bc-risk-stamp">High risk</span>
+      <p id="bc-risk-text"></p>
+      <p class="small muted" id="bc-payback"></p>
+    </div>
+
+    <div class="bc-cta">
+      <a class="btn" href="https://pancake.waffo.ai/store/sheetfix-c9l0os0w/checkout/cs_96041175-154c-d185-ed49-a0a6be0f2b9b" rel="noopener"><span class="le">Clean the list first — 5,000 checks for $9</span><span class="lz">先清洗名单 — 5,000 条只要 $9</span></a>
+      <span class="small muted"><span class="le">One-time pack, no subscription · also on</span><span class="lz">一次性包、免订阅 · 也可走</span> <a href="https://binbinster.gumroad.com/l/emailcheck-5000-checks-pack" rel="noopener">Gumroad</a></span>
+    </div>
+    <p class="small muted le" style="position:relative;margin-top:14px">Not ready to pay? Check up to 100 addresses free per run in the <a href="../bulk-email-checker/">bulk email checker</a>, or use the RapidAPI free tier of 100 checks a month.</p>
+    <p class="small muted lz" style="position:relative;margin-top:14px">还不想付费？先在<a href="../bulk-email-checker/">批量检查页</a>免费验 100 条，或用 RapidAPI 每月 100 次的免费档。</p>
+  </section>
+
+  <h2><span class="le">How the estimate works</span><span class="lz">估算方法</span></h2>
+  <p class="le">Estimated bounces = list size × bounce rate. Wasted spend per campaign = estimated bounces ÷ 1,000 × your ESP cost per 1,000 sends; monthly and yearly figures multiply by your campaigns per month. The $10 per 1,000 sends pre-filled above is an editable example, not a quote — replace it with the rate on your own ESP invoice. If your ESP bills per contact instead of per send, use the equivalent per-send rate for one campaign.</p>
+  <p class="lz">预估退信 = 名单条数 × 退信率。每次浪费 = 预估退信 ÷ 1,000 × ESP 每千封费用；月、年数字再乘每月发送次数。预填的每千封 $10 是可改的示例价、不是报价——换成你自己 ESP 账单上的单价。若你的 ESP 按联系人数收费，换算成单次发送的等效单价即可。</p>
+
+  <h2><span class="le">Reputation risk levels</span><span class="lz">信誉风险等级</span></h2>
+  <table>
+    <tr><th><span class="le">Bounce rate</span><span class="lz">退信率</span></th><th><span class="le">Risk level</span><span class="lz">风险等级</span></th><th><span class="le">What it usually means</span><span class="lz">通常意味着</span></th></tr>
+    <tr><td>≤ 2%</td><td><span class="le">Low</span><span class="lz">低</span></td><td><span class="le">Healthy range for a maintained list.</span><span class="lz">维护良好的名单的健康区间。</span></td></tr>
+    <tr><td>2–5%</td><td><span class="le">Elevated</span><span class="lz">偏高</span></td><td><span class="le">Worth cleaning before the next send; watch the trend.</span><span class="lz">下次发送前值得清洗；留意走势。</span></td></tr>
+    <tr><td>5–8%</td><td><span class="le">High</span><span class="lz">高</span></td><td><span class="le">Mailbox providers and ESPs start treating the domain as careless; inbox placement suffers.</span><span class="lz">邮箱服务商与 ESP 开始把该域名视为粗放发送；进箱率受损。</span></td></tr>
+    <tr><td>&gt; 8%</td><td><span class="le">Severe</span><span class="lz">严重</span></td><td><span class="le">The range where ESPs commonly warn, throttle or suspend senders. Clean before sending again.</span><span class="lz">ESP 普遍警告、限流乃至停号的区间。再发之前先清洗。</span></td></tr>
+  </table>
+  <p class="small muted le">These bands are a rule of thumb for planning, not a guarantee: your ESP's own thresholds and mailbox-provider policies are the ones that count.</p>
+  <p class="small muted lz">以上分档是规划用的经验法则、不是保证：真正算数的是你的 ESP 阈值与邮箱服务商政策。</p>
+
+  <h2><span class="le">Lower the rate before you send</span><span class="lz">发送前把退信率降下来</span></h2>
+  <p class="le">Verify the list first and remove or segment the invalid and risky addresses: undeliverable domains, disposable and role accounts, likely typos with a correction, and catch-all risk — each with a 0–100 score and the reason attached. Start free in the <a href="../bulk-email-checker/">bulk email checker</a> (100 addresses per run, CSV export after the results), check a single address on the <a href="../">EmailCheck home page</a>, or clean the whole list with the one-time <a href="https://pancake.waffo.ai/store/sheetfix-c9l0os0w/checkout/cs_96041175-154c-d185-ed49-a0a6be0f2b9b" rel="noopener">5,000-check pack for $9</a> — no subscription.</p>
+  <p class="lz">先验证名单，把 invalid 与 risky 地址移除或分段：无法投递的域名、一次性与角色账号、疑似拼错（附纠正建议）、catch-all 风险——每条带 0–100 分和原因。先在<a href="../bulk-email-checker/">批量检查页</a>免费跑（每轮 100 条、结果后可导出 CSV），或在 <a href="../">EmailCheck 首页</a>查单条，或用一次性<a href="https://pancake.waffo.ai/store/sheetfix-c9l0os0w/checkout/cs_96041175-154c-d185-ed49-a0a6be0f2b9b" rel="noopener">5,000 条 $9 清洗包</a>整份清完——免订阅。</p>
+  <div class="boundary le"><b>Honest boundary:</b> EmailCheck is domain-level verification with no SMTP probing. It flags the signals above; it does not promise a mailbox exists, and cleaning a list lowers bounce risk rather than eliminating it.</div>
+  <div class="boundary lz"><b>诚实边界：</b>EmailCheck 是域名级验证、无 SMTP 探测。它标出上述信号；不承诺邮箱一定存在，清洗名单是降低退信风险、不是归零。</div>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <span>EmailCheck — email verification with a 0–100 risk score. <span class="le">What the response says is what was actually checked.</span><span class="lz">响应里写的，就是实际查过的。</span></span>
+    <span><a href="../bulk-email-checker/"><span class="le">Bulk checker</span><span class="lz">批量检查</span></a> · <a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api" rel="noopener">RapidAPI</a> · <a href="../llms.txt">llms.txt</a> · support@newkwlab.com</span>
+  </div>
+</footer>
+<script src="../assets/app.js"></script>
+<script>
+(function () {
+  "use strict";
+  function computeBounce(listSize, ratePct, costPer1000, campaignsPerMonth) {
+    var list = Math.max(0, Number(listSize) || 0);
+    var rate = Math.min(100, Math.max(0, Number(ratePct) || 0));
+    var cost = Math.max(0, Number(costPer1000) || 0);
+    var campaigns = Math.max(0, Number(campaignsPerMonth) || 0);
+    var bounces = list * rate / 100;
+    var wasteCampaign = bounces / 1000 * cost;
+    var wasteMonth = wasteCampaign * campaigns;
+    var wasteYear = wasteMonth * 12;
+    var risk = rate <= 2 ? "low" : rate <= 5 ? "elevated" : rate <= 8 ? "high" : "severe";
+    var packs = list > 0 ? Math.ceil(list / 5000) : 0;
+    var packCost = packs * 9;
+    var paybackMonths = wasteMonth > 0 ? packCost / wasteMonth : null;
+    return { bounces: bounces, wasteCampaign: wasteCampaign, wasteMonth: wasteMonth,
+             wasteYear: wasteYear, risk: risk, packs: packs, packCost: packCost,
+             paybackMonths: paybackMonths };
+  }
+  window.__bounceCalc = computeBounce;
+
+  var els = {
+    list: document.getElementById("bc-list"),
+    rate: document.getElementById("bc-rate"),
+    range: document.getElementById("bc-rate-range"),
+    cost: document.getElementById("bc-cost"),
+    campaigns: document.getElementById("bc-campaigns"),
+    bounces: document.getElementById("bc-bounces"),
+    wasteCampaign: document.getElementById("bc-waste-campaign"),
+    wasteMonth: document.getElementById("bc-waste-month"),
+    wasteYear: document.getElementById("bc-waste-year"),
+    stamp: document.getElementById("bc-risk-stamp"),
+    riskText: document.getElementById("bc-risk-text"),
+    payback: document.getElementById("bc-payback")
+  };
+  var RISK = {
+    low:      { cls: "valid",   en: "Low risk",      zh: "低风险",
+                enText: "At or under 2%, this is the healthy range for a maintained list. Keep verifying new signups so it stays there.",
+                zhText: "2% 及以下，是维护良好的名单的健康区间。继续验证新注册地址，保持住。" },
+    elevated: { cls: "risky",   en: "Elevated risk", zh: "风险偏高",
+                enText: "Between 2% and 5%, the list is drifting. Clean it before the next send and watch whether the rate keeps climbing.",
+                zhText: "2%–5% 之间，名单在变脏。下次发送前清洗，并留意退信率是否继续爬升。" },
+    high:     { cls: "invalid", en: "High risk",     zh: "高风险",
+                enText: "Between 5% and 8%, mailbox providers and ESPs start treating the domain as a careless sender — inbox placement suffers even for the good addresses.",
+                zhText: "5%–8% 之间，邮箱服务商与 ESP 开始把该域名视为粗放发送——好地址的进箱率也会受损。" },
+    severe:   { cls: "invalid", en: "Severe risk",   zh: "严重风险",
+                enText: "Above 8% is the range where ESPs commonly warn, throttle or suspend senders. Do not send to this list again before cleaning it.",
+                zhText: "8% 以上是 ESP 普遍警告、限流乃至停号的区间。清洗之前不要再向这份名单发送。" }
+  };
+  function money(n) { return "$" + n.toFixed(2); }
+  function num(n) { return Math.round(n).toLocaleString("en-US"); }
+  function render() {
+    var r = computeBounce(els.list.value, els.rate.value, els.cost.value, els.campaigns.value);
+    var zh = document.documentElement.getAttribute("data-lang") === "zh";
+    els.bounces.textContent = num(r.bounces);
+    els.wasteCampaign.textContent = money(r.wasteCampaign);
+    els.wasteMonth.textContent = money(r.wasteMonth);
+    els.wasteYear.textContent = money(r.wasteYear);
+    var risk = RISK[r.risk];
+    els.stamp.className = "stamp " + risk.cls;
+    els.stamp.textContent = zh ? risk.zh : risk.en;
+    els.riskText.textContent = zh ? risk.zhText : risk.enText;
+    if (r.packs > 0 && r.paybackMonths !== null) {
+      var months = r.paybackMonths < 1 ? (zh ? "不到 1 个月" : "under a month")
+                                       : r.paybackMonths.toFixed(1) + (zh ? " 个月" : " months");
+      els.payback.textContent = zh
+        ? "清洗这份名单需 " + r.packs + " 个 5,000 条包（共 $" + r.packCost + "）；按当前浪费速度，" + months + "回本——还没算信誉损失。"
+        : "Cleaning this list takes " + r.packs + " × 5,000-check pack" + (r.packs > 1 ? "s" : "") +
+          " ($" + r.packCost + " total); at the current waste rate that pays for itself in " + months +
+          " — before counting reputation damage.";
+    } else {
+      els.payback.textContent = "";
+    }
+  }
+  ["list", "rate", "cost", "campaigns"].forEach(function (k) {
+    els[k].addEventListener("input", render);
+  });
+  els.range.addEventListener("input", function () { els.rate.value = els.range.value; render(); });
+  els.rate.addEventListener("input", function () { els.range.value = Math.min(30, Number(els.rate.value) || 0); });
+  document.querySelectorAll("[data-setlang]").forEach(function (b) {
+    b.addEventListener("click", function () { setTimeout(render, 0); });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
