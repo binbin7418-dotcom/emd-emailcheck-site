@@ -20,6 +20,7 @@
 .bk-table td.v-valid{color:var(--green);font-weight:700}
 .bk-table td.v-risky{color:var(--amber);font-weight:700}
 .bk-table td.v-invalid{color:var(--red);font-weight:700}
+.bk-table td.v-unknown{color:var(--muted,#888);font-weight:700}
 .bk-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px;position:relative}
 .bk-file{font-size:14px}
 .bk-dl{display:none}
@@ -61,7 +62,7 @@
     {
      "@type": "Question",
      "name": "What does a valid verdict mean?",
-     "acceptedAnswer": { "@type": "Answer", "text": "A valid verdict means the address is well-formed and the domain exists and accepts mail. Minor signals lower the score without changing the verdict — a role account such as support@ or admin@ scores 90, for example. Risky and invalid verdicts come with the reason attached, so you can segment instead of guessing." }
+     "acceptedAnswer": { "@type": "Answer", "text": "A valid verdict means the address passed the format and domain checks — well-formed, domain exists, MX routes mail. It does not guarantee the mailbox itself exists; EmailCheck is domain-level and does not probe individual mailboxes. Minor signals lower the score without changing the verdict — a role account such as support@ or admin@ scores 90, for example. Risky and invalid verdicts come with the reason attached, so you can segment instead of guessing." }
     },
     {
      "@type": "Question",
@@ -215,8 +216,8 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
     <tr><th><span class="le">Verdict</span><span class="lz">裁决</span></th><th><span class="le">What it means</span><span class="lz">是什么意思</span></th><th><span class="le">What to do</span><span class="lz">怎么处置</span></th></tr>
     <tr>
       <td><b>valid</b> <span class="muted">(80–100)</span></td>
-      <td><span class="le">Domain exists, MX routes mail; minor signals (e.g. a role account) can lower the score inside this band.</span><span class="lz">域名存在、MX 收信；轻微信号（如角色账号）会在本档内扣分。</span></td>
-      <td><span class="le">Send.</span><span class="lz">发。</span></td>
+      <td><span class="le">Passed the format and domain checks: domain exists, MX routes mail. This does not guarantee the mailbox exists. Minor signals (e.g. a role account) can lower the score inside this band.</span><span class="lz">通过格式和域名检查：域名存在、MX 收信。这不保证邮箱本身存在。轻微信号（如角色账号）会在本档内扣分。</span></td>
+      <td><span class="le">Can continue — send, keeping the mailbox-existence caveat in mind.</span><span class="lz">可以继续发送，但记住不保证邮箱存在。</span></td>
     </tr>
     <tr>
       <td><b>risky</b> <span class="muted">(50–79)</span></td>
@@ -225,8 +226,13 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
     </tr>
     <tr>
       <td><b>invalid</b> <span class="muted">(&lt;50)</span></td>
-      <td><span class="le">Broken format, a domain that doesn't exist, no MX, or a likely typo with no working MX behind it.</span><span class="lz">格式坏了、域名不存在、没有 MX，或疑似拼错且背后无可用 MX。</span></td>
-      <td><span class="le">Apply the typo suggestion when one is given; otherwise delete. Sending to these is how lists earn bounces — see <a href="../questions/why-do-emails-bounce/">why emails bounce</a>.</span><span class="lz">有拼写建议就采用，否则删掉。往这些地址发信正是名单退信的来源——见 <a href="../questions/why-do-emails-bounce/">邮件为什么退信</a>。</span></td>
+      <td><span class="le">A clear failure of the format or domain checks: broken format, a domain that doesn't exist, no MX, or a likely typo with no working MX behind it. This is a definite fail, not an unconfirmed result.</span><span class="lz">格式或域名检查明确失败：格式坏了、域名不存在、没有 MX，或疑似拼错且背后无可用 MX。这是明确失败，不是无法确认。</span></td>
+      <td><span class="le">Correct it first — apply the typo suggestion when one is given, or fix the address with the owner — and do not send to it until it passes. Not a default delete: a corrected address may be fine. Sending as-is is how lists earn bounces — see <a href="../questions/why-do-emails-bounce/">why emails bounce</a>.</span><span class="lz">先纠正——有拼写建议就采用，或向本人核对地址——纠正通过前暂不发送。不要默认移除，改对了可能就能用。原样发送正是名单退信的来源——见 <a href="../questions/why-do-emails-bounce/">邮件为什么退信</a>。</span></td>
+    </tr>
+    <tr>
+      <td><b>unknown</b></td>
+      <td><span class="le">The check could not be completed — for example a DNS timeout or a temporary lookup failure — so no verdict could be reached. Unknown is not invalid: nothing has been proven wrong with the address.</span><span class="lz">检查没能完成——比如 DNS 超时或临时查询失败——所以无法判断。Unknown 不是 invalid：没有证据证明这个地址有问题。</span></td>
+      <td><span class="le">Retry later. Keep it out of this send, but do not delete it on this result alone.</span><span class="lz">稍后重试。这次先别发，但不要凭这个结果就移除。</span></td>
     </tr>
   </table>
   <p class="le"><strong>Catch-all and unknown, separately:</strong> a catch-all domain accepts mail for every address, so EmailCheck scores each address with a catch-all risk signal (possible or unknown) that you can segment on. When the signal is <em>unknown</em>, the checks still ran — DNS, MX and registration lookups cost the same either way — which is also why unknown results are billed like any other result on paid plans.</p>
@@ -300,8 +306,8 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
   <h2><span class="no">07</span><span class="le">FAQ</span><span class="lz">常见问题</span></h2>
   <details>
     <summary><span class="le">What does a valid verdict mean?</span><span class="lz">valid 裁决是什么意思？</span></summary>
-    <p class="le">A valid verdict means the address is well-formed and the domain exists and accepts mail. Minor signals lower the score without changing the verdict — a role account such as support@ or admin@ scores 90, for example. Risky and invalid verdicts come with the reason attached, so you can segment instead of guessing.</p>
-    <p class="lz">valid 裁决表示地址格式正确、域名存在且能收信。轻微信号只扣分、不改裁决——比如角色账号（support@、admin@）得 90 分。risky 与 invalid 裁决都附原因，方便你分层处理而不是靠猜。</p>
+    <p class="le">A valid verdict means the address passed the format and domain checks — well-formed, domain exists, MX routes mail. It does not guarantee the mailbox itself exists; EmailCheck is domain-level and does not probe individual mailboxes. Minor signals lower the score without changing the verdict — a role account such as support@ or admin@ scores 90, for example. Risky and invalid verdicts come with the reason attached, so you can segment instead of guessing.</p>
+    <p class="lz">valid 裁决只表示通过了格式和域名检查——格式正确、域名存在、MX 收信，不保证邮箱本身存在；EmailCheck 是域名级检查，不探测单个邮箱。轻微信号只扣分、不改裁决——比如角色账号（support@、admin@）得 90 分。risky 与 invalid 裁决都附原因，方便你分层处理而不是靠猜。</p>
   </details>
   <details>
     <summary><span class="le">How many emails can I check at once?</span><span class="lz">一次能验多少个？</span></summary>
@@ -389,7 +395,7 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
 
   function lang() { return document.documentElement.getAttribute('data-lang') === 'zh' ? 'zh' : 'en'; }
   var T = {
-    en: { checking: 'Checking…', check: 'Check the list', total: 'Total', valid: 'Valid', risky: 'Risky', invalid: 'Invalid',
+    en: { checking: 'Checking…', check: 'Check the list', total: 'Total', valid: 'Valid', risky: 'Risky', invalid: 'Invalid', unknown: 'Unknown', rUnknown: 'Check could not be completed (e.g. DNS timeout) — retry later',
       disposable: 'Disposable', typos: 'Likely typos', address: 'Address', verdict: 'Verdict', score: 'Score', why: 'Why',
       truncated: 'Your list had {n} addresses — only the first 100 were checked (the per-run limit). Split the rest into chunks of 100.',
       empty: 'Paste at least one address, or upload a CSV/TXT file.',
@@ -397,8 +403,8 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
       rSyntax: 'Not a valid address format', rDomain: 'Domain does not exist', rMx: 'No MX records',
       rTypo: 'Likely typo — did you mean {s}?', rDisposable: 'Disposable (throwaway) domain', rRole: 'Role account',
       rCatchall: 'Catch-all risk possible', rOk: 'MX found; no risk signals',
-      guide: 'What to do next: Valid = keep and send. Risky = review first (fix typos, segment role/disposable, keep out of a first cold send). Invalid = cannot confirm this address can receive mail — remove it before sending.' },
-    zh: { checking: '检查中…', check: '验证这批名单', total: '共', valid: '有效', risky: '有风险', invalid: '无效',
+      guide: 'What to do next: Valid = passed format and domain checks, can continue (mailbox existence is not guaranteed). Risky = review first (fix typos, segment role/disposable, keep out of a first cold send). Invalid = format or domain check clearly failed — correct it first and do not send until it passes; do not delete by default. Unknown = the check could not be completed (e.g. DNS timeout) — retry later, do not remove on this result.' },
+    zh: { checking: '检查中…', check: '验证这批名单', total: '共', valid: '有效', risky: '有风险', invalid: '无效', unknown: '未知', rUnknown: '检查没能完成（如 DNS 超时）——稍后重试',
       disposable: '一次性', typos: '疑似拼错', address: '地址', verdict: '裁决', score: '分数', why: '原因',
       truncated: '你的名单有 {n} 条——只验了前 100 条（每轮上限）。其余请按每 100 条分片。',
       empty: '请先粘贴至少一个地址，或上传 CSV/TXT 文件。',
@@ -406,12 +412,22 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
       rSyntax: '地址格式不合法', rDomain: '域名不存在', rMx: '无 MX 记录',
       rTypo: '疑似拼错——你是不是指 {s}？', rDisposable: '一次性域名', rRole: '角色账号',
       rCatchall: 'catch-all 风险为 possible', rOk: '有 MX；无风险信号',
-      guide: '下一步：有效＝保留可发；有风险＝先复核（改拼错、角色/一次性地址分段、别放进首次冷发）；无效＝无法确认能收信，发送前移除。' }
+      guide: '下一步：有效＝通过格式和域名检查，可以继续（不保证邮箱存在）；有风险＝先复核（改拼错、角色/一次性地址分段、别放进首次冷发）；无效＝格式或域名检查明确失败，先纠正、通过前暂不发送，不要默认移除；未知＝检查没能完成（如 DNS 超时），稍后重试，不要凭此移除。' }
   };
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
+  }
+  // Unknown is derived on the page: the API returns valid/risky/invalid, so a
+  // result whose checks could not complete (DNS timeout / temporary lookup
+  // failure signals, or missing domain/MX check fields on a well-formed
+  // address) is shown as unknown, never folded into invalid.
+  function displayVerdict(r) {
+    var c = r.checks || {}, sig = (r.signals || []).join(' ');
+    if (/timeout|timed_out|dns_(error|failure|unavailable)|servfail|temporar|lookup_failed|check_unavailable/i.test(sig)) return 'unknown';
+    if (c.syntax === true && c.domainExists === undefined && c.mxFound === undefined) return 'unknown';
+    return r.verdict;
   }
   function reasons(r, t) {
     var c = r.checks || {}, parts = [];
@@ -422,6 +438,7 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
     if (c.disposable) parts.push(t.rDisposable);
     if (c.roleAccount) parts.push(t.rRole);
     if (r.catchAllRisk === 'possible') parts.push(t.rCatchall);
+    if (displayVerdict(r) === 'unknown') parts.push(t.rUnknown);
     if (!parts.length) parts.push(t.rOk);
     return parts.join('; ');
   }
@@ -465,17 +482,18 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
         var res = d.results || [];
         lastResults = res;
         var s = d.summary || {};
-        function cnt(k) { return s[k] ? s[k].count : res.filter(function (r) { return r.verdict === k; }).length; }
+        function cnt(k) { return res.filter(function (r) { return displayVerdict(r) === k; }).length; }
         var head = '<div class="kv">' +
           '<div>' + t.total + ': <b>' + res.length + '</b></div>' +
           '<div>' + t.valid + ': <b>' + cnt('valid') + '</b></div>' +
           '<div>' + t.risky + ': <b>' + cnt('risky') + '</b></div>' +
           '<div>' + t.invalid + ': <b>' + cnt('invalid') + '</b></div>' +
+          '<div>' + t.unknown + ': <b>' + cnt('unknown') + '</b></div>' +
           '<div>' + t.disposable + ': <b>' + (s.disposable ? s.disposable.count : 0) + '</b></div>' +
           '<div>' + t.typos + ': <b>' + (s.typoLikely ? s.typoLikely.count : 0) + '</b></div></div>';
         var rows = res.map(function (r) {
-          return '<tr><td>' + esc(r.email) + '</td><td class="v-' + esc(r.verdict) + '">' +
-            esc(r.verdict) + '</td><td>' + esc(r.score) + '</td><td>' + esc(reasons(r, t)) + '</td></tr>';
+          return '<tr><td>' + esc(r.email) + '</td><td class="v-' + esc(displayVerdict(r)) + '">' +
+            esc(displayVerdict(r)) + '</td><td>' + esc(r.score) + '</td><td>' + esc(reasons(r, t)) + '</td></tr>';
         }).join('');
         box.innerHTML = (note ? '<p class="note">' + esc(note) + '</p>' : '') + head + '<p class="note">' + esc(t.guide) + '</p>' +
           '<table class="bk-table"><tr><th>' + t.address + '</th><th>' + t.verdict + '</th><th>' +
@@ -492,7 +510,7 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
     var t = T[lang()];
     var lines = ['email,verdict,score,reasons'];
     lastResults.forEach(function (r) {
-      lines.push([r.email, r.verdict, r.score, '"' + reasons(r, t).replace(/"/g, '""') + '"'].join(','));
+      lines.push([r.email, displayVerdict(r), r.score, '"' + reasons(r, t).replace(/"/g, '""') + '"'].join(','));
     });
     var blob = new Blob([lines.join('\n')], { type: 'text/csv' });
     var a = document.createElement('a');
