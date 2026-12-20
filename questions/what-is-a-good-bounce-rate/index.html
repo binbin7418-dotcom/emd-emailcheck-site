@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is a good email bounce rate? — EmailCheck</title>
+<meta name="description" content="A good email bounce rate is under 2%, and under 0.5% for hard bounces. See the benchmarks by list type, what a high rate signals, and how to bring it down before you send.">
+<link rel="canonical" href="https://email.newkwlab.com/questions/what-is-a-good-bounce-rate/">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%89%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0Z8T8F9L5N"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-0Z8T8F9L5N');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a good email bounce rate?","acceptedAnswer":{"@type":"Answer","text":"Under 2% overall is generally healthy, and under 0.5% for hard bounces. Above 5% usually means the list needs cleaning before the next send."}},{"@type":"Question","name":"Is a 5% bounce rate bad?","acceptedAnswer":{"@type":"Answer","text":"Yes. A 5% bounce rate is well above the healthy range and can trigger throttling or suspension at many sending providers. Verify the list and remove invalid addresses before sending again."}},{"@type":"Question","name":"How do I lower my bounce rate?","acceptedAnswer":{"@type":"Answer","text":"Remove hard bounces after every send, verify addresses at signup, and run the list through a bulk email verifier before a campaign to catch invalid, disposable and typo addresses."}}]}</script>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="../../"><span class="le">EmailCheck</span><span class="lz">邮箱检测</span></a>
+<nav class="topnav">
+<a href="../../bulk-email-verifier/"><span class="le">Bulk</span><span class="lz">批量</span></a>
+<a href="../../pricing/"><span class="le">Pricing</span><span class="lz">价格</span></a>
+<a href="../"><span class="le">Questions</span><span class="lz">问答</span></a>
+<button class="langbtn" id="langbtn" type="button">中文</button>
+</nav>
+</header>
+<main class="wrap article">
+<p class="crumb"><a href="../../"><span class="le">Home</span><span class="lz">首页</span></a> / <a href="../"><span class="le">Questions</span><span class="lz">问答</span></a> / <span class="le">What is a good email bounce rate?</span><span class="lz">邮件退信率多少算正常？</span></p>
+<h1><span class="le">What is a good email bounce rate?</span><span class="lz">邮件退信率多少算正常？</span></h1>
+<p class="answer"><span class="le">Under <strong>2%</strong> overall is generally healthy, and under <strong>0.5%</strong> for hard bounces alone. Between 2% and 5% is a warning sign worth investigating; above 5%, most sending providers will throttle or suspend you, and the list should be cleaned before the next send.</span><span class="lz">整体退信率低于 <strong>2%</strong> 一般算健康，硬退信低于 <strong>0.5%</strong> 更好。2%–5% 是预警区间；超过 5% 时多数发信服务商会限流甚至暂停账号，应先清洗名单再发。</span></p>
+<h2><span class="le">Benchmarks by situation</span><span class="lz">不同场景的参考值</span></h2>
+<table class="bench">
+<tr><th><span class="le">Situation</span><span class="lz">场景</span></th><th><span class="le">Healthy</span><span class="lz">健康</span></th><th><span class="le">Act now</span><span class="lz">需处理</span></th></tr>
+<tr><td><span class="le">Opt-in list mailed regularly</span><span class="lz">定期发送的订阅名单</span></td><td>&lt; 1%</td><td>&gt; 2%</td></tr>
+<tr><td><span class="le">Transactional mail</span><span class="lz">交易类邮件</span></td><td>&lt; 0.5%</td><td>&gt; 1%</td></tr>
+<tr><td><span class="le">Dormant list (6+ months)</span><span class="lz">沉睡名单（6 个月以上）</span></td><td>&lt; 2%</td><td>&gt; 5%</td></tr>
+<tr><td><span class="le">Newly imported list</span><span class="lz">新导入名单</span></td><td><span class="le">verify first</span><span class="lz">先检测</span></td><td><span class="le">any untested send</span><span class="lz">未测先发</span></td></tr>
+</table>
+<p><span class="le">These are rules of thumb, not guarantees: mailbox providers weigh hard bounces, complaints and engagement together. A small list also swings more — 3 bounces out of 100 sends is 3%, which is why the absolute count matters alongside the percentage. Work out your own figure with the <a href="../../email-bounce-rate-checker/">bounce rate checker</a>.</span><span class="lz">这些是经验值而非保证：邮箱服务商会综合硬退信、投诉和互动。小名单波动更大——100 封退 3 封就是 3%，所以要同时看绝对数量。可用 <a href="../../email-bounce-rate-checker/">退信率计算器</a> 算自己的数值。</span></p>
+<h2><span class="le">Hard vs soft: which rate should you watch?</span><span class="lz">硬退信与软退信：该看哪个？</span></h2>
+<p><span class="le">Hard bounces (address or domain does not exist) should be near zero after your first send to a list, because those addresses never become deliverable and should be removed immediately. Soft bounces (full mailbox, server temporarily down) fluctuate and matter less unless the same address soft-bounces repeatedly. If your overall rate looks fine but hard bounces are creeping up, new bad addresses are entering the list — usually at signup. See <a href="../why-do-emails-bounce/">why emails bounce</a> for the causes.</span><span class="lz">硬退信（地址或域名不存在）在首次发送后应接近零，因为这类地址永远无法投递，应立即删除。软退信（邮箱已满、服务器暂时故障）会波动，除非同一地址反复软退信，否则影响较小。若整体正常但硬退信上升，说明新坏地址正在进入名单——通常来自注册环节。原因见 <a href="../why-do-emails-bounce/">邮件为什么退信</a>。</span></p>
+<h2><span class="le">How to bring a high bounce rate down</span><span class="lz">退信率偏高怎么降？</span></h2>
+<ul>
+<li><span class="le"><strong>Remove hard bounces after every send</strong> and never mail them again.</span><span class="lz"><strong>每次发送后删除硬退信</strong>，不要再发。</span></li>
+<li><span class="le"><strong>Verify before you send:</strong> run the list through a <a href="../../bulk-email-verifier/">bulk email verifier</a> to catch invalid, disposable and typo addresses (gmial.com and friends) without sending a single message.</span><span class="lz"><strong>发送前先检测：</strong>用 <a href="../../bulk-email-verifier/">批量邮箱检测</a> 在不发信的情况下找出无效、一次性与拼写错误的地址。</span></li>
+<li><span class="le"><strong>Check at signup</strong> so bad addresses never enter the list in the first place.</span><span class="lz"><strong>注册时校验</strong>，从源头阻止坏地址进入名单。</span></li>
+<li><span class="le"><strong>Re-verify dormant lists</strong> before reviving them; addresses decay roughly 20–30% a year as people change jobs and abandon inboxes.</span><span class="lz"><strong>沉睡名单复活前重新检测</strong>；人们换工作、弃用邮箱，地址每年约衰减 20%–30%。</span></li>
+</ul>
+<p><span class="le">Bounces also cost money directly — you pay your provider per send, including the ones that never arrive. The <a href="../../bounce-cost-calculator/">bounce cost calculator</a> puts a number on that waste.</span><span class="lz">退信还直接烧钱——服务商按发送量收费，包括没送达的。用 <a href="../../bounce-cost-calculator/">退信成本计算器</a> 可以算出这笔浪费。</span></p>
+<p class="cta"><a class="btn" href="../../bulk-email-verifier/"><span class="le">Check my list before sending</span><span class="lz">发送前检测我的名单</span></a></p>
+<h2><span class="le">Related questions</span><span class="lz">相关问答</span></h2>
+<ul>
+<li><a href="../why-do-emails-bounce/"><span class="le">Why do emails bounce?</span><span class="lz">邮件为什么退信？</span></a></li>
+<li><a href="../how-often-should-you-bulk-verify-your-email-list/"><span class="le">How often should you bulk verify your email list?</span><span class="lz">多久批量检测一次名单？</span></a></li>
+<li><a href="../what-is-bulk-email-verification/"><span class="le">What is bulk email verification?</span><span class="lz">什么是批量邮箱检测？</span></a></li>
+</ul>
+</main>
+<footer class="foot"><span class="le">EmailCheck — verify before you send.</span><span class="lz">EmailCheck — 发送前先检测。</span> <a href="../../pricing/"><span class="le">Pricing</span><span class="lz">价格</span></a></footer>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>
