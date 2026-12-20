@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is a role-based email address? — EmailCheck</title>
+<meta name="description" content="A role-based email address names a function, not a person — info@, sales@, support@. Learn why verifiers flag them, when to keep or remove them, and how to detect them in bulk.">
+<link rel="canonical" href="https://email.newkwlab.com/questions/what-is-a-role-based-email-address/">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%89%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0Z8T8F9L5N"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-0Z8T8F9L5N');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a role-based email address?","acceptedAnswer":{"@type":"Answer","text":"A role-based email address identifies a function or team rather than a person, such as info@, sales@, support@ or admin@. It is usually shared by several people or forwarded to a group inbox."}},{"@type":"Question","name":"Should you remove role-based addresses from your list?","acceptedAnswer":{"@type":"Answer","text":"For marketing mail, usually yes: role addresses rarely opt in personally, engage less, and raise complaint risk. For transactional or account mail where the role address is the real contact, keep it."}},{"@type":"Question","name":"How do I find role-based addresses in my list?","acceptedAnswer":{"@type":"Answer","text":"Run the list through an email verifier that flags role accounts, or use a dedicated role-based email checker before sending."}}]}</script>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="../../"><span class="le">EmailCheck</span><span class="lz">邮箱检测</span></a>
+<nav class="topnav">
+<a href="../../bulk-email-verifier/"><span class="le">Bulk</span><span class="lz">批量</span></a>
+<a href="../../pricing/"><span class="le">Pricing</span><span class="lz">价格</span></a>
+<a href="../"><span class="le">Questions</span><span class="lz">问答</span></a>
+<button class="langbtn" id="langbtn" type="button">中文</button>
+</nav>
+</header>
+<main class="wrap article">
+<p class="crumb"><a href="../../"><span class="le">Home</span><span class="lz">首页</span></a> / <a href="../"><span class="le">Questions</span><span class="lz">问答</span></a> / <span class="le">What is a role-based email address?</span><span class="lz">什么是角色邮箱？</span></p>
+<h1><span class="le">What is a role-based email address?</span><span class="lz">什么是角色邮箱？</span></h1>
+<p class="answer"><span class="le">A role-based email address names a <strong>function or team, not a person</strong> — <code>info@</code>, <code>sales@</code>, <code>support@</code>, <code>admin@</code>, <code>hello@</code>. It is usually shared by several people, forwarded to a group inbox, or monitored by whoever is on duty, which is exactly why email verifiers flag it separately from a personal address.</span><span class="lz">角色邮箱代表的是<strong>职能或团队，而不是某个人</strong>——如 <code>info@</code>、<code>sales@</code>、<code>support@</code>、<code>admin@</code>、<code>hello@</code>。它通常由多人共享、转发到群组收件箱或由值班人员处理，这正是邮箱检测工具将其单独标记的原因。</span></p>
+<h2><span class="le">Common examples</span><span class="lz">常见例子</span></h2>
+<table class="bench">
+<tr><th><span class="le">Pattern</span><span class="lz">形式</span></th><th><span class="le">Typical use</span><span class="lz">典型用途</span></th></tr>
+<tr><td><code>info@</code>, <code>hello@</code>, <code>contact@</code></td><td><span class="le">General enquiries</span><span class="lz">一般咨询</span></td></tr>
+<tr><td><code>sales@</code>, <code>marketing@</code>, <code>orders@</code></td><td><span class="le">Commercial teams</span><span class="lz">商务团队</span></td></tr>
+<tr><td><code>support@</code>, <code>help@</code>, <code>service@</code></td><td><span class="le">Customer support</span><span class="lz">客户支持</span></td></tr>
+<tr><td><code>admin@</code>, <code>webmaster@</code>, <code>postmaster@</code></td><td><span class="le">Technical / system</span><span class="lz">技术 / 系统</span></td></tr>
+<tr><td><code>noreply@</code>, <code>no-reply@</code></td><td><span class="le">Send-only, never read</span><span class="lz">只发不收，无人查看</span></td></tr>
+</table>
+<h2><span class="le">Why verifiers flag them</span><span class="lz">为什么检测工具会标记角色邮箱？</span></h2>
+<ul>
+<li><span class="le"><strong>Nobody personally opted in.</strong> The person who signed up may have left, and the colleague now reading the inbox never agreed to your mail — a classic source of spam complaints.</span><span class="lz"><strong>没有人亲自订阅。</strong>当初填写的人可能已离职，现在看邮箱的同事从未同意接收——这是垃圾邮件投诉的常见来源。</span></li>
+<li><span class="le"><strong>Low engagement.</strong> Shared inboxes are triaged, not read, so opens and clicks lag personal addresses and drag down sender reputation signals.</span><span class="lz"><strong>互动率低。</strong>共享收件箱只会被筛选处理，打开和点击远低于个人邮箱，拖累发信信誉。</span></li>
+<li><span class="le"><strong>Some are traps or dead ends.</strong> Addresses like <code>abuse@</code> and <code>postmaster@</code> exist for compliance, and <code>noreply@</code> is never monitored at all.</span><span class="lz"><strong>有些是陷阱或死胡同。</strong><code>abuse@</code>、<code>postmaster@</code> 是合规用途，<code>noreply@</code> 根本无人查看。</span></li>
+</ul>
+<h2><span class="le">Keep or remove?</span><span class="lz">保留还是删除？</span></h2>
+<p><span class="le">It depends on the mail. For <strong>marketing campaigns</strong>, removing role-based addresses is usually the right call, and many sending providers recommend it. For <strong>transactional or account mail</strong> — invoices to <code>billing@</code>, alerts to <code>ops@</code> — the role address often <em>is</em> the correct contact and should stay. The mistake is treating both the same: segment them, and decide per stream. A <a href="../../role-based-email-checker/">role-based email checker</a> tells you which addresses in a list are role accounts before you decide.</span><span class="lz">取决于邮件类型。<strong>营销邮件</strong>通常应删除角色邮箱，许多发信服务商也这样建议。<strong>交易或账户邮件</strong>——如发票发给 <code>billing@</code>、告警发给 <code>ops@</code>——角色邮箱往往正是正确联系人，应保留。错误在于一刀切：先分段，再按邮件流决定。用 <a href="../../role-based-email-checker/">角色邮箱检测器</a> 可先找出名单中的角色地址。</span></p>
+<h2><span class="le">How to find them in your list</span><span class="lz">如何在名单中找出角色邮箱？</span></h2>
+<p><span class="le">Run the list through a <a href="../../bulk-email-verifier/">bulk email verifier</a>: alongside valid/invalid verdicts it flags role-based, disposable and catch-all addresses, so you can suppress the role accounts from marketing sends while keeping them for account mail. Checking at signup also helps — ask for a work email and warn when someone enters <code>info@</code>.</span><span class="lz">用 <a href="../../bulk-email-verifier/">批量邮箱检测</a> 过一遍名单：除有效/无效判定外，还会标记角色、一次性与 catch-all 地址，便于在营销发送中抑制角色邮箱、同时在账户邮件中保留。注册时校验也有帮助——要求填写工作邮箱，用户输入 <code>info@</code> 时给出提醒。</span></p>
+<p class="cta"><a class="btn" href="../../role-based-email-checker/"><span class="le">Check an address for role-based patterns</span><span class="lz">检测地址是否为角色邮箱</span></a></p>
+<h2><span class="le">Related questions</span><span class="lz">相关问答</span></h2>
+<ul>
+<li><a href="../what-is-a-good-bounce-rate/"><span class="le">What is a good email bounce rate?</span><span class="lz">邮件退信率多少算正常？</span></a></li>
+<li><a href="../why-are-b2b-emails-so-often-catch-all/"><span class="le">Why are B2B emails so often catch-all?</span><span class="lz">为什么 B2B 邮箱多为 catch-all？</span></a></li>
+<li><a href="../what-makes-an-email-address-valid/"><span class="le">What makes an email address valid?</span><span class="lz">什么样的邮箱地址算有效？</span></a></li>
+</ul>
+</main>
+<footer class="foot"><span class="le">EmailCheck — verify before you send.</span><span class="lz">EmailCheck — 发送前先检测。</span> <a href="../../pricing/"><span class="le">Pricing</span><span class="lz">价格</span></a></footer>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>
