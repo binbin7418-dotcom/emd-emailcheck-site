@@ -140,7 +140,7 @@
     </div>
 
     <div class="bc-cta">
-      <a class="btn" href="https://pancake.waffo.ai/store/sheetfix-c9l0os0w/checkout/cs_96041175-154c-d185-ed49-a0a6be0f2b9b" rel="noopener"><span class="le">Clean the list first — 5,000 checks for $9</span><span class="lz">先清洗名单 — 5,000 条只要 $9</span></a>
+      <a class="btn" id="bc-checkout" href="https://newkwlab.com/go/bounce-calc-checkout" rel="noopener"><span class="le">Clean the list first — 5,000 checks for $9</span><span class="lz">先清洗名单 — 5,000 条只要 $9</span></a>
       <span class="small muted"><span class="le">One-time pack, no subscription · also on</span><span class="lz">一次性包、免订阅 · 也可走</span> <a href="https://binbinster.gumroad.com/l/emailcheck-5000-checks-pack" rel="noopener">Gumroad</a></span>
     </div>
     <p class="small muted le" style="position:relative;margin-top:14px">Not ready to pay? Check up to 100 addresses free per run in the <a href="../bulk-email-checker/">bulk email checker</a>, or use the RapidAPI free tier of 100 checks a month.</p>
@@ -163,8 +163,8 @@
   <p class="small muted lz">以上分档是规划用的经验法则、不是保证：真正算数的是你的 ESP 阈值与邮箱服务商政策。</p>
 
   <h2><span class="le">Lower the rate before you send</span><span class="lz">发送前把退信率降下来</span></h2>
-  <p class="le">Verify the list first and remove or segment the invalid and risky addresses: undeliverable domains, disposable and role accounts, likely typos with a correction, and catch-all risk — each with a 0–100 score and the reason attached. Start free in the <a href="../bulk-email-checker/">bulk email checker</a> (100 addresses per run, CSV export after the results), check a single address on the <a href="../">EmailCheck home page</a>, or clean the whole list with the one-time <a href="https://pancake.waffo.ai/store/sheetfix-c9l0os0w/checkout/cs_96041175-154c-d185-ed49-a0a6be0f2b9b" rel="noopener">5,000-check pack for $9</a> — no subscription.</p>
-  <p class="lz">先验证名单，把 invalid 与 risky 地址移除或分段：无法投递的域名、一次性与角色账号、疑似拼错（附纠正建议）、catch-all 风险——每条带 0–100 分和原因。先在<a href="../bulk-email-checker/">批量检查页</a>免费跑（每轮 100 条、结果后可导出 CSV），或在 <a href="../">EmailCheck 首页</a>查单条，或用一次性<a href="https://pancake.waffo.ai/store/sheetfix-c9l0os0w/checkout/cs_96041175-154c-d185-ed49-a0a6be0f2b9b" rel="noopener">5,000 条 $9 清洗包</a>整份清完——免订阅。</p>
+  <p class="le">Verify the list first and remove or segment the invalid and risky addresses: undeliverable domains, disposable and role accounts, likely typos with a correction, and catch-all risk — each with a 0–100 score and the reason attached. Start free in the <a href="../bulk-email-checker/">bulk email checker</a> (100 addresses per run, CSV export after the results), check a single address on the <a href="../">EmailCheck home page</a>, or clean the whole list with the one-time <a class="bc-checkout-link" href="https://newkwlab.com/go/bounce-calc-checkout" rel="noopener">5,000-check pack for $9</a> — no subscription.</p>
+  <p class="lz">先验证名单，把 invalid 与 risky 地址移除或分段：无法投递的域名、一次性与角色账号、疑似拼错（附纠正建议）、catch-all 风险——每条带 0–100 分和原因。先在<a href="../bulk-email-checker/">批量检查页</a>免费跑（每轮 100 条、结果后可导出 CSV），或在 <a href="../">EmailCheck 首页</a>查单条，或用一次性<a class="bc-checkout-link" href="https://newkwlab.com/go/bounce-calc-checkout" rel="noopener">5,000 条 $9 清洗包</a>整份清完——免订阅。</p>
   <div class="boundary le"><b>Honest boundary:</b> EmailCheck is domain-level verification with no SMTP probing. It flags the signals above; it does not promise a mailbox exists, and cleaning a list lowers bounce risk rather than eliminating it.</div>
   <div class="boundary lz"><b>诚实边界：</b>EmailCheck 是域名级验证、无 SMTP 探测。它标出上述信号；不承诺邮箱一定存在，清洗名单是降低退信风险、不是归零。</div>
 </main>
@@ -262,5 +262,39 @@
   render();
 })();
 </script>
-<script>(function(){var sent=false;function beacon(){if(sent)return;sent=true;var u=new URLSearchParams(location.search);try{navigator.sendBeacon('https://newkwlab.com/go/bounce-calc-complete?utm_source='+(u.get('utm_source')||'direct'))}catch(e){}}document.addEventListener('input',function(){setTimeout(beacon,800)},{once:true})})();</script></body>
+<script>
+(function () {
+  // Funnel counting (2026-12-20), same caliber as ai-readiness-checker:
+  // arrive -> complete (first input) -> checkout -> waffo-order.
+  // Only utm_source / selftest / a random session id are sent; no
+  // calculator inputs ever leave the page. Session id persists in
+  // localStorage because cross-origin beacons may not carry cookies.
+  var Q = new URLSearchParams(location.search);
+  var ST = Q.get("selftest") === "1" ? "&selftest=1" : "";
+  var sid = "";
+  try {
+    sid = localStorage.getItem("bc_sid") || "";
+    if (!/^[A-Za-z0-9-]{8,64}$/.test(sid)) {
+      sid = (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+      localStorage.setItem("bc_sid", sid);
+    }
+  } catch (e) { sid = "s" + Date.now().toString(36); }
+  var tail = "?utm_source=" + encodeURIComponent(Q.get("utm_source") || "direct")
+    + ST + "&sid=" + encodeURIComponent(sid);
+  try { navigator.sendBeacon("https://newkwlab.com/go/bounce-calc-arrive" + tail); } catch (e) {}
+  var sent = false;
+  document.addEventListener("input", function () {
+    setTimeout(function () {
+      if (sent) return; sent = true;
+      try { navigator.sendBeacon("https://newkwlab.com/go/bounce-calc-complete" + tail); } catch (e) {}
+    }, 800);
+  }, { once: true });
+  document.querySelectorAll("#bc-checkout, .bc-checkout-link").forEach(function (a) {
+    a.href = "https://newkwlab.com/go/bounce-calc-checkout?sid="
+      + encodeURIComponent(sid) + ST;
+  });
+})();
+</script></body>
 </html>
