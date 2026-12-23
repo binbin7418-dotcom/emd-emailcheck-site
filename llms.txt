@@ -95,3 +95,10 @@ EmailCheck) is available on Gumroad; the credits never expire.
 - /free-bulk-email-syntax-mx-checker/
 
 Contact: binbin7418@gmail.com
+
+
+## Datasets (CC BY 4.0)
+- [114-tool pricing dataset](https://doi.org/10.5281/zenodo.25468210)
+- [Tool Tasting report](https://doi.org/10.5281/zenodo.25468250)
+- [Docs-to-Markdown benchmark](https://doi.org/10.57967/hf/12671)
+- [Email Verifiers benchmark](https://doi.org/10.6084/m9.figshare.35465158)
