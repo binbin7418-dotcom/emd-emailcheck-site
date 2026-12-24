@@ -146,6 +146,7 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
     </form>
     <p class="bk-trust"><span class="le">✓ Free &nbsp;·&nbsp; ✓ No sign-up &nbsp;·&nbsp; ✓ Results in seconds</span><span class="lz">✓ 免费 &nbsp;·&nbsp; ✓ 不用注册 &nbsp;·&nbsp; ✓ 几秒出结果</span></p>
     <p class="err" id="bk-error" role="alert"></p>
+    <p class="small muted" id="bk-note" style="display:none"></p>
     <div class="result" id="bk-result" aria-live="polite"></div>
     <p class="le" style="margin-top:14px"><strong>Need more?</strong> One-time pack, no subscription: <a href="https://newkwlab.com/emailcheck-pack/">US$9 / 5,000 checks</a> (EmailCheck-only). Free web batches are up to 100 addresses; RapidAPI free tier is 100 requests/month.</p><p class="lz" style="margin-top:14px"><strong>需要更多？</strong>免订阅一次性包：<a href="https://newkwlab.com/emailcheck-pack/">US$9 / 5,000 条</a>（仅 EmailCheck）。</p>
     <p class="le" style="margin-top:10px">Sending to a list you have not cleaned? <a href="../bounce-cost-calculator/">Estimate what bounces cost your ESP bill</a> — list size and bounce rate in, wasted spend and reputation risk out.</p><p class="lz" style="margin-top:10px">要给一份没清洗过的名单发信？先<a href="../bounce-cost-calculator/">估算退信让你的 ESP 账单多花多少</a>——填名单条数与退信率，算浪费费用与信誉风险。</p>
@@ -158,19 +159,19 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
 
     <div class="bk-sample">
       <h3><span class="le">A real run, recorded from the production API</span><span class="lz">一次真实运行（取自生产 API 的实际返回）</span></h3>
-      <p class="small muted le">The six addresses pre-filled above, exactly as the API returned them on 2026-11-13. Nothing here is a mock-up.</p>
-      <p class="small muted lz">上面预填的六个地址，2026-11-13 从生产 API 实际返回的原样结果。不是演示假数据。</p>
+      <p class="small muted le">The six addresses pre-filled above, exactly as the API returned them on 2026-12-24. Nothing here is a mock-up.</p>
+      <p class="small muted lz">上面预填的六个地址，2026-12-24 从生产 API 实际返回的原样结果。不是演示假数据。</p>
       <table class="bk-table">
         <tr><th><span class="le">Address</span><span class="lz">地址</span></th><th><span class="le">Verdict</span><span class="lz">裁决</span></th><th><span class="le">Score</span><span class="lz">分数</span></th><th><span class="le">Why</span><span class="lz">原因</span></th></tr>
         <tr><td>support@newkwlab.com</td><td class="v-valid">valid</td><td>90</td><td><span class="le">MX found; role account</span><span class="lz">有 MX；角色账号</span></td></tr>
-        <tr><td>john.doe@gmial.com</td><td class="v-invalid">invalid</td><td>40</td><td><span class="le">No MX records; likely typo — did you mean john.doe@gmail.com?</span><span class="lz">无 MX 记录；疑似拼错——你是不是指 john.doe@gmail.com？</span></td></tr>
+        <tr><td>john.doe@gmial.com</td><td class="v-risky">risky</td><td>50</td><td><span class="le">No MX records, but the domain resolves (implicit MX fallback); likely typo — did you mean john.doe@gmail.com?</span><span class="lz">无 MX 记录，但域名可解析（implicit MX 兜底）；疑似拼错——你是不是指 john.doe@gmail.com？</span></td></tr>
         <tr><td>someone@mailinator.com</td><td class="v-risky">risky</td><td>50</td><td><span class="le">Disposable (throwaway) domain; catch-all risk possible</span><span class="lz">一次性域名；catch-all 风险为 possible</span></td></tr>
         <tr><td>not-an-email</td><td class="v-invalid">invalid</td><td>0</td><td><span class="le">Not a valid address format</span><span class="lz">地址格式不合法</span></td></tr>
-        <tr><td>admin@stripe.com</td><td class="v-valid">valid</td><td>90</td><td><span class="le">MX found; role account</span><span class="lz">有 MX；角色账号</span></td></tr>
+        <tr><td>admin@stripe.com</td><td class="v-risky">risky</td><td>75</td><td><span class="le">MX found; role account; catch-all risk possible</span><span class="lz">有 MX；角色账号；catch-all 风险为 possible</span></td></tr>
         <tr><td>ceo@this-domain-does-not-exist-zzz123.com</td><td class="v-invalid">invalid</td><td>15</td><td><span class="le">Domain does not exist</span><span class="lz">域名不存在</span></td></tr>
       </table>
-      <p class="small muted le">Summary of that run: 6 checked — 2 valid, 1 risky, 3 invalid; 1 disposable, 1 likely typo. Empty lines are skipped, and a malformed line marks only itself invalid; the rest of the batch is unaffected.</p>
-      <p class="small muted lz">这次运行的汇总：共 6 条——valid 2、risky 1、invalid 3；一次性域名 1、疑似拼错 1。空行会被跳过，格式烂的行只把自己标成 invalid，不连坐整批。</p>
+      <p class="small muted le">Summary of that run: 6 checked — 1 valid, 3 risky, 2 invalid; 1 disposable, 1 likely typo. Empty lines are skipped, and a malformed line marks only itself invalid; the rest of the batch is unaffected.</p>
+      <p class="small muted lz">这次运行的汇总：共 6 条——valid 1、risky 3、invalid 2；一次性域名 1、疑似拼错 1。空行会被跳过，格式烂的行只把自己标成 invalid，不连坐整批。</p>
     </div>
   </section>
 
@@ -278,14 +279,14 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
       "checks": { "syntax": true, "domainExists": true, "mxFound": true,
                   "disposable": false, "roleAccount": true, "freeProvider": false },
       "suggestion": null, "typoLikely": false, "catchAllRisk": "unknown" },
-    { "email": "john.doe@gmial.com", "verdict": "invalid", "score": 40,
+    { "email": "john.doe@gmial.com", "verdict": "risky", "score": 50,
       "checks": { "syntax": true, "domainExists": true, "mxFound": false,
                   "disposable": false, "roleAccount": false, "freeProvider": false },
       "suggestion": "john.doe@gmail.com", "typoLikely": true, "catchAllRisk": "unknown" }
   ],
   "summary": { "total": 2, "valid": { "count": 1, "percent": 50 },
-               "risky": { "count": 0, "percent": 0 },
-               "invalid": { "count": 1, "percent": 50 },
+               "risky": { "count": 1, "percent": 50 },
+               "invalid": { "count": 0, "percent": 0 },
                "disposable": { "count": 0, "percent": 0 },
                "typoLikely": { "count": 1, "percent": 50 } }
 }</code></pre>
@@ -371,7 +372,7 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
 
 <footer>
   <div class="foot-in">
-    <span>EmailCheck — email verification with a 0–100 risk score. <span class="le">What the response says is what was actually checked.</span><span class="lz">响应里写的，就是实际查过的。</span></span>
+    <span>EmailCheck — email verification with a 0–100 health score. <span class="le">What the response says is what was actually checked.</span><span class="lz">响应里写的，就是实际查过的。</span></span>
     <span><a href="https://rapidapi.com/binbin7418/api/emailcheck-email-validation-api" rel="noopener">RapidAPI</a> · <a href="../llms.txt">llms.txt</a> · support@newkwlab.com</span>
   </div>
 </footer>
@@ -388,10 +389,15 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
   var err = document.getElementById('bk-error');
   var dl = document.getElementById('bk-download');
   var lastResults = null;
-  // List change invalidates prior results (no cross-list download; 2026-12-13 fix,
-  // mirrors live bulk page — this local copy is otherwise stale vs remote).
-  function invalidateResults() { lastResults = null; box.className = 'result'; box.innerHTML = ''; dl.className = 'btn bk-dl'; }
-  input.addEventListener('input', invalidateResults);
+  var noteEl = document.getElementById('bk-note');
+  // Old-result isolation (2026-12-24): any list change bumps listVersion and
+  // clears results/preview/download at once; a response that returns after
+  // the list changed is discarded by version, never re-attached.
+  var listVersion = 0;
+  var readingFile = false;
+  function showNote(msg) { if (!noteEl) return; noteEl.textContent = msg || ''; noteEl.style.display = msg ? '' : 'none'; }
+  function invalidateResults() { listVersion++; lastResults = null; box.className = 'result'; box.innerHTML = ''; dl.className = 'btn bk-dl'; }
+  input.addEventListener('input', function () { invalidateResults(); showNote(''); });
 
   function lang() { return document.documentElement.getAttribute('data-lang') === 'zh' ? 'zh' : 'en'; }
   var T = {
@@ -402,7 +408,10 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
       failed: 'The check did not complete. The API may be unreachable from this browser right now — try again in a moment, or run the same check from the RapidAPI listing.',
       rSyntax: 'Not a valid address format', rDomain: 'Domain does not exist', rMx: 'No MX records',
       rTypo: 'Likely typo — did you mean {s}?', rDisposable: 'Disposable (throwaway) domain', rRole: 'Role account',
-      rCatchall: 'Catch-all risk possible', rOk: 'MX found; no risk signals',
+      rCatchall: 'Catch-all risk possible', rOk: 'MX found; no risk signals', rNullMx: 'Null MX — the domain declares it accepts no mail',
+      dup: '{n} duplicate address(es) were removed before checking.',
+      csvCol: 'Loaded {n} addresses from column {c} of the file (header row skipped when present).',
+      readFailed: 'That file could not be read — paste the addresses instead.',
       guide: 'What to do next: Valid = passed format and domain checks, can continue (mailbox existence is not guaranteed). Risky = review first (fix typos, segment role/disposable, keep out of a first cold send). Invalid = format or domain check clearly failed — correct it first and do not send until it passes; do not delete by default. Unknown = the check could not be completed (e.g. DNS timeout) — retry later, do not remove on this result.' },
     zh: { checking: '检查中…', check: '验证这批名单', total: '共', valid: '有效', risky: '有风险', invalid: '无效', unknown: '未知', rUnknown: '检查没能完成（如 DNS 超时）——稍后重试',
       disposable: '一次性', typos: '疑似拼错', address: '地址', verdict: '裁决', score: '分数', why: '原因',
@@ -411,7 +420,10 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
       failed: '这次检查没跑完。当前浏览器可能连不上 API——稍后再试，或去 RapidAPI 产品页里跑同样的检查。',
       rSyntax: '地址格式不合法', rDomain: '域名不存在', rMx: '无 MX 记录',
       rTypo: '疑似拼错——你是不是指 {s}？', rDisposable: '一次性域名', rRole: '角色账号',
-      rCatchall: 'catch-all 风险为 possible', rOk: '有 MX；无风险信号',
+      rCatchall: 'catch-all 风险为 possible', rOk: '有 MX；无风险信号', rNullMx: 'Null MX——该域名声明不接收邮件',
+      dup: '检查前已去掉 {n} 条重复地址。',
+      csvCol: '已从文件第 {c} 列读入 {n} 条地址（有表头行时已跳过）。',
+      readFailed: '这个文件读不了——请改为粘贴地址。',
       guide: '下一步：有效＝通过格式和域名检查，可以继续（不保证邮箱存在）；有风险＝先复核（改拼错、角色/一次性地址分段、别放进首次冷发）；无效＝格式或域名检查明确失败，先纠正、通过前暂不发送，不要默认移除；未知＝检查没能完成（如 DNS 超时），稍后重试，不要凭此移除。' }
   };
   function esc(s) {
@@ -433,7 +445,8 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
     var c = r.checks || {}, parts = [];
     if (c.syntax === false) parts.push(t.rSyntax);
     if (c.domainExists === false) parts.push(t.rDomain);
-    if (c.mxFound === false && c.domainExists !== false && c.syntax !== false) parts.push(t.rMx);
+    if (c.nullMx) parts.push(t.rNullMx);
+    else if (c.mxFound === false && c.domainExists !== false && c.syntax !== false) parts.push(t.rMx);
     if (r.suggestion) parts.push(t.rTypo.replace('{s}', r.suggestion));
     if (c.disposable) parts.push(t.rDisposable);
     if (c.roleAccount) parts.push(t.rRole);
@@ -442,35 +455,85 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
     if (!parts.length) parts.push(t.rOk);
     return parts.join('; ');
   }
-  function parseList(text) {
-    return text.split(/[\s,;]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+  // Proper CSV rows: quoted fields may contain commas/newlines, "" escapes a quote.
+  function parseCsvRows(text) {
+    var rows = [], row = [], cell = '', inQ = false, i, ch;
+    for (i = 0; i < text.length; i++) {
+      ch = text[i];
+      if (inQ) {
+        if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else inQ = false; }
+        else cell += ch;
+      } else if (ch === '"') inQ = true;
+      else if (ch === ',' || ch === ';' || ch === '\t') { row.push(cell); cell = ''; }
+      else if (ch === '\n' || ch === '\r') {
+        if (ch === '\r' && text[i + 1] === '\n') i++;
+        row.push(cell); cell = ''; rows.push(row); row = [];
+      } else cell += ch;
+    }
+    row.push(cell); rows.push(row);
+    return rows.filter(function (r) { return r.some(function (c) { return c.trim(); }); });
+  }
+  // Pick the email column: an "Email"/"Email Address" header wins, otherwise
+  // the column with the most @-cells; a header row is skipped, never checked.
+  function extractEmails(text) {
+    var rows = parseCsvRows(text);
+    if (!rows.length) return { emails: [], column: 0 };
+    var col = -1, start = 0;
+    rows[0].forEach(function (c, i) {
+      if (/^(e-?mail(\s+address)?|邮箱(地址)?)$/i.test(c.trim())) col = i;
+    });
+    if (col >= 0) start = 1;
+    else {
+      var best = -1;
+      rows[0].forEach(function (_, i) {
+        var n = rows.filter(function (r) { return (r[i] || '').indexOf('@') > 0; }).length;
+        if (n > best) { best = n; col = i; }
+      });
+      if (rows.length > 1 && !rows[0].some(function (c) { return c.indexOf('@') > 0; }) &&
+          rows.slice(1).some(function (r) { return (r[col] || '').indexOf('@') > 0; })) start = 1;
+    }
+    var emails = rows.slice(start).map(function (r) { return (r[col] || '').trim(); }).filter(Boolean);
+    if (emails.length === 1 && /\s/.test(emails[0]))
+      emails = emails[0].split(/\s+/).filter(Boolean);
+    return { emails: emails, column: col };
   }
   fileInput.addEventListener('change', function () {
     var f = fileInput.files && fileInput.files[0];
     if (!f) return;
+    // Clear old results/download and block submit until the new file is read.
+    invalidateResults(); showNote('');
+    readingFile = true; btn.disabled = true;
+    var myVersion = listVersion;
     var reader = new FileReader();
     reader.onload = function () {
-      var lines = String(reader.result || '').split(/\r?\n/);
-      var out = [];
-      lines.forEach(function (line, i) {
-        var cell = line.split(',')[0].replace(/^"|"$/g, '').trim();
-        if (!cell) return;
-        if (i === 0 && cell.toLowerCase() === 'email') return;
-        out.push(cell);
-      });
+      readingFile = false; btn.disabled = false;
+      if (myVersion !== listVersion) return; // list changed while reading
+      var got = extractEmails(String(reader.result || ''));
       invalidateResults();
-      input.value = out.join('\n');
+      input.value = got.emails.join('\n');
+      showNote(T[lang()].csvCol.replace('{n}', got.emails.length).replace('{c}', got.column + 1));
+    };
+    reader.onerror = function () {
+      readingFile = false; btn.disabled = false;
+      err.textContent = T[lang()].readFailed; err.className = 'err on';
     };
     reader.readAsText(f);
   });
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
+    if (readingFile) return;
     var t = T[lang()];
-    var emails = parseList(input.value);
-    err.className = 'err'; box.className = 'result'; dl.className = 'btn bk-dl';
+    var emails = extractEmails(input.value).emails;
+    err.className = 'err'; box.className = 'result'; box.innerHTML = ''; dl.className = 'btn bk-dl'; lastResults = null;
     if (!emails.length) { err.textContent = t.empty; err.className = 'err on'; return; }
-    var note = '';
-    if (emails.length > 100) { note = t.truncated.replace('{n}', emails.length); emails = emails.slice(0, 100); }
+    var seen = {}, deduped = [];
+    emails.forEach(function (e) { var k = e.toLowerCase(); if (!seen[k]) { seen[k] = 1; deduped.push(e); } });
+    var notes = [];
+    if (deduped.length < emails.length) notes.push(t.dup.replace('{n}', emails.length - deduped.length));
+    emails = deduped;
+    if (emails.length > 100) { notes.push(t.truncated.replace('{n}', emails.length)); emails = emails.slice(0, 100); }
+    var note = notes.join(' ');
+    var myVersion = listVersion;
     btn.disabled = true;
     fetch(API + '/validate/batch', {
       method: 'POST',
@@ -479,6 +542,7 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
     })
       .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
       .then(function (d) {
+        if (myVersion !== listVersion) return; // stale response for an old list
         var res = d.results || [];
         lastResults = res;
         var s = d.summary || {};
@@ -502,15 +566,19 @@ ceo@this-domain-does-not-exist-zzz123.com</textarea>
         box.className = 'result on';
         dl.className = 'btn bk-dl on';
       })
-      .catch(function () { err.textContent = t.failed; err.className = 'err on'; })
-      .finally(function () { btn.disabled = false; });
+      .catch(function () { if (myVersion === listVersion) { err.textContent = t.failed; err.className = 'err on'; } })
+      .finally(function () { if (!readingFile) btn.disabled = false; });
   });
   dl.addEventListener('click', function () {
     if (!lastResults || !lastResults.length) return;
     var t = T[lang()];
     var lines = ['email,verdict,score,reasons'];
+    function csvCell(v) {
+      v = String(v == null ? '' : v);
+      return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+    }
     lastResults.forEach(function (r) {
-      lines.push([r.email, displayVerdict(r), r.score, '"' + reasons(r, t).replace(/"/g, '""') + '"'].join(','));
+      lines.push([csvCell(r.email), csvCell(displayVerdict(r)), csvCell(r.score), csvCell(reasons(r, t))].join(','));
     });
     var blob = new Blob([lines.join('\n')], { type: 'text/csv' });
     var a = document.createElement('a');
